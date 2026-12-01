@@ -33,7 +33,7 @@ try:
 except Exception:
     filedialog = None
 
-ENGINE_VERSION = "3.5.2"
+ENGINE_VERSION = "3.5.3"
 WINDOW_TITLE = f"TELEJOB AUTO AD  v{ENGINE_VERSION}"
 MUTEX_NAME = "Global\\TelejobAutoAd_SingleInstance_Mutex_v3"
 OTA_VERSION_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/version.json"
@@ -89,34 +89,34 @@ DEFAULT_CASE1_IMAGES = [
 
 DEFAULT_PRESETS = [
     {
-        "name": "A안 (12월 프로신입·5장 풀상세)",
-        "subTitle": "12월프로신입모집",
-        "title": "라이나OB프로신입/1건150만보장/교육비200만",
-        "keyword": "라이나생보,OB채널,프로신입,교육비,정착지원",
-        "imageFile": ",".join(DEFAULT_CASE1_IMAGES),
-        "imageFiles": list(DEFAULT_CASE1_IMAGES),
+        "name": "A안 (12월 프로신입·8000%·딥네이비 산타 5장)",
+        "subTitle": "8000%지급/프로신입",
+        "title": "라이나OB프로신입/8000%지급/교육비200만",
+        "keyword": "라이나생보,OB채널,8000%지급,프로신입,교육비",
+        "imageFile": "case1_p1.jpg,case1_p2.jpg,case1_p3.jpg,case1_p4.jpg,case1_p5.jpg",
+        "imageFiles": ["case1_p1.jpg", "case1_p2.jpg", "case1_p3.jpg", "case1_p4.jpg", "case1_p5.jpg"],
     },
     {
-        "name": "B안 (경력/6000%·미체결DB)",
-        "subTitle": "최대6000%지급",
-        "title": "라이나원(직영)IMC센터/미체결디비/아웃바운드",
-        "keyword": "아웃바운드,라이나원,보험,콜센터,동의콜",
-        "imageFile": ",".join(DEFAULT_CASE1_IMAGES),
-        "imageFiles": list(DEFAULT_CASE1_IMAGES),
+        "name": "B안 (경력/8000%·웜 테라코타 벤토 5장)",
+        "subTitle": "8000%지급/매월50%",
+        "title": "라이나원직영/8000%지급/미체결DB/아웃바운드",
+        "keyword": "8000%지급,아웃바운드,라이나원,보험,동의콜",
+        "imageFile": "case2_p1.jpg,case2_p2.jpg,case2_p3.jpg,case2_p4.jpg,case2_p5.jpg",
+        "imageFiles": ["case2_p1.jpg", "case2_p2.jpg", "case2_p3.jpg", "case2_p4.jpg", "case2_p5.jpg"],
     },
     {
-        "name": "C안 (워라밸/주5일·정착지원)",
-        "subTitle": "주5일/정착지원금",
-        "title": "라이나원(직영)IMC센터/동의콜/고수익상담원위촉",
-        "keyword": "보험TM,광화문,주5일내근,인센티브,상담원",
-        "imageFile": ",".join(DEFAULT_CASE1_IMAGES),
-        "imageFiles": list(DEFAULT_CASE1_IMAGES),
+        "name": "C안 (워라밸/8000%·크리스마스 초대장 5장)",
+        "subTitle": "주5일/8000%지급",
+        "title": "라이나원직영/8000%지급/주5일/동의콜위촉",
+        "keyword": "8000%지급,보험TM,광화문,주5일내근,상담원",
+        "imageFile": "case3_p1.jpg,case3_p2.jpg,case3_p3.jpg,case3_p4.jpg,case3_p5.jpg",
+        "imageFiles": ["case3_p1.jpg", "case3_p2.jpg", "case3_p3.jpg", "case3_p4.jpg", "case3_p5.jpg"],
     },
 ]
 
 DEFAULT_CONFIG = {
-    "user_id": "",
-    "user_pw": "",
+    "user_id": "fkdlsk0301",
+    "user_pw": "tjdrb!!1",
     "interval_minutes": 60,
     "start_hour": 4,
     "end_hour": 24,
