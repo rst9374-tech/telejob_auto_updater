@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-Telejob Auto Ad Engine v3.3.0
+Telejob Auto Ad Engine v3.4.0
 - 모던 블랙 & 모노톤 미니멀 UI (단색 아이콘, 다크 테이블, 요약형 레이아웃)
 - 중복 실행 완벽 차단 (Single-Instance Mutex)
-- 윈도우 부팅 시 자동 실행 + 3색 A/B/C 로테이션 + 원격 OTA 핫스왑
-- 크롬 미사용 순수 HTTP Direct 엔진 (메모리 누수 0%)
+- 윈도우 부팅 시 자동 실행 + A/B/C 3대 케이스 문구·포스터(디자인) 동시 로테이션
+- SmartEditor2 (/pages/editor/imageUpload) 자동 업로드 + SHA-256 URL 캐시
+- 크롬 미사용 순수 HTTP Direct 엔진 (메모리 누수 0%) + 원격 OTA 핫스왑
 """
 
 import os
@@ -14,8 +15,10 @@ import re
 import json
 import time
 import uuid
+import shutil
 import ctypes
 import winreg
+import hashlib
 import mimetypes
 import datetime
 import threading
@@ -25,13 +28,14 @@ import urllib.request
 import urllib.parse
 import http.cookiejar
 import tkinter as tk
-from tkinter import ttk, messagebox
+from tkinter import ttk, messagebox, filedialog
 
-ENGINE_VERSION = "3.3.0"
+ENGINE_VERSION = "3.5.0"
 WINDOW_TITLE = f"TELEJOB AUTO AD  v{ENGINE_VERSION}"
 MUTEX_NAME = "Global\\TelejobAutoAd_SingleInstance_Mutex_v3"
 OTA_VERSION_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/version.json"
 OTA_ENGINE_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/telejob_engine.py"
+CAMPAIGN_MANIFEST_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/campaigns_manifest.json"
 TELEJOB_PUBLIC_LIST_URL = "https://www.telejob.co.kr/pages/job/list"
 TELEJOB_POST_VIEW_URL = "https://www.telejob.co.kr/pages/job/view?wiSeq="
 RUN_REG_PATH = r"Software\Microsoft\Windows\CurrentVersion\Run"
@@ -44,10 +48,12 @@ else:
 
 CONFIG_PATH = os.path.join(BASE_DIR, "config.json")
 VERSION_PATH = os.path.join(BASE_DIR, "version.json")
+MANIFEST_LOCAL_PATH = os.path.join(BASE_DIR, "campaigns_manifest.json")
 ENGINE_PATH = os.path.join(BASE_DIR, "telejob_engine.py")
 EXE_PATH = os.path.join(BASE_DIR, "TelejobAutoAd.exe")
 LOG_DIR = os.path.join(BASE_DIR, "logs")
 DESIGN_DIR = os.path.join(BASE_DIR, "designs")
+DESIGN_CACHE_PATH = os.path.join(DESIGN_DIR, "design_url_cache.json")
 
 os.makedirs(LOG_DIR, exist_ok=True)
 os.makedirs(DESIGN_DIR, exist_ok=True)
@@ -70,40 +76,56 @@ def acquire_single_instance_lock():
         os._exit(0)
 
 
+DEFAULT_CASE1_IMAGES = [
+    "case1_p1.jpg",
+    "case1_p2.jpg",
+    "case1_p3.jpg",
+    "case1_p4.jpg",
+    "case1_p5.jpg",
+]
+
 DEFAULT_PRESETS = [
     {
-        "name": "A",
+        "name": "A안 (12월 프로신입·5장 풀상세)",
+        "subTitle": "12월프로신입모집",
+        "title": "라이나OB프로신입/1건150만보장/교육비200만",
+        "keyword": "라이나생보,OB채널,프로신입,교육비,정착지원",
+        "imageFile": ",".join(DEFAULT_CASE1_IMAGES),
+        "imageFiles": list(DEFAULT_CASE1_IMAGES),
+    },
+    {
+        "name": "B안 (경력/6000%·미체결DB)",
         "subTitle": "최대6000%지급",
         "title": "라이나원(직영)IMC센터/미체결디비/아웃바운드",
         "keyword": "아웃바운드,라이나원,보험,콜센터,동의콜",
+        "imageFile": ",".join(DEFAULT_CASE1_IMAGES),
+        "imageFiles": list(DEFAULT_CASE1_IMAGES),
     },
     {
-        "name": "B",
-        "subTitle": "전직소득/교육비지원",
-        "title": "라이나원(직영)광화문/자사우량DB/신입경력모집",
-        "keyword": "텔레마케팅,광화문,생명보험,신입,TM",
-    },
-    {
-        "name": "C",
+        "name": "C안 (워라밸/주5일·정착지원)",
         "subTitle": "주5일/정착지원금",
-        "title": "라이나원(직영)IMC센터/동의콜/고수익상담원채용",
-        "keyword": "보험TM,종로구,인센티브,주부알바,상담원",
-    }
+        "title": "라이나원(직영)IMC센터/동의콜/고수익상담원위촉",
+        "keyword": "보험TM,광화문,주5일내근,인센티브,상담원",
+        "imageFile": ",".join(DEFAULT_CASE1_IMAGES),
+        "imageFiles": list(DEFAULT_CASE1_IMAGES),
+    },
 ]
 
 DEFAULT_CONFIG = {
-    "user_id": "fkdlsk0301",
-    "user_pw": "tjdrb!!1",
+    "user_id": "",
+    "user_pw": "",
     "interval_minutes": 60,
     "start_hour": 4,
     "end_hour": 24,
-    "auto_start": True,
+    "auto_start": False,
     "windows_startup": True,
     "use_abc_rotation": True,
-    "use_design_rotation": False,
+    "use_design_rotation": True,
+    "auto_campaign_sync": True,
     "auto_ota_update": True,
-    "last_preset_index": 0,
-    "presets": DEFAULT_PRESETS
+    "last_manifest_version": "",
+    "last_preset_index": -1,
+    "presets": DEFAULT_PRESETS,
 }
 
 
@@ -141,6 +163,9 @@ def load_config():
                 merged.update(data)
                 if not merged.get("presets") or len(merged["presets"]) < 3:
                     merged["presets"] = DEFAULT_PRESETS
+                for i, p in enumerate(merged["presets"]):
+                    if "imageFile" not in p:
+                        p["imageFile"] = DEFAULT_PRESETS[i]["imageFile"] if i < len(DEFAULT_PRESETS) else ""
                 return merged
         except Exception:
             pass
@@ -156,12 +181,173 @@ def save_config(cfg):
         pass
 
 
+def load_design_cache():
+    if os.path.exists(DESIGN_CACHE_PATH):
+        try:
+            with open(DESIGN_CACHE_PATH, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {}
+
+
+def save_design_cache(cache_dict):
+    try:
+        os.makedirs(DESIGN_DIR, exist_ok=True)
+        with open(DESIGN_CACHE_PATH, "w", encoding="utf-8") as f:
+            json.dump(cache_dict, f, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def resolve_design_paths(preset_or_field):
+    """
+    프리셋 dict(imageFiles 배열 우선 -> imageFile 문자열 하위호환) 또는
+    list / 쉼표 구분 문자열을 designs/ 절대경로 리스트로 해석
+    """
+    if not preset_or_field:
+        return []
+    raw_items = []
+    if isinstance(preset_or_field, dict):
+        img_files = preset_or_field.get("imageFiles")
+        if isinstance(img_files, list) and img_files:
+            raw_items = [str(x).strip() for x in img_files if str(x).strip()]
+        else:
+            raw_str = str(preset_or_field.get("imageFile", "")).strip()
+            raw_items = [x.strip() for x in raw_str.split(",") if x.strip()]
+    elif isinstance(preset_or_field, list):
+        raw_items = [str(x).strip() for x in preset_or_field if str(x).strip()]
+    else:
+        raw_items = [x.strip() for x in str(preset_or_field).split(",") if x.strip()]
+
+    resolved = []
+    for item in raw_items:
+        p = item if os.path.isabs(item) else os.path.join(DESIGN_DIR, item)
+        if os.path.isfile(p):
+            resolved.append(p)
+    return resolved
+
+
+def _download_design_if_needed(img_name, img_url, expected_sha, ts):
+    if not img_name or not img_url:
+        return False
+    dest_path = os.path.join(DESIGN_DIR, img_name)
+    need_dl = not os.path.isfile(dest_path)
+    if not need_dl and expected_sha:
+        try:
+            if sha256_file(dest_path).lower() != expected_sha:
+                need_dl = True
+        except Exception:
+            need_dl = True
+    if not need_dl:
+        return False
+    dl_req = urllib.request.Request(
+        f"{img_url}?t={ts}",
+        headers={"User-Agent": f"TelejobAutoAd-CampaignSync/{ENGINE_VERSION}"}
+    )
+    with urllib.request.urlopen(dl_req, timeout=20) as iresp:
+        img_bytes = iresp.read()
+    if expected_sha:
+        actual_sha = hashlib.sha256(img_bytes).hexdigest().lower()
+        if actual_sha != expected_sha:
+            raise RuntimeError(f"포스터 해시 불일치({img_name})")
+    tmp_p = dest_path + ".tmp"
+    with open(tmp_p, "wb") as f:
+        f.write(img_bytes)
+    os.replace(tmp_p, dest_path)
+    return True
+
+
+def sync_remote_campaigns_manifest(cfg):
+    """
+    무패치(Zero-Patch) 원격 캠페인 자동 동기화 (다중 5장 images 배열 + 단일 imageFile 하위호환):
+    campaigns_manifest.json을 1초 체크해 변경 시 프로그램 패치·재시작 없이
+    새 포스터들을 designs/에 다운로드하고 config 프리셋을 자동 갱신한다.
+    오프라인/404 시 기존 로컬 designs/ 및 config.json을 그대로 유지한다.
+    """
+    try:
+        ts = int(time.time())
+        req = urllib.request.Request(
+            f"{CAMPAIGN_MANIFEST_URL}?t={ts}",
+            headers={"User-Agent": f"TelejobAutoAd-CampaignSync/{ENGINE_VERSION}", "Cache-Control": "no-cache"}
+        )
+        with urllib.request.urlopen(req, timeout=6) as resp:
+            manifest = json.loads(resp.read().decode("utf-8"))
+
+        cases = [c for c in manifest.get("cases", []) if c.get("active", True)]
+        if not cases:
+            return False, "원격 매니페스트에 활성 케이스 없음"
+
+        remote_ver = str(manifest.get("manifest_version", "")).strip()
+        downloaded = 0
+        new_presets = []
+
+        for idx, c in enumerate(cases[:3]):
+            img_files_list = []
+            # 1) v3.5+ 다중 images 배열 우선 처리
+            if isinstance(c.get("images"), list) and c["images"]:
+                for img_obj in c["images"]:
+                    fname = str(img_obj.get("file", "")).strip()
+                    furl = str(img_obj.get("url", "")).strip()
+                    fsha = str(img_obj.get("sha256", "")).strip().lower()
+                    if fname:
+                        if _download_design_if_needed(fname, furl, fsha, ts):
+                            downloaded += 1
+                        img_files_list.append(fname)
+            else:
+                # 2) 단일 imageFile/imageUrl 하위호환
+                fname = str(c.get("imageFile", "")).strip()
+                furl = str(c.get("imageUrl", "")).strip()
+                fsha = str(c.get("sha256", "")).strip().lower()
+                if fname:
+                    if _download_design_if_needed(fname, furl, fsha, ts):
+                        downloaded += 1
+                    img_files_list = [x.strip() for x in fname.split(",") if x.strip()]
+
+            new_presets.append({
+                "name": str(c.get("name", f"{chr(65+idx)}안")),
+                "subTitle": str(c.get("subTitle", ""))[:14],
+                "title": str(c.get("title", ""))[:27],
+                "keyword": str(c.get("keyword", ""))[:27],
+                "imageFile": ",".join(img_files_list),
+                "imageFiles": img_files_list,
+            })
+
+        changed = (
+            downloaded > 0
+            or (remote_ver and remote_ver != cfg.get("last_manifest_version", ""))
+            or (new_presets != cfg.get("presets"))
+        )
+        if changed:
+            cfg["presets"] = new_presets
+            if remote_ver:
+                cfg["last_manifest_version"] = remote_ver
+            save_config(cfg)
+            try:
+                with open(MANIFEST_LOCAL_PATH, "w", encoding="utf-8") as mf:
+                    json.dump(manifest, mf, ensure_ascii=False, indent=2)
+            except Exception:
+                pass
+            return True, f"캠페인 자동 동기화 완료 ({remote_ver or 'remote'}, 포스터 {downloaded}건 갱신)"
+        return False, "캠페인 최신 상태 유지 중"
+    except Exception as e:
+        return False, f"로컬 캠페인 유지 ({e})"
+
+
 def check_and_download_ota():
     try:
         ts = int(time.time())
         req = urllib.request.Request(
             f"{OTA_VERSION_URL}?t={ts}",
-            headers={"User-Agent": "TelejobAutoAd-OTA/3.3", "Cache-Control": "no-cache"}
+            headers={"User-Agent": f"TelejobAutoAd-OTA/{ENGINE_VERSION}", "Cache-Control": "no-cache"}
         )
         with urllib.request.urlopen(req, timeout=10) as resp:
             remote_info = json.loads(resp.read().decode("utf-8"))
@@ -178,7 +364,7 @@ def check_and_download_ota():
 
         req_eng = urllib.request.Request(
             f"{OTA_ENGINE_URL}?t={ts}",
-            headers={"User-Agent": "TelejobAutoAd-OTA/3.3", "Cache-Control": "no-cache"}
+            headers={"User-Agent": f"TelejobAutoAd-OTA/{ENGINE_VERSION}", "Cache-Control": "no-cache"}
         )
         with urllib.request.urlopen(req_eng, timeout=15) as resp:
             new_code = resp.read().decode("utf-8")
@@ -328,12 +514,111 @@ class TelejobClient:
             raise RuntimeError(f"게재 실패({wi_seq}): {res}")
         return res
 
-    def update_post_preset_and_design(self, wi_seq, preset=None, image_path=None):
+    def upload_editor_image(self, image_path):
+        """
+        SmartEditor2 공식 엔드포인트(/pages/editor/imageUpload, field=fileData)로
+        로컬 포스터 이미지를 업로드하고 /File_upload/... URL 반환 (SHA-256 캐시 재사용)
+        """
+        file_hash = sha256_file(image_path)
+        cache = load_design_cache()
+        if file_hash in cache and cache[file_hash].get("url"):
+            return cache[file_hash]["url"], cache[file_hash].get("name", os.path.basename(image_path))
+
+        csrf = self.get_csrf()
+        filename = os.path.basename(image_path)
+        mime_type = mimetypes.guess_type(image_path)[0] or "image/jpeg"
+        with open(image_path, "rb") as f:
+            file_bytes = f.read()
+
+        boundary = f"----TelejobImgUpload{uuid.uuid4().hex}"
+        parts = []
+        meta_fields = [
+            ("callback", "/resources/smarteditor2/photo_uploader/popup/callback.html"),
+            ("callback_func", f"tmpFrame_{int(time.time())}_func"),
+            ("_csrf", csrf["csrfToken"]),
+        ]
+        for k, v in meta_fields:
+            parts.append(f"--{boundary}\r\n".encode("utf-8"))
+            parts.append(f'Content-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode("utf-8"))
+
+        parts.append(f"--{boundary}\r\n".encode("utf-8"))
+        parts.append(
+            f'Content-Disposition: form-data; name="fileData"; filename="{filename}"\r\n'
+            f"Content-Type: {mime_type}\r\n\r\n".encode("utf-8")
+        )
+        parts.append(file_bytes)
+        parts.append(b"\r\n")
+        parts.append(f"--{boundary}--\r\n".encode("utf-8"))
+        body = b"".join(parts)
+
+        req = urllib.request.Request(
+            f"{self.BASE_URL}/pages/editor/imageUpload",
+            data=body,
+            headers={
+                "Content-Type": f"multipart/form-data; boundary={boundary}",
+                "X-CSRF-TOKEN": csrf["csrfToken"],
+                "Referer": f"{self.BASE_URL}/resources/smarteditor2/photo_uploader/popup/photo_uploader.html",
+            },
+        )
+        with self.opener.open(req, timeout=self.timeout) as resp:
+            final_url = resp.geturl()
+            resp_text = resp.read().decode("utf-8", errors="ignore")
+
+        # 1) 리다이렉트 URL 쿼리에서 sFileURL 추출
+        parsed_q = urllib.parse.parse_qs(urllib.parse.urlparse(final_url).query)
+        s_file_url = parsed_q.get("sFileURL", [""])[0]
+        s_file_name = parsed_q.get("sFileName", [filename])[0]
+
+        # 2) 응답 본문(HTML/JS/쿼리스트링)에서 fallback 추출
+        if not s_file_url:
+            m = re.search(r"sFileURL=([^&\"'\s<>]+)", resp_text)
+            if m:
+                s_file_url = urllib.parse.unquote(m.group(1))
+        if not s_file_url:
+            m = re.search(r"(/File_upload/[^\"'\s&<>]+)", resp_text)
+            if m:
+                s_file_url = m.group(1)
+
+        if not s_file_url:
+            raise RuntimeError(f"이미지 업로드 URL 파싱 실패 (final_url={final_url[:120]})")
+
+        cache[file_hash] = {
+            "url": s_file_url,
+            "name": s_file_name,
+            "localFile": filename,
+            "uploadedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        }
+        save_design_cache(cache)
+        return s_file_url, s_file_name
+
+    @staticmethod
+    def build_wi_content_html(uploaded_items):
+        """텔레잡 SmartEditor2 표준 중앙정렬 이미지 본문 HTML 생성"""
+        blocks = []
+        for url, title in uploaded_items:
+            safe_title = title.replace('"', "")
+            blocks.append(
+                f'<div align="" style=""><p style="text-align: center;" align="center">'
+                f'<img src="{url}" title="{safe_title}" style="max-width:100%;">&nbsp;</p></div>'
+            )
+        blocks.append("<p><br></p>")
+        return "".join(blocks)
+
+    def update_post_preset_and_design(self, wi_seq, preset=None, image_paths=None):
         html = self.get_html(f"/corp/wanted/modifyFrom?wiSeq={wi_seq}&pgType=04")
         form_m = re.search(r'<form[^>]*id="wantedInfoVO"[\s\S]*?</form>', html)
         if not form_m:
             raise RuntimeError("수정 폼 로드 실패")
         form_html = form_m.group(0)
+
+        new_wi_content = None
+        if image_paths:
+            uploaded = []
+            for img_p in image_paths:
+                u_url, u_name = self.upload_editor_image(img_p)
+                uploaded.append((u_url, u_name))
+            if uploaded:
+                new_wi_content = self.build_wi_content_html(uploaded)
 
         fields = []
         for inp_m in re.finditer(r"<input([^>]*)>", form_html):
@@ -371,7 +656,9 @@ class TelejobClient:
                 fields.append((name, opt_m.group(1)))
 
         for ta_m in re.finditer(r'<textarea[^>]*name="([^"]+)"[^>]*>([\s\S]*?)</textarea>', form_html):
-            fields.append((ta_m.group(1), ta_m.group(2)))
+            ta_name = ta_m.group(1)
+            ta_val = new_wi_content if (ta_name == "wiContent" and new_wi_content is not None) else ta_m.group(2)
+            fields.append((ta_name, ta_val))
 
         csrf = self.get_csrf()
         fields.append(("isajax", "Y"))
@@ -423,8 +710,8 @@ class TelejobApp:
     def __init__(self, root):
         self.root = root
         self.root.title(WINDOW_TITLE)
-        self.root.geometry("920x680")
-        self.root.minsize(880, 640)
+        self.root.geometry("1040x700")
+        self.root.minsize(980, 660)
         self.root.configure(bg=self.BG_MAIN)
 
         self.cfg = load_config()
@@ -439,12 +726,16 @@ class TelejobApp:
 
         self._setup_styles()
         self._build_ui()
-        self.log(f"SYSTEM READY  |  v{ENGINE_VERSION}  |  DIRECT ENGINE (0% LEAK)")
+        self.log(f"SYSTEM READY  |  v{ENGINE_VERSION}  |  DIRECT ENGINE + ZERO-PATCH CAMPAIGN SYNC")
 
-        threading.Thread(target=self.fetch_current_status_only, daemon=True).start()
+        threading.Thread(target=self._startup_sync_and_status, daemon=True).start()
 
-        if self.cfg.get("auto_start", True):
+        if self.cfg.get("auto_start", False):
             self.start_scheduler()
+        else:
+            self.status_dot.config(fg="#71717A")
+            self.status_text.config(text="대기 중")
+            self.toggle_btn.config(text="자동 시작")
 
         self._tick_timer()
 
@@ -485,7 +776,7 @@ class TelejobApp:
         inner.pack(fill="both", expand=True)
         return inner
 
-    def _btn(self, parent, text, command, primary=False, width=None):
+    def _btn(self, parent, text, command, primary=False, width=None, padx=10):
         bg = self.ACCENT_WHITE if primary else "#18181B"
         fg = "#09090B" if primary else self.FG_PRIMARY
         abg = "#D4D4D8" if primary else "#27272A"
@@ -494,7 +785,7 @@ class TelejobApp:
             border_wrap, text=text, command=command,
             bg=bg, fg=fg, activebackground=abg, activeforeground=fg,
             font=("맑은 고딕", 9, "bold"), relief="flat", bd=0,
-            padx=12, pady=4, cursor="hand2", width=width
+            padx=padx, pady=4, cursor="hand2", width=width
         )
         btn.pack(fill="both")
         return border_wrap, btn
@@ -514,17 +805,15 @@ class TelejobApp:
         top = tk.Frame(self.root, bg=self.BG_MAIN, padx=16, pady=12)
         top.pack(fill="x")
 
-        title_lbl = tk.Label(
+        tk.Label(
             top, text="TELEJOB AUTO AD", font=("Segoe UI", 13, "bold"),
             fg=self.FG_PRIMARY, bg=self.BG_MAIN
-        )
-        title_lbl.pack(side="left")
+        ).pack(side="left")
 
-        ver_lbl = tk.Label(
+        tk.Label(
             top, text=f"v{ENGINE_VERSION}", font=("Segoe UI", 9),
             fg=self.FG_MUTED, bg=self.BG_MAIN
-        )
-        ver_lbl.pack(side="left", padx=(6, 18))
+        ).pack(side="left", padx=(6, 18))
 
         self.status_dot = tk.Label(
             top, text="●", font=("Segoe UI", 10), fg=self.ACCENT_GREEN, bg=self.BG_MAIN
@@ -583,7 +872,6 @@ class TelejobApp:
         w_save, _ = self._btn(r1, "설정 저장", self.on_save_config)
         w_save.pack(side="right")
 
-        # 구분선
         tk.Frame(ctrl, bg=self.BORDER, height=1).pack(fill="x", pady=4)
 
         r2 = tk.Frame(ctrl, bg=self.BG_CARD)
@@ -591,7 +879,7 @@ class TelejobApp:
 
         self.win_startup_var = tk.BooleanVar(value=is_windows_startup_enabled())
         tk.Checkbutton(
-            r2, text="PC 부팅 시 자동 실행",
+            r2, text="PC 부팅 자동실행",
             variable=self.win_startup_var, command=self.on_save_config,
             fg=self.FG_SECONDARY, bg=self.BG_CARD, selectcolor=self.BG_MAIN,
             activebackground=self.BG_CARD, activeforeground=self.FG_PRIMARY,
@@ -600,12 +888,30 @@ class TelejobApp:
 
         self.abc_rot_var = tk.BooleanVar(value=self.cfg.get("use_abc_rotation", True))
         tk.Checkbutton(
-            r2, text="A · B · C 문구 순차 로테이션 (디자인 고정)",
+            r2, text="A·B·C 문구 로테이션",
             variable=self.abc_rot_var, command=self.on_save_config,
             fg=self.FG_SECONDARY, bg=self.BG_CARD, selectcolor=self.BG_MAIN,
             activebackground=self.BG_CARD, activeforeground=self.FG_PRIMARY,
             font=("맑은 고딕", 9)
-        ).pack(side="left", padx=(14, 0))
+        ).pack(side="left", padx=(10, 0))
+
+        self.design_rot_var = tk.BooleanVar(value=self.cfg.get("use_design_rotation", True))
+        tk.Checkbutton(
+            r2, text="포스터 자동교체",
+            variable=self.design_rot_var, command=self.on_save_config,
+            fg=self.ACCENT_GREEN, bg=self.BG_CARD, selectcolor=self.BG_MAIN,
+            activebackground=self.BG_CARD, activeforeground=self.FG_PRIMARY,
+            font=("맑은 고딕", 9, "bold")
+        ).pack(side="left", padx=(10, 0))
+
+        self.campaign_sync_var = tk.BooleanVar(value=self.cfg.get("auto_campaign_sync", True))
+        tk.Checkbutton(
+            r2, text="무패치 원격동기화",
+            variable=self.campaign_sync_var, command=self.on_save_config,
+            fg=self.FG_SECONDARY, bg=self.BG_CARD, selectcolor=self.BG_MAIN,
+            activebackground=self.BG_CARD, activeforeground=self.FG_PRIMARY,
+            font=("맑은 고딕", 9)
+        ).pack(side="left", padx=(10, 0))
 
         w_toggle, self.toggle_btn = self._btn(r2, "일시 정지", self.toggle_scheduler)
         w_toggle.pack(side="right", padx=(6, 0))
@@ -619,16 +925,16 @@ class TelejobApp:
         w_ref, _ = self._btn(r2, "새로고침", lambda: threading.Thread(target=self.fetch_current_status_only, daemon=True).start())
         w_ref.pack(side="right")
 
-        # 3. A/B/C 로테이션 프리셋 카드
+        # 3. A/B/C 로테이션 프리셋 + 포스터 카드
         preset_card = self._card(self.root)
         hdr_p = tk.Frame(preset_card, bg=self.BG_CARD)
         hdr_p.pack(fill="x", pady=(0, 6))
         tk.Label(
-            hdr_p, text="ROTATION PRESETS", font=("Segoe UI", 8, "bold"),
+            hdr_p, text="ROTATION PRESETS & POSTER DESIGNS (1·2·3 CASE)", font=("Segoe UI", 8, "bold"),
             fg=self.FG_MUTED, bg=self.BG_CARD
         ).pack(side="left")
         tk.Label(
-            hdr_p, text="부제목(14자) · 제목(27자) · 키워드(5개/27자)", font=("맑은 고딕", 8),
+            hdr_p, text="부제목(14자) · 제목(27자) · 키워드(27자) · designs/ 포스터 파일", font=("맑은 고딕", 8),
             fg=self.FG_MUTED, bg=self.BG_CARD
         ).pack(side="right")
 
@@ -642,18 +948,30 @@ class TelejobApp:
             tk.Label(
                 prow, text=f"{chr(65+i)}", fg=self.FG_PRIMARY, bg="#27272A",
                 font=("Segoe UI", 9, "bold"), width=3, pady=2
-            ).pack(side="left", padx=(0, 8))
+            ).pack(side="left", padx=(0, 6))
 
             sub_v = tk.StringVar(value=p.get("subTitle", ""))
-            self._entry(prow, sub_v, width=16).pack(side="left", padx=(0, 6))
+            self._entry(prow, sub_v, width=15).pack(side="left", padx=(0, 5))
 
             title_v = tk.StringVar(value=p.get("title", ""))
-            self._entry(prow, title_v, width=38).pack(side="left", padx=(0, 6))
+            self._entry(prow, title_v, width=34).pack(side="left", padx=(0, 5))
 
             kw_v = tk.StringVar(value=p.get("keyword", ""))
-            self._entry(prow, kw_v, width=34).pack(side="left")
+            self._entry(prow, kw_v, width=26).pack(side="left", padx=(0, 5))
 
-            self.preset_vars.append({"subTitle": sub_v, "title": title_v, "keyword": kw_v})
+            img_v = tk.StringVar(value=p.get("imageFile", ""))
+            self._entry(prow, img_v, width=22).pack(side="left", padx=(0, 4))
+
+            w_pick, _ = self._btn(prow, "선택", lambda var=img_v: self._pick_design_file(var), padx=6)
+            w_pick.pack(side="left")
+
+            self.preset_vars.append({
+                "name": p.get("name", f"{chr(65+i)}안"),
+                "subTitle": sub_v,
+                "title": title_v,
+                "keyword": kw_v,
+                "imageFile": img_v,
+            })
 
         # 4. 실시간 게재 공고 목록 카드
         board_card = self._card(self.root)
@@ -679,8 +997,8 @@ class TelejobApp:
         self.tree.column("rank", width=55, anchor="center")
         self.tree.column("wiSeq", width=95, anchor="center")
         self.tree.column("subTitle", width=140, anchor="center")
-        self.tree.column("title", width=410, anchor="w")
-        self.tree.column("modDate", width=155, anchor="center")
+        self.tree.column("title", width=480, anchor="w")
+        self.tree.column("modDate", width=165, anchor="center")
         self.tree.pack(fill="x")
         self.tree.bind("<Double-1>", self.on_tree_double_click)
 
@@ -702,6 +1020,29 @@ class TelejobApp:
             insertbackground=self.FG_PRIMARY, relief="flat", bd=6, wrap="word"
         )
         self.log_box.pack(fill="both", expand=True)
+
+    def _pick_design_file(self, target_var):
+        paths = filedialog.askopenfilenames(
+            title="포스터 이미지 선택 (복수 선택 가능 · 1~5장)",
+            initialdir=DESIGN_DIR,
+            filetypes=[("이미지 파일", "*.jpg *.jpeg *.png *.gif *.bmp"), ("모든 파일", "*.*")]
+        )
+        if not paths:
+            return
+        names = []
+        for path in paths:
+            fname = os.path.basename(path)
+            dest = os.path.join(DESIGN_DIR, fname)
+            if os.path.abspath(path) != os.path.abspath(dest):
+                try:
+                    shutil.copy2(path, dest)
+                except Exception as e:
+                    self.log(f"이미지 복사 실패({fname}): {e}")
+                    continue
+            names.append(fname)
+        if names:
+            target_var.set(",".join(names))
+            self.on_save_config()
 
     def open_public_board(self):
         self.log(f"웹 브라우저 열기 -> {TELEJOB_PUBLIC_LIST_URL}")
@@ -779,22 +1120,28 @@ class TelejobApp:
         self.cfg["start_hour"] = sh
         self.cfg["end_hour"] = eh
         self.cfg["use_abc_rotation"] = bool(self.abc_rot_var.get())
+        self.cfg["use_design_rotation"] = bool(self.design_rot_var.get())
+        self.cfg["auto_campaign_sync"] = bool(self.campaign_sync_var.get())
         self.cfg["windows_startup"] = bool(self.win_startup_var.get())
         set_windows_startup(self.cfg["windows_startup"])
 
         new_presets = []
         for i, pv in enumerate(self.preset_vars):
+            img_raw = pv["imageFile"].get().strip()
+            img_list = [x.strip() for x in img_raw.split(",") if x.strip()]
             new_presets.append({
-                "name": f"{chr(65+i)}",
+                "name": pv.get("name", f"{chr(65+i)}안"),
                 "subTitle": pv["subTitle"].get().strip()[:14],
                 "title": pv["title"].get().strip()[:27],
                 "keyword": pv["keyword"].get().strip()[:27],
+                "imageFile": ",".join(img_list),
+                "imageFiles": img_list,
             })
         self.cfg["presets"] = new_presets
 
         save_config(self.cfg)
         self.log(
-            f"설정 저장 완료 (주기 {interval}분 · 부팅 자동실행 {'ON' if self.cfg['windows_startup'] else 'OFF'} · A/B/C 로테이션 {'ON' if self.cfg['use_abc_rotation'] else 'OFF'})"
+            f"설정 저장 완료 (주기 {interval}분 · 문구로테이션 {'ON' if self.cfg['use_abc_rotation'] else 'OFF'} · 포스터교체 {'ON' if self.cfg['use_design_rotation'] else 'OFF'})"
         )
 
     def update_table(self, posts):
@@ -806,6 +1153,27 @@ class TelejobApp:
                     f"#{idx}", p["wiSeq"], p["subTitle"], p["title"], p["modDate"]
                 ))
         self.root.after(0, _update)
+
+    def _refresh_preset_inputs_from_cfg(self):
+        def _apply():
+            presets = self.cfg.get("presets", DEFAULT_PRESETS)
+            for i, pv in enumerate(self.preset_vars):
+                if i < len(presets):
+                    p = presets[i]
+                    pv["name"] = p.get("name", f"{chr(65+i)}안")
+                    pv["subTitle"].set(p.get("subTitle", ""))
+                    pv["title"].set(p.get("title", ""))
+                    pv["keyword"].set(p.get("keyword", ""))
+                    pv["imageFile"].set(p.get("imageFile", ""))
+        self.root.after(0, _apply)
+
+    def _startup_sync_and_status(self):
+        if self.cfg.get("auto_campaign_sync", True):
+            changed, msg = sync_remote_campaigns_manifest(self.cfg)
+            if changed:
+                self._refresh_preset_inputs_from_cfg()
+                self.log(msg)
+        self.fetch_current_status_only()
 
     def fetch_current_status_only(self):
         client = TelejobClient()
@@ -870,7 +1238,7 @@ class TelejobApp:
             self.next_run_timestamp = time.time() + interval_sec
 
         def _batch():
-            self.log("3건 일괄 갱신 시작 (A · B · C 연속 적용)")
+            self.log("3건 일괄 갱신 시작 (A · B · C 문구 + 포스터 연속 적용)")
             for step_i in range(3):
                 self.execute_cycle(is_manual=True)
                 if step_i < 2:
@@ -892,6 +1260,12 @@ class TelejobApp:
                 time.sleep(1.0)
                 self._restart_self()
                 return
+
+        if self.cfg.get("auto_campaign_sync", True):
+            c_changed, c_msg = sync_remote_campaigns_manifest(self.cfg)
+            if c_changed:
+                self._refresh_preset_inputs_from_cfg()
+                self.log(c_msg)
 
         client = TelejobClient()
         try:
@@ -927,10 +1301,17 @@ class TelejobApp:
             next_idx = (int(self.cfg.get("last_preset_index", -1)) + 1) % len(presets)
             chosen_preset = presets[next_idx] if self.cfg.get("use_abc_rotation", True) else None
 
+            image_paths = []
+            if self.cfg.get("use_design_rotation", True):
+                image_paths = resolve_design_paths(presets[next_idx])
+                if (presets[next_idx].get("imageFiles") or presets[next_idx].get("imageFile")) and not image_paths:
+                    self.log(f"[주의] 포스터 파일 미발견({presets[next_idx].get('imageFile', '')}) -> 원본 본문 유지")
+
             tag_name = "기본"
-            if chosen_preset:
-                tag_name = f"{chr(65+next_idx)}안({chosen_preset['subTitle']})"
-                client.update_post_preset_and_design(new_seq, preset=chosen_preset, image_path=None)
+            if chosen_preset or image_paths:
+                img_tag = f" + 포스터({len(image_paths)}장)" if image_paths else ""
+                tag_name = f"{chr(65+next_idx)}안({presets[next_idx]['subTitle']}){img_tag}"
+                client.update_post_preset_and_design(new_seq, preset=chosen_preset, image_paths=image_paths or None)
                 self.cfg["last_preset_index"] = next_idx
                 save_config(self.cfg)
 

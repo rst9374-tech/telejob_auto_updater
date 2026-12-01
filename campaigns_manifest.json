@@ -1,0 +1,166 @@
+{
+  "manifest_version": "2026-12-v2-5pages",
+  "season_label": "2026년 12월 크리스마스 리쿠르팅 시즌 (5장 풀 상세페이지)",
+  "announcement_no": "L-2026-08-004",
+  "contact": {
+    "manager": "이수연 팀장",
+    "phone": "010-5208-9363",
+    "channel": "라이나생명 OB채널 · 라이나원(직영) IMC센터"
+  },
+  "legal_notices": [
+    "※ 실제 소득은 실적에 따라 달라질 수 있습니다.",
+    "※ 보험설계사 위촉 모집이며, 근로자 채용 공고가 아닙니다."
+  ],
+  "cases": [
+    {
+      "id": "case1_pro_rookie_full5",
+      "slot": "A",
+      "active": true,
+      "name": "A안 (12월 프로신입·5장 풀상세)",
+      "subTitle": "12월프로신입모집",
+      "title": "라이나OB프로신입/1건150만보장/교육비200만",
+      "keyword": "라이나생보,OB채널,프로신입,교육비,정착지원",
+      "imageFile": "case1_p1.jpg,case1_p2.jpg,case1_p3.jpg,case1_p4.jpg,case1_p5.jpg",
+      "imageFiles": [
+        "case1_p1.jpg",
+        "case1_p2.jpg",
+        "case1_p3.jpg",
+        "case1_p4.jpg",
+        "case1_p5.jpg"
+      ],
+      "images": [
+        {
+          "file": "case1_p1.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p1.jpg",
+          "sha256": "e7c25a15204fe82cab7b9f32e5e9c85e6c5aa0a68e60217495e65fcb934f5b1d"
+        },
+        {
+          "file": "case1_p2.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p2.jpg",
+          "sha256": "741c855c7b03e4c645d83bf88c7d445872f2e422923c7f3c32cc00dd5a3655db"
+        },
+        {
+          "file": "case1_p3.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p3.jpg",
+          "sha256": "74783e4c6adca5be7a5bd3f7d1fe3d1541697ac8c602795a563b922a64e04754"
+        },
+        {
+          "file": "case1_p4.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p4.jpg",
+          "sha256": "25f0a3aea8fec7869276af5a851b442eac8485bdb46b46f70453d9b14744f687"
+        },
+        {
+          "file": "case1_p5.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p5.jpg",
+          "sha256": "939b82a46df3a57fd5c3ee30e877131c3bf0700f6e8fe0737f3aca9f2d2cd284"
+        }
+      ],
+      "sns": {
+        "angle": "상담·영업·교육 경력자 대상 12월 라이나 생보 OB채널 프로신입 모집 (5장 풀 상세)",
+        "hook": "전화응대·상담 경험만 있어도 OK! 12월 라이나 생보 OB채널 프로신입 특별 지원 제도 안내",
+        "youtube_title": "12월 라이나생명 OB채널 프로신입 모집! 상담·교육 경력자라면 꼭 보세요 #Shorts",
+        "hashtags": ["#라이나생명", "#OB채널", "#프로신입", "#보험설계사위촉", "#전화상담경력", "#정착지원", "#12월모집", "#이수연팀장"]
+      }
+    },
+    {
+      "id": "case2_career_6000",
+      "slot": "B",
+      "active": true,
+      "name": "B안 (경력/6000%·미체결DB)",
+      "subTitle": "최대6000%지급",
+      "title": "라이나원(직영)IMC센터/미체결디비/아웃바운드",
+      "keyword": "아웃바운드,라이나원,보험,콜센터,동의콜",
+      "imageFile": "case1_p1.jpg,case1_p2.jpg,case1_p3.jpg,case1_p4.jpg,case1_p5.jpg",
+      "imageFiles": [
+        "case1_p1.jpg",
+        "case1_p2.jpg",
+        "case1_p3.jpg",
+        "case1_p4.jpg",
+        "case1_p5.jpg"
+      ],
+      "images": [
+        {
+          "file": "case1_p1.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p1.jpg",
+          "sha256": "e7c25a15204fe82cab7b9f32e5e9c85e6c5aa0a68e60217495e65fcb934f5b1d"
+        },
+        {
+          "file": "case1_p2.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p2.jpg",
+          "sha256": "741c855c7b03e4c645d83bf88c7d445872f2e422923c7f3c32cc00dd5a3655db"
+        },
+        {
+          "file": "case1_p3.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p3.jpg",
+          "sha256": "74783e4c6adca5be7a5bd3f7d1fe3d1541697ac8c602795a563b922a64e04754"
+        },
+        {
+          "file": "case1_p4.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p4.jpg",
+          "sha256": "25f0a3aea8fec7869276af5a851b442eac8485bdb46b46f70453d9b14744f687"
+        },
+        {
+          "file": "case1_p5.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p5.jpg",
+          "sha256": "939b82a46df3a57fd5c3ee30e877131c3bf0700f6e8fe0737f3aca9f2d2cd284"
+        }
+      ],
+      "sns": {
+        "angle": "경력직·상담/영업 경험자 대상 직영 미체결DB + 성과 중심 수익 구조",
+        "hook": "12월, 경력은 있는데 DB 때문에 지치셨나요? 라이나원 직영 IMC센터 미체결DB로 시작하세요.",
+        "youtube_title": "12월 보험TM 경력 이직, DB가 달라야 결과가 다릅니다 | 라이나원 직영 IMC센터 #Shorts",
+        "hashtags": ["#라이나생명", "#라이나원", "#보험TM", "#아웃바운드", "#미체결DB", "#상담원위촉", "#12월이직", "#광화문IMC센터"]
+      }
+    },
+    {
+      "id": "case3_worklife_env",
+      "slot": "C",
+      "active": true,
+      "name": "C안 (워라밸/주5일·정착지원)",
+      "subTitle": "주5일/정착지원금",
+      "title": "라이나원(직영)IMC센터/동의콜/고수익상담원위촉",
+      "keyword": "보험TM,광화문,주5일내근,인센티브,상담원",
+      "imageFile": "case1_p1.jpg,case1_p2.jpg,case1_p3.jpg,case1_p4.jpg,case1_p5.jpg",
+      "imageFiles": [
+        "case1_p1.jpg",
+        "case1_p2.jpg",
+        "case1_p3.jpg",
+        "case1_p4.jpg",
+        "case1_p5.jpg"
+      ],
+      "images": [
+        {
+          "file": "case1_p1.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p1.jpg",
+          "sha256": "e7c25a15204fe82cab7b9f32e5e9c85e6c5aa0a68e60217495e65fcb934f5b1d"
+        },
+        {
+          "file": "case1_p2.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p2.jpg",
+          "sha256": "741c855c7b03e4c645d83bf88c7d445872f2e422923c7f3c32cc00dd5a3655db"
+        },
+        {
+          "file": "case1_p3.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p3.jpg",
+          "sha256": "74783e4c6adca5be7a5bd3f7d1fe3d1541697ac8c602795a563b922a64e04754"
+        },
+        {
+          "file": "case1_p4.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p4.jpg",
+          "sha256": "25f0a3aea8fec7869276af5a851b442eac8485bdb46b46f70453d9b14744f687"
+        },
+        {
+          "file": "case1_p5.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p5.jpg",
+          "sha256": "939b82a46df3a57fd5c3ee30e877131c3bf0700f6e8fe0737f3aca9f2d2cd284"
+        }
+      ],
+      "sns": {
+        "angle": "주 5일 규칙적 내근 워라밸 + 대기업 사옥급 쾌적 환경 + 동의콜 DB",
+        "hook": "외근 없이 주 5일 내근으로 일과 삶의 균형을! 라이나원 직영 동의콜 상담원 위촉 안내",
+        "youtube_title": "주5일 내근 워라밸 + 체계적 신입 교육! 라이나원 직영 IMC센터 근무환경 #Shorts",
+        "hashtags": ["#라이나원", "#주5일내근", "#워라밸", "#동의콜", "#광화문근무", "#주부재취업", "#보험TM후기", "#라이나생명"]
+      }
+    }
+  ]
+}
