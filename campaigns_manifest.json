@@ -1,6 +1,6 @@
 {
-  "manifest_version": "2026-12-v5-santa-final",
-  "season_label": "2026년 12월 크리스마스 산타 최종 확정 시즌 (3대 케이스 15장 완전체)",
+  "manifest_version": "2026-12-v6-3genres-final",
+  "season_label": "2026년 12월 크리스마스 3대 차별화 장르 최종 확정 (15장 완전체)",
   "announcement_no": "L-2026-08-004",
   "contact": {
     "manager": "이수연 팀장",
@@ -16,7 +16,7 @@
       "id": "case1_pro_rookie_full5",
       "slot": "A",
       "active": true,
-      "name": "A안 (12월 프로신입·5장 풀상세)",
+      "name": "A안 (12월 프로신입·딥네이비 산타 5장)",
       "subTitle": "12월프로신입모집",
       "title": "라이나OB프로신입/1건150만보장/교육비200만",
       "keyword": "라이나생보,OB채널,프로신입,교육비,정착지원",
@@ -69,13 +69,14 @@
           "#12월모집",
           "#이수연팀장"
         ]
-      }
+      },
+      "contact_label": "010-5208-9363 · 이수연 팀장"
     },
     {
       "id": "case2_career_6000",
       "slot": "B",
       "active": true,
-      "name": "B안 (12월 프로신입·모던화이트 5장)",
+      "name": "B안 (경력/6000%·웜 테라코타 벤토 5장)",
       "subTitle": "최대6000%지급",
       "title": "라이나원(직영)IMC센터/미체결디비/아웃바운드",
       "keyword": "아웃바운드,라이나원,보험,콜센터,동의콜",
@@ -91,27 +92,27 @@
         {
           "file": "case2_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p1.jpg",
-          "sha256": "fddfbb6faa2e607681e058d520e79bfb6b4996adeab0eed60bf083dd6c9cd99e"
+          "sha256": "2cebdab175766ec485f081c7db17d47d82d660ea704dc0b264d347dd3d5dc87b"
         },
         {
           "file": "case2_p2.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p2.jpg",
-          "sha256": "2ae0fd820706ec1935a12373dce0daf25946d521affc4c81cc4ca6b5e6894063"
+          "sha256": "b24c3b6cfdf11722b57920151d24cffa4ea141937003fc686dc4d421b0d69615"
         },
         {
           "file": "case2_p3.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p3.jpg",
-          "sha256": "47aa40f31d9c11b739e8d3ae222d5e1d7abf892cc287c4b2fdb73fa586b9769b"
+          "sha256": "3ae96a32d5f61efcee2c12085a17266c204b7af6fb642a408754f4ffe10a6e3f"
         },
         {
           "file": "case2_p4.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p4.jpg",
-          "sha256": "2441ffad748e4d91478ebd595d88b1af114a870add373fbd256352b1f06f227c"
+          "sha256": "6f1e9c4c36baed5a3d666127acff633511b79b49a5355788d645a1d0b3732e01"
         },
         {
           "file": "case2_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p5.jpg",
-          "sha256": "e5ed2f0311e16ea67fbc07676b2213a342a7c23bbb89d4a8ad98d1692dec6ace"
+          "sha256": "bb278466d515213257c96d33fca74bf40e82b614fba0ef1b410e010e7e1491d2"
         }
       ],
       "sns": {
@@ -128,13 +129,14 @@
           "#12월이직",
           "#광화문IMC센터"
         ]
-      }
+      },
+      "contact_label": "010-5208-9363 · 채용담당자"
     },
     {
       "id": "case3_worklife_env",
       "slot": "C",
       "active": true,
-      "name": "C안 (워라밸/주5일·웜버건디 5장)",
+      "name": "C안 (워라밸/주5일·크리스마스 초대장 5장)",
       "subTitle": "주5일/정착지원금",
       "title": "라이나원(직영)IMC센터/동의콜/고수익상담원위촉",
       "keyword": "보험TM,광화문,주5일내근,인센티브,상담원",
@@ -150,27 +152,27 @@
         {
           "file": "case3_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p1.jpg",
-          "sha256": "979b09813ddf9c1b1b08775e47094baf7eeab6dea1587748110bdc2a94a6ca5d"
+          "sha256": "2d9312b833f9f5201c9ad4ae1ced539f8359a374a6959276ee1bde3229d816df"
         },
         {
           "file": "case3_p2.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p2.jpg",
-          "sha256": "859947054109303a69f3100fc2e5877d7cf964396f2cfc4e4f900f8f6865c04c"
+          "sha256": "3d6f814160baa060c9f4d2847acfc90d742789c0cf94a8b802c189412c72b965"
         },
         {
           "file": "case3_p3.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p3.jpg",
-          "sha256": "fbc3280dd53d0e8b7606d150ea8acf918372a3ca3b4e82a1c5a60a006dbb9bc7"
+          "sha256": "b75c040e2ff54e1e1455a6f71bdf21a545c142e70f5250b2039ce5a6d8e07c82"
         },
         {
           "file": "case3_p4.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p4.jpg",
-          "sha256": "e728e55eb7c11197b5a5913ee5a768021953fe0da8ba42e6c25dc2dfcf5dd348"
+          "sha256": "1a4627cb4f5bc2fd4265df6e058ac8d45bbe73cc7e427ce9a0f786cbd87eea8b"
         },
         {
           "file": "case3_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p5.jpg",
-          "sha256": "a6aca81addaa62c6569ce37ea8db6a2860fc6b6cfa18d7e2a4034752fe256ff7"
+          "sha256": "6eabc796574d284124c9918b2485ef1ad0637d04e1a3da63c625ec0b90a26251"
         }
       ],
       "sns": {
@@ -187,7 +189,8 @@
           "#보험TM후기",
           "#라이나생명"
         ]
-      }
+      },
+      "contact_label": "010-5208-9363 · 채용담당자"
     }
   ]
 }
