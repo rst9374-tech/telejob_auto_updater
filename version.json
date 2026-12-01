@@ -1,5 +1,5 @@
 {
-  "version": "3.5.1",
-  "released_at": "2026-12-01 18:08:00",
-  "notes": "SmartEditor2 5장 연속 업로드 시 서버 초단위 파일명(YYYYMMDDHHMMSS_se.jpg) 충돌 방지 1.25초 간격 + 중복 URL 자동 재업로드 보호 패치"
+  "version": "3.5.2",
+  "released_at": "2026-12-01 18:31:00",
+  "notes": "구버전(v3.3.x) PC에서 OTA 업그레이드 시 포스터 자동교체(use_design_rotation) 및 원격 캠페인 동기화 자동 활성화 보호 추가"
 }

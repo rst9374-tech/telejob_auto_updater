@@ -33,7 +33,7 @@ try:
 except Exception:
     filedialog = None
 
-ENGINE_VERSION = "3.5.1"
+ENGINE_VERSION = "3.5.2"
 WINDOW_TITLE = f"TELEJOB AUTO AD  v{ENGINE_VERSION}"
 MUTEX_NAME = "Global\\TelejobAutoAd_SingleInstance_Mutex_v3"
 OTA_VERSION_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/version.json"
@@ -164,6 +164,11 @@ def load_config():
                 data = json.load(f)
                 merged = dict(DEFAULT_CONFIG)
                 merged.update(data)
+                # 구버전(v3.3.x 이하, last_manifest_version 미존재)에서 OTA 승격 시
+                # 포스터 자동교체 및 무패치 원격동기화를 자동 활성화하여 구형 포스터 잔존 차단
+                if not data.get("last_manifest_version"):
+                    merged["use_design_rotation"] = True
+                    merged["auto_campaign_sync"] = True
                 if not merged.get("presets") or len(merged["presets"]) < 3:
                     merged["presets"] = DEFAULT_PRESETS
                 for i, p in enumerate(merged["presets"]):
