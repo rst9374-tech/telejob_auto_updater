@@ -15,7 +15,6 @@ import re
 import json
 import time
 import uuid
-import shutil
 import ctypes
 import winreg
 import hashlib
@@ -28,9 +27,13 @@ import urllib.request
 import urllib.parse
 import http.cookiejar
 import tkinter as tk
-from tkinter import ttk, messagebox, filedialog
+from tkinter import ttk, messagebox
+try:
+    from tkinter import filedialog
+except Exception:
+    filedialog = None
 
-ENGINE_VERSION = "3.5.0"
+ENGINE_VERSION = "3.5.1"
 WINDOW_TITLE = f"TELEJOB AUTO AD  v{ENGINE_VERSION}"
 MUTEX_NAME = "Global\\TelejobAutoAd_SingleInstance_Mutex_v3"
 OTA_VERSION_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/version.json"
@@ -390,6 +393,8 @@ class TelejobClient:
 
     def __init__(self, timeout=30):
         self.timeout = timeout
+        self._last_upload_ts = 0.0
+        self._session_uploaded_urls = set()
         self.cj = http.cookiejar.CookieJar()
         self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.cj))
         self.opener.addheaders = [
@@ -522,74 +527,94 @@ class TelejobClient:
         file_hash = sha256_file(image_path)
         cache = load_design_cache()
         if file_hash in cache and cache[file_hash].get("url"):
-            return cache[file_hash]["url"], cache[file_hash].get("name", os.path.basename(image_path))
+            cached_url = cache[file_hash]["url"]
+            # 캐시 내에 다른 파일과 URL이 중복되어 있지 않은 경우에만 재사용
+            dup_cnt = sum(1 for v in cache.values() if v.get("url") == cached_url)
+            if dup_cnt == 1:
+                return cached_url, cache[file_hash].get("name", os.path.basename(image_path))
 
-        csrf = self.get_csrf()
-        filename = os.path.basename(image_path)
-        mime_type = mimetypes.guess_type(image_path)[0] or "image/jpeg"
-        with open(image_path, "rb") as f:
-            file_bytes = f.read()
+        # 텔레잡 서버는 업로드 파일명을 초 단위(YYYYMMDDHHMMSS_se.jpg)로 생성하므로
+        # 동일 초 내 연속 업로드 시 파일 덮어쓰기 충돌을 방지하기 위해 최소 1.25초 간격 보장
+        for attempt in range(3):
+            elapsed = time.time() - self._last_upload_ts
+            if self._last_upload_ts > 0 and elapsed < 1.25:
+                time.sleep(1.25 - elapsed)
 
-        boundary = f"----TelejobImgUpload{uuid.uuid4().hex}"
-        parts = []
-        meta_fields = [
-            ("callback", "/resources/smarteditor2/photo_uploader/popup/callback.html"),
-            ("callback_func", f"tmpFrame_{int(time.time())}_func"),
-            ("_csrf", csrf["csrfToken"]),
-        ]
-        for k, v in meta_fields:
+            csrf = self.get_csrf()
+            filename = os.path.basename(image_path)
+            mime_type = mimetypes.guess_type(image_path)[0] or "image/jpeg"
+            with open(image_path, "rb") as f:
+                file_bytes = f.read()
+
+            boundary = f"----TelejobImgUpload{uuid.uuid4().hex}"
+            parts = []
+            meta_fields = [
+                ("callback", "/resources/smarteditor2/photo_uploader/popup/callback.html"),
+                ("callback_func", f"tmpFrame_{int(time.time())}_func"),
+                ("_csrf", csrf["csrfToken"]),
+            ]
+            for k, v in meta_fields:
+                parts.append(f"--{boundary}\r\n".encode("utf-8"))
+                parts.append(f'Content-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode("utf-8"))
+
             parts.append(f"--{boundary}\r\n".encode("utf-8"))
-            parts.append(f'Content-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode("utf-8"))
+            parts.append(
+                f'Content-Disposition: form-data; name="fileData"; filename="{filename}"\r\n'
+                f"Content-Type: {mime_type}\r\n\r\n".encode("utf-8")
+            )
+            parts.append(file_bytes)
+            parts.append(b"\r\n")
+            parts.append(f"--{boundary}--\r\n".encode("utf-8"))
+            body = b"".join(parts)
 
-        parts.append(f"--{boundary}\r\n".encode("utf-8"))
-        parts.append(
-            f'Content-Disposition: form-data; name="fileData"; filename="{filename}"\r\n'
-            f"Content-Type: {mime_type}\r\n\r\n".encode("utf-8")
-        )
-        parts.append(file_bytes)
-        parts.append(b"\r\n")
-        parts.append(f"--{boundary}--\r\n".encode("utf-8"))
-        body = b"".join(parts)
+            req = urllib.request.Request(
+                f"{self.BASE_URL}/pages/editor/imageUpload",
+                data=body,
+                headers={
+                    "Content-Type": f"multipart/form-data; boundary={boundary}",
+                    "X-CSRF-TOKEN": csrf["csrfToken"],
+                    "Referer": f"{self.BASE_URL}/resources/smarteditor2/photo_uploader/popup/photo_uploader.html",
+                },
+            )
+            with self.opener.open(req, timeout=self.timeout) as resp:
+                final_url = resp.geturl()
+                resp_text = resp.read().decode("utf-8", errors="ignore")
+            self._last_upload_ts = time.time()
 
-        req = urllib.request.Request(
-            f"{self.BASE_URL}/pages/editor/imageUpload",
-            data=body,
-            headers={
-                "Content-Type": f"multipart/form-data; boundary={boundary}",
-                "X-CSRF-TOKEN": csrf["csrfToken"],
-                "Referer": f"{self.BASE_URL}/resources/smarteditor2/photo_uploader/popup/photo_uploader.html",
-            },
-        )
-        with self.opener.open(req, timeout=self.timeout) as resp:
-            final_url = resp.geturl()
-            resp_text = resp.read().decode("utf-8", errors="ignore")
+            # 1) 리다이렉트 URL 쿼리에서 sFileURL 추출
+            parsed_q = urllib.parse.parse_qs(urllib.parse.urlparse(final_url).query)
+            s_file_url = parsed_q.get("sFileURL", [""])[0]
+            s_file_name = parsed_q.get("sFileName", [filename])[0]
 
-        # 1) 리다이렉트 URL 쿼리에서 sFileURL 추출
-        parsed_q = urllib.parse.parse_qs(urllib.parse.urlparse(final_url).query)
-        s_file_url = parsed_q.get("sFileURL", [""])[0]
-        s_file_name = parsed_q.get("sFileName", [filename])[0]
+            # 2) 응답 본문(HTML/JS/쿼리스트링)에서 fallback 추출
+            if not s_file_url:
+                m = re.search(r"sFileURL=([^&\"'\s<>]+)", resp_text)
+                if m:
+                    s_file_url = urllib.parse.unquote(m.group(1))
+            if not s_file_url:
+                m = re.search(r"(/File_upload/[^\"'\s&<>]+)", resp_text)
+                if m:
+                    s_file_url = m.group(1)
 
-        # 2) 응답 본문(HTML/JS/쿼리스트링)에서 fallback 추출
-        if not s_file_url:
-            m = re.search(r"sFileURL=([^&\"'\s<>]+)", resp_text)
-            if m:
-                s_file_url = urllib.parse.unquote(m.group(1))
-        if not s_file_url:
-            m = re.search(r"(/File_upload/[^\"'\s&<>]+)", resp_text)
-            if m:
-                s_file_url = m.group(1)
+            if not s_file_url:
+                raise RuntimeError(f"이미지 업로드 URL 파싱 실패 (final_url={final_url[:120]})")
 
-        if not s_file_url:
-            raise RuntimeError(f"이미지 업로드 URL 파싱 실패 (final_url={final_url[:120]})")
+            # 초 단위 충돌로 직전 URL과 동일하면 1.3초 대기 후 재업로드
+            if s_file_url in self._session_uploaded_urls:
+                time.sleep(1.3)
+                continue
 
-        cache[file_hash] = {
-            "url": s_file_url,
-            "name": s_file_name,
-            "localFile": filename,
-            "uploadedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        }
-        save_design_cache(cache)
-        return s_file_url, s_file_name
+            self._session_uploaded_urls.add(s_file_url)
+            cache[file_hash] = {
+                "url": s_file_url,
+                "name": s_file_name,
+                "localFile": filename,
+                "uploadedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            }
+            save_design_cache(cache)
+            return s_file_url, s_file_name
+
+        raise RuntimeError(f"이미지 업로드 타임스탬프 충돌 해소 실패 ({filename})")
 
     @staticmethod
     def build_wi_content_html(uploaded_items):
@@ -1022,11 +1047,31 @@ class TelejobApp:
         self.log_box.pack(fill="both", expand=True)
 
     def _pick_design_file(self, target_var):
-        paths = filedialog.askopenfilenames(
-            title="포스터 이미지 선택 (복수 선택 가능 · 1~5장)",
-            initialdir=DESIGN_DIR,
-            filetypes=[("이미지 파일", "*.jpg *.jpeg *.png *.gif *.bmp"), ("모든 파일", "*.*")]
-        )
+        if filedialog is not None:
+            paths = filedialog.askopenfilenames(
+                title="포스터 이미지 선택 (복수 선택 가능 · 1~5장)",
+                initialdir=DESIGN_DIR,
+                filetypes=[("이미지 파일", "*.jpg *.jpeg *.png *.gif *.bmp"), ("모든 파일", "*.*")]
+            )
+        else:
+            # 구버전 EXE(_internal에 tkinter.filedialog 미포함) 호환용 Windows OpenFileDialog 폴백
+            try:
+                ps_cmd = (
+                    "Add-Type -AssemblyName System.Windows.Forms; "
+                    "$d = New-Object System.Windows.Forms.OpenFileDialog; "
+                    "$d.Multiselect = $true; "
+                    f"$d.InitialDirectory = '{DESIGN_DIR.replace(chr(39), chr(39)*2)}'; "
+                    "$d.Filter = 'Image Files|*.jpg;*.jpeg;*.png;*.gif;*.bmp|All Files|*.*'; "
+                    "if ($d.ShowDialog() -eq 'OK') { $d.FileNames -join \"`n\" }"
+                )
+                out = subprocess.check_output(
+                    ["powershell", "-NoProfile", "-STA", "-Command", ps_cmd],
+                    text=True, encoding="utf-8", errors="ignore"
+                ).strip()
+                paths = [line.strip() for line in out.splitlines() if line.strip()]
+            except Exception as e:
+                messagebox.showinfo("안내", f"designs 폴더에 이미지를 넣고 파일명을 직접 입력해 주세요.\n({e})")
+                return
         if not paths:
             return
         names = []
@@ -1035,7 +1080,8 @@ class TelejobApp:
             dest = os.path.join(DESIGN_DIR, fname)
             if os.path.abspath(path) != os.path.abspath(dest):
                 try:
-                    shutil.copy2(path, dest)
+                    with open(path, "rb") as sf, open(dest, "wb") as df:
+                        df.write(sf.read())
                 except Exception as e:
                     self.log(f"이미지 복사 실패({fname}): {e}")
                     continue
