@@ -1,5 +1,5 @@
 {
-  "manifest_version": "2026-12-v2-5pages",
+  "manifest_version": "2026-12-v3-case1-case2",
   "season_label": "2026년 12월 크리스마스 리쿠르팅 시즌 (5장 풀 상세페이지)",
   "announcement_no": "L-2026-08-004",
   "contact": {
@@ -66,43 +66,43 @@
       "id": "case2_career_6000",
       "slot": "B",
       "active": true,
-      "name": "B안 (경력/6000%·미체결DB)",
+      "name": "B안 (12월 프로신입·모던화이트 5장)",
       "subTitle": "최대6000%지급",
       "title": "라이나원(직영)IMC센터/미체결디비/아웃바운드",
       "keyword": "아웃바운드,라이나원,보험,콜센터,동의콜",
-      "imageFile": "case1_p1.jpg,case1_p2.jpg,case1_p3.jpg,case1_p4.jpg,case1_p5.jpg",
+      "imageFile": "case2_p1.jpg,case2_p2.jpg,case2_p3.jpg,case2_p4.jpg,case2_p5.jpg",
       "imageFiles": [
-        "case1_p1.jpg",
-        "case1_p2.jpg",
-        "case1_p3.jpg",
-        "case1_p4.jpg",
-        "case1_p5.jpg"
+        "case2_p1.jpg",
+        "case2_p2.jpg",
+        "case2_p3.jpg",
+        "case2_p4.jpg",
+        "case2_p5.jpg"
       ],
       "images": [
         {
-          "file": "case1_p1.jpg",
-          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p1.jpg",
-          "sha256": "e7c25a15204fe82cab7b9f32e5e9c85e6c5aa0a68e60217495e65fcb934f5b1d"
+          "file": "case2_p1.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p1.jpg",
+          "sha256": "c126e1743b439b7c4e3fe577b1e047a25a86df84c97382a7d509676d4b982622"
         },
         {
-          "file": "case1_p2.jpg",
-          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p2.jpg",
-          "sha256": "741c855c7b03e4c645d83bf88c7d445872f2e422923c7f3c32cc00dd5a3655db"
+          "file": "case2_p2.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p2.jpg",
+          "sha256": "f541997b231a8601981c44ff3ad00a62d545cff16f2953baf1a580f67db65bdf"
         },
         {
-          "file": "case1_p3.jpg",
-          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p3.jpg",
-          "sha256": "74783e4c6adca5be7a5bd3f7d1fe3d1541697ac8c602795a563b922a64e04754"
+          "file": "case2_p3.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p3.jpg",
+          "sha256": "fb3f13a0ff4319f29667325025692a02939999242c4d49e26e15ebdf1f314d71"
         },
         {
-          "file": "case1_p4.jpg",
-          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p4.jpg",
-          "sha256": "25f0a3aea8fec7869276af5a851b442eac8485bdb46b46f70453d9b14744f687"
+          "file": "case2_p4.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p4.jpg",
+          "sha256": "2441ffad748e4d91478ebd595d88b1af114a870add373fbd256352b1f06f227c"
         },
         {
-          "file": "case1_p5.jpg",
-          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p5.jpg",
-          "sha256": "939b82a46df3a57fd5c3ee30e877131c3bf0700f6e8fe0737f3aca9f2d2cd284"
+          "file": "case2_p5.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p5.jpg",
+          "sha256": "e5ed2f0311e16ea67fbc07676b2213a342a7c23bbb89d4a8ad98d1692dec6ace"
         }
       ],
       "sns": {
