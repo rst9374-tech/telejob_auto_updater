@@ -33,7 +33,7 @@ try:
 except Exception:
     filedialog = None
 
-ENGINE_VERSION = "3.5.6"
+ENGINE_VERSION = "3.5.7"
 WINDOW_TITLE = f"TELEJOB AUTO AD  v{ENGINE_VERSION}"
 MUTEX_NAME = "Global\\TelejobAutoAd_SingleInstance_Mutex_v3"
 OTA_VERSION_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/version.json"
@@ -512,7 +512,14 @@ class TelejobClient:
             raise RuntimeError(f"복제 실패({wi_seq}): {res}")
         return res
 
+    def close_post(self, wi_seq):
+        return self.post_ajax("/corp/wantedmgr/setWantedOpenProc", {"wiSeq": wi_seq, "wiOpenYn": "N"})
+
     def delete_post(self, wi_seq):
+        try:
+            self.close_post(wi_seq)
+        except Exception:
+            pass
         res = self.post_ajax("/corp/wantedmgr/setWantedDelete", {"wiSeq": wi_seq})
         if res.get("result") != "SUCC":
             raise RuntimeError(f"삭제 실패({wi_seq}): {res}")
