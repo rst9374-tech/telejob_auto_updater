@@ -33,14 +33,14 @@ try:
 except Exception:
     filedialog = None
 
-ENGINE_VERSION = "3.5.8"
+ENGINE_VERSION = "3.5.9"
 WINDOW_TITLE = f"TELEJOB AUTO AD  v{ENGINE_VERSION}"
 MUTEX_NAME = "Global\\TelejobAutoAd_SingleInstance_Mutex_v3"
 OTA_VERSION_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/version.json"
 OTA_ENGINE_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/telejob_engine.py"
 CAMPAIGN_MANIFEST_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/campaigns_manifest.json"
 TELEJOB_PUBLIC_LIST_URL = "https://www.telejob.co.kr/pages/job/list"
-TELEJOB_POST_VIEW_URL = "https://www.telejob.co.kr/pages/job/view?wiSeq="
+TELEJOB_POST_VIEW_URL = "https://www.telejob.co.kr/pages/wa/view?wiSeq="
 RUN_REG_PATH = r"Software\Microsoft\Windows\CurrentVersion\Run"
 RUN_REG_NAME = "TelejobAutoAd"
 
@@ -1361,19 +1361,6 @@ class TelejobApp:
             if not active_before and not stored_before:
                 raise RuntimeError("등록된 원본 공고가 없습니다.")
 
-            source_seq = active_before[0]["wiSeq"] if active_before else stored_before[0]["wiSeq"]
-            client.copy_post(source_seq)
-
-            deleted_seq = "-"
-            if len(active_before) >= 3:
-                deleted_seq = active_before[-1]["wiSeq"]
-                client.delete_post(deleted_seq)
-
-            stored_after_copy = client.get_stored_posts()
-            if not stored_after_copy:
-                raise RuntimeError("복제 공고 조회 실패")
-            new_seq = stored_after_copy[0]["wiSeq"]
-
             presets = self.cfg.get("presets", DEFAULT_PRESETS)
             next_idx = (int(self.cfg.get("last_preset_index", -1)) + 1) % len(presets)
             chosen_preset = presets[next_idx] if self.cfg.get("use_abc_rotation", True) else None
@@ -1388,16 +1375,35 @@ class TelejobApp:
             if chosen_preset or image_paths:
                 img_tag = f" + 포스터({len(image_paths)}장)" if image_paths else ""
                 tag_name = f"{chr(65+next_idx)}안({presets[next_idx]['subTitle']}){img_tag}"
-                client.update_post_preset_and_design(new_seq, preset=chosen_preset, image_paths=image_paths or None)
-                self.cfg["last_preset_index"] = next_idx
-                save_config(self.cfg)
 
-            client.open_post(new_seq)
-
-            active_after = client.get_active_posts()
-            self.update_table(active_after)
-            self.success_count += 1
-            self.log(f"갱신 완료  |  복제 #{source_seq} -> 삭제 #{deleted_seq} -> 신규 #{new_seq} [{tag_name}] 게재")
+            if len(active_before) >= 3:
+                # 무삭제 제자리 끌어올리기(WI_MDATE 갱신): 공고번호 유지 · 유령/비활성 공고 0건 원천 차단
+                target_seq = active_before[-1]["wiSeq"]
+                client.update_post_preset_and_design(target_seq, preset=chosen_preset, image_paths=image_paths or None)
+                if chosen_preset or image_paths:
+                    self.cfg["last_preset_index"] = next_idx
+                    save_config(self.cfg)
+                active_after = client.get_active_posts()
+                self.update_table(active_after)
+                self.success_count += 1
+                self.log(f"무삭제 1위 끌어올리기 완료  |  #{target_seq} [{tag_name}] (삭제 0건 · 유령공고 0건)")
+            else:
+                # 활성 공고 3개 미만일 때만 신규 복제 보충
+                source_seq = active_before[0]["wiSeq"] if active_before else stored_before[0]["wiSeq"]
+                client.copy_post(source_seq)
+                stored_after_copy = client.get_stored_posts()
+                if not stored_after_copy:
+                    raise RuntimeError("복제 공고 조회 실패")
+                new_seq = stored_after_copy[0]["wiSeq"]
+                if chosen_preset or image_paths:
+                    client.update_post_preset_and_design(new_seq, preset=chosen_preset, image_paths=image_paths or None)
+                    self.cfg["last_preset_index"] = next_idx
+                    save_config(self.cfg)
+                client.open_post(new_seq)
+                active_after = client.get_active_posts()
+                self.update_table(active_after)
+                self.success_count += 1
+                self.log(f"보충 게재 완료  |  복제 #{source_seq} -> 신규 #{new_seq} [{tag_name}] 게재")
 
         except Exception as e:
             self.fail_count += 1
