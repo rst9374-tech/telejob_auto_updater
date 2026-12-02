@@ -1,5 +1,5 @@
 {
-  "manifest_version": "2026-12-v9-lina-jongno-final",
+  "manifest_version": "2026-12-v10-linaone-direct-final",
   "season_label": "2026년 12월 위촉자 리쿠르팅 프로모션 (총 8,000% + 매월 MMP 50% · 스튜디오 첫 장 추가 3대 장르 18장 완전체)",
   "announcement_no": "L-2026-12-004",
   "contact": {
@@ -18,7 +18,7 @@
       "active": true,
       "name": "A안 (12월 프로신입·8000%·딥네이비 산타 6장)",
       "subTitle": "8000%지급/프로신입",
-      "title": "라이나종로본부/프로신입/8000%/교육비200만",
+      "title": "라이나원직영/프로신입/8000%지급/교육비200만",
       "keyword": "라이나생보,OB채널,8000%지급,프로신입,교육비",
       "imageFile": "case1_p0.jpg,case1_p1.jpg,case1_p2.jpg,case1_p3.jpg,case1_p4.jpg,case1_p5.jpg",
       "imageFiles": [
@@ -84,7 +84,7 @@
       "active": true,
       "name": "B안 (경력 8000%·매월50%·웜 테라코타 6장)",
       "subTitle": "경력8000%/매월50%",
-      "title": "경력8000%/라이나종로본부/매월50%/미체결DB",
+      "title": "경력8000%/라이나원직영/매월50%/미체결DB",
       "keyword": "8000%지급,매월50%,경력위촉,미체결DB,라이나원",
       "imageFile": "case2_p0.jpg,case2_p1.jpg,case2_p2.jpg,case2_p3.jpg,case2_p4.jpg,case2_p5.jpg",
       "imageFiles": [
@@ -149,8 +149,8 @@
       "slot": "C",
       "active": true,
       "name": "C안 (광화문 주5일·8000%·에메랄드/크리스마스 6장)",
-      "subTitle": "종로내근/주5일칼퇴",
-      "title": "주5일내근/라이나종로본부/동의콜/8000%지급",
+      "subTitle": "광화문내근/주5일",
+      "title": "주5일내근/라이나원직영/동의콜/8000%지급",
       "keyword": "광화문내근,주5일,동의콜,8000%지급,라이나원",
       "imageFile": "case3_p0.jpg,case3_p1.jpg,case3_p2.jpg,case3_p3.jpg,case3_p4.jpg,case3_p5.jpg",
       "imageFiles": [
