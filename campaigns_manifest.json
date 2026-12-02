@@ -1,7 +1,7 @@
 {
-  "manifest_version": "2026-12-v7-8000pct-final",
-  "season_label": "2026년 12월 위촉자 리쿠르팅 프로모션 (총 8,000% + 매월 MMP 50% · 3대 장르 15장 완전체)",
-  "announcement_no": "L-2026-08-004",
+  "manifest_version": "2026-12-v8-studio-p0-final",
+  "season_label": "2026년 12월 위촉자 리쿠르팅 프로모션 (총 8,000% + 매월 MMP 50% · 스튜디오 첫 장 추가 3대 장르 18장 완전체)",
+  "announcement_no": "L-2026-12-004",
   "contact": {
     "manager": "이수연 팀장",
     "phone": "010-5208-9363",
@@ -16,12 +16,13 @@
       "id": "case1_pro_rookie_full5",
       "slot": "A",
       "active": true,
-      "name": "A안 (12월 프로신입·8000%·딥네이비 산타 5장)",
+      "name": "A안 (12월 프로신입·8000%·딥네이비 산타 6장)",
       "subTitle": "8000%지급/프로신입",
       "title": "라이나OB프로신입/8000%지급/교육비200만",
       "keyword": "라이나생보,OB채널,8000%지급,프로신입,교육비",
-      "imageFile": "case1_p1.jpg,case1_p2.jpg,case1_p3.jpg,case1_p4.jpg,case1_p5.jpg",
+      "imageFile": "case1_p0.jpg,case1_p1.jpg,case1_p2.jpg,case1_p3.jpg,case1_p4.jpg,case1_p5.jpg",
       "imageFiles": [
+        "case1_p0.jpg",
         "case1_p1.jpg",
         "case1_p2.jpg",
         "case1_p3.jpg",
@@ -30,9 +31,14 @@
       ],
       "images": [
         {
+          "file": "case1_p0.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p0.jpg",
+          "sha256": "e7a5276da961ba5ebc1f41fac9e4a78ea3f91b7fea2852add787e58de90b4378"
+        },
+        {
           "file": "case1_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p1.jpg",
-          "sha256": "d29ce7becc35132fa13d5cd4e2062348ca123b959174893a7d7007d8ae048722"
+          "sha256": "23fcde61b21d6ae2848d63bfde408bf2ef1fd065faf42e0424051ec1be460451"
         },
         {
           "file": "case1_p2.jpg",
@@ -76,12 +82,13 @@
       "id": "case2_career_8000",
       "slot": "B",
       "active": true,
-      "name": "B안 (경력/8000%·웜 테라코타 벤토 5장)",
-      "subTitle": "8000%지급/매월50%",
-      "title": "라이나원직영/8000%지급/미체결DB/아웃바운드",
-      "keyword": "8000%지급,아웃바운드,라이나원,보험,동의콜",
-      "imageFile": "case2_p1.jpg,case2_p2.jpg,case2_p3.jpg,case2_p4.jpg,case2_p5.jpg",
+      "name": "B안 (경력 8000%·매월50%·웜 테라코타 6장)",
+      "subTitle": "경력8000%/매월50%",
+      "title": "경력8000%지급/매월50%지원/미체결DB제공",
+      "keyword": "8000%지급,매월50%,경력위촉,미체결DB,라이나원",
+      "imageFile": "case2_p0.jpg,case2_p1.jpg,case2_p2.jpg,case2_p3.jpg,case2_p4.jpg,case2_p5.jpg",
       "imageFiles": [
+        "case2_p0.jpg",
         "case2_p1.jpg",
         "case2_p2.jpg",
         "case2_p3.jpg",
@@ -90,9 +97,14 @@
       ],
       "images": [
         {
+          "file": "case2_p0.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p0.jpg",
+          "sha256": "5634af939070875a41028a6f88599721126dca79872adedcea38599b6155b1f3"
+        },
+        {
           "file": "case2_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p1.jpg",
-          "sha256": "2cebdab175766ec485f081c7db17d47d82d660ea704dc0b264d347dd3d5dc87b"
+          "sha256": "aa61b8596a0d96f179e7850902fddcf7026617004b7b485de448cbebf7811689"
         },
         {
           "file": "case2_p2.jpg",
@@ -136,12 +148,13 @@
       "id": "case3_worklife_env",
       "slot": "C",
       "active": true,
-      "name": "C안 (워라밸/8000%·크리스마스 초대장 5장)",
-      "subTitle": "주5일/8000%지급",
-      "title": "라이나원직영/8000%지급/주5일/동의콜위촉",
-      "keyword": "8000%지급,보험TM,광화문,주5일내근,상담원",
-      "imageFile": "case3_p1.jpg,case3_p2.jpg,case3_p3.jpg,case3_p4.jpg,case3_p5.jpg",
+      "name": "C안 (광화문 주5일·8000%·에메랄드/크리스마스 6장)",
+      "subTitle": "광화문내근/주5일",
+      "title": "광화문주5일내근/동의콜위촉/8000%특별지원",
+      "keyword": "광화문내근,주5일,동의콜,8000%지급,라이나원",
+      "imageFile": "case3_p0.jpg,case3_p1.jpg,case3_p2.jpg,case3_p3.jpg,case3_p4.jpg,case3_p5.jpg",
       "imageFiles": [
+        "case3_p0.jpg",
         "case3_p1.jpg",
         "case3_p2.jpg",
         "case3_p3.jpg",
@@ -150,9 +163,14 @@
       ],
       "images": [
         {
+          "file": "case3_p0.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p0.jpg",
+          "sha256": "ab9eabb8859184880c0f44efa0ef8aaa36e2fb22d80643833aae21da92fa82d9"
+        },
+        {
           "file": "case3_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p1.jpg",
-          "sha256": "2d9312b833f9f5201c9ad4ae1ced539f8359a374a6959276ee1bde3229d816df"
+          "sha256": "785ce47df39819471b1c046af4fa1930f006c1d713f74f2c0bc194e978429d5f"
         },
         {
           "file": "case3_p2.jpg",
