@@ -33,7 +33,7 @@ try:
 except Exception:
     filedialog = None
 
-ENGINE_VERSION = "3.5.7"
+ENGINE_VERSION = "3.5.8"
 WINDOW_TITLE = f"TELEJOB AUTO AD  v{ENGINE_VERSION}"
 MUTEX_NAME = "Global\\TelejobAutoAd_SingleInstance_Mutex_v3"
 OTA_VERSION_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/version.json"
@@ -1019,25 +1019,29 @@ class TelejobApp:
             fg=self.FG_MUTED, bg=self.BG_CARD
         ).pack(side="left")
         tk.Label(
-            hdr_b, text="항목 더블클릭 시 해당 공고 웹페이지 열기", font=("맑은 고딕", 8),
+            hdr_b, text="🔗 열기 클릭 또는 항목 더블클릭 시 공고 바로 열기", font=("맑은 고딕", 8),
             fg=self.FG_MUTED, bg=self.BG_CARD
         ).pack(side="right")
 
-        cols = ("rank", "wiSeq", "subTitle", "title", "modDate")
+        cols = ("rank", "wiSeq", "subTitle", "title", "link", "modDate")
         self.tree = ttk.Treeview(board_card, columns=cols, show="headings", height=3, style="Dark.Treeview")
         self.tree.heading("rank", text="순위")
         self.tree.heading("wiSeq", text="공고번호")
         self.tree.heading("subTitle", text="부제목")
         self.tree.heading("title", text="채용공고 제목")
+        self.tree.heading("link", text="링크")
         self.tree.heading("modDate", text="최근 등록일시")
 
-        self.tree.column("rank", width=55, anchor="center")
-        self.tree.column("wiSeq", width=95, anchor="center")
-        self.tree.column("subTitle", width=140, anchor="center")
-        self.tree.column("title", width=480, anchor="w")
+        self.tree.column("rank", width=50, anchor="center")
+        self.tree.column("wiSeq", width=85, anchor="center")
+        self.tree.column("subTitle", width=135, anchor="center")
+        self.tree.column("title", width=405, anchor="w")
+        self.tree.column("link", width=95, anchor="center")
         self.tree.column("modDate", width=165, anchor="center")
         self.tree.pack(fill="x")
         self.tree.bind("<Double-1>", self.on_tree_double_click)
+        self.tree.bind("<ButtonRelease-1>", self.on_tree_click)
+        self.tree.bind("<Motion>", self.on_tree_motion)
 
         # 5. 하단 미니멀 콘솔 로그
         log_outer = tk.Frame(self.root, bg=self.BORDER, padx=1, pady=1)
@@ -1106,16 +1110,31 @@ class TelejobApp:
         self.log(f"웹 브라우저 열기 -> {TELEJOB_PUBLIC_LIST_URL}")
         webbrowser.open(TELEJOB_PUBLIC_LIST_URL)
 
-    def on_tree_double_click(self, event):
-        selected = self.tree.selection()
-        if not selected:
-            return
-        vals = self.tree.item(selected[0], "values")
+    def _open_tree_row_link(self, item_id):
+        vals = self.tree.item(item_id, "values")
         if vals and len(vals) >= 2:
             wi_seq = vals[1]
             url = f"{TELEJOB_POST_VIEW_URL}{wi_seq}"
             self.log(f"공고 상세페이지 열기 (#{wi_seq}) -> {url}")
             webbrowser.open(url)
+
+    def on_tree_click(self, event):
+        region = self.tree.identify("region", event.x, event.y)
+        col = self.tree.identify_column(event.x)
+        row_id = self.tree.identify_row(event.y)
+        if region == "cell" and col == "#5" and row_id:
+            self._open_tree_row_link(row_id)
+
+    def on_tree_motion(self, event):
+        region = self.tree.identify("region", event.x, event.y)
+        col = self.tree.identify_column(event.x)
+        self.tree.configure(cursor="hand2" if (region == "cell" and col == "#5") else "")
+
+    def on_tree_double_click(self, event):
+        selected = self.tree.selection()
+        if not selected:
+            return
+        self._open_tree_row_link(selected[0])
 
     def log(self, msg):
         now_str = datetime.datetime.now().strftime("%H:%M:%S")
@@ -1208,7 +1227,7 @@ class TelejobApp:
                 self.tree.delete(item)
             for idx, p in enumerate(posts, 1):
                 self.tree.insert("", "end", values=(
-                    f"#{idx}", p["wiSeq"], p["subTitle"], p["title"], p["modDate"]
+                    f"#{idx}", p["wiSeq"], p["subTitle"], p["title"], "🔗 열기 ↗", p["modDate"]
                 ))
         self.root.after(0, _update)
 
