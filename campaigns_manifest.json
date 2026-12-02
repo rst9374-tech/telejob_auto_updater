@@ -1,6 +1,6 @@
 {
-  "manifest_version": "2026-12-v10-linaone-direct-final",
-  "season_label": "2026년 12월 위촉자 리쿠르팅 프로모션 (총 8,000% + 매월 MMP 50% · 스튜디오 첫 장 추가 3대 장르 18장 완전체)",
+  "manifest_version": "2026-12-v11-golden9-final",
+  "season_label": "2026년 12월 위촉자 황금비율 9-Case (3세트 · 60분 무삭제 순환 · 9인 9색 스튜디오 첫 장)",
   "announcement_no": "L-2026-12-004",
   "contact": {
     "manager": "이수연 팀장",
@@ -13,13 +13,13 @@
   ],
   "cases": [
     {
-      "id": "case1_pro_rookie_full5",
-      "slot": "A",
+      "id": "case1_pro_rookie",
+      "slot": "1",
       "active": true,
-      "name": "A안 (12월 프로신입·8000%·딥네이비 산타 6장)",
+      "name": "1안 (버건디 산타 · 프로신입)",
       "subTitle": "8000%지급/프로신입",
       "title": "라이나원직영/프로신입/8000%지급/교육비200만",
-      "keyword": "라이나생보,OB채널,8000%지급,프로신입,교육비",
+      "keyword": "라이나원,OB채널,8000%지급,프로신입,교육비",
       "imageFile": "case1_p0.jpg,case1_p1.jpg,case1_p2.jpg,case1_p3.jpg,case1_p4.jpg,case1_p5.jpg",
       "imageFiles": [
         "case1_p0.jpg",
@@ -61,31 +61,16 @@
           "sha256": "939b82a46df3a57fd5c3ee30e877131c3bf0700f6e8fe0737f3aca9f2d2cd284"
         }
       ],
-      "sns": {
-        "angle": "12월 생보 OB채널 위촉자 프로신입 + 경력시책 총 8,000%(매월 MMP 50% + 14~17차월 각 2,000%) 풀 상세",
-        "hook": "12월 위촉자 특별 지원! 첫 달 교육비 200만 + 경력시책 매월 MMP 50% & 총 8,000% 지급",
-        "youtube_title": "12월 라이나생명 OB채널 위촉자 8,000% 지급! 프로신입·경력 특별 지원 #Shorts",
-        "hashtags": [
-          "#라이나생명",
-          "#OB채널",
-          "#8000프로지급",
-          "#프로신입",
-          "#경력리쿠르팅",
-          "#보험설계사위촉",
-          "#12월모집",
-          "#이수연팀장"
-        ]
-      },
       "contact_label": "010-5208-9363 · 이수연 팀장"
     },
     {
       "id": "case2_career_8000",
-      "slot": "B",
+      "slot": "2",
       "active": true,
-      "name": "B안 (경력 8000%·매월50%·웜 테라코타 6장)",
+      "name": "2안 (테라코타 · 경력 8000%)",
       "subTitle": "경력8000%/매월50%",
       "title": "경력8000%/라이나원직영/매월50%/미체결DB",
-      "keyword": "8000%지급,매월50%,경력위촉,미체결DB,라이나원",
+      "keyword": "8000%지급,매월50%,경력,미체결DB,라이나원",
       "imageFile": "case2_p0.jpg,case2_p1.jpg,case2_p2.jpg,case2_p3.jpg,case2_p4.jpg,case2_p5.jpg",
       "imageFiles": [
         "case2_p0.jpg",
@@ -127,28 +112,13 @@
           "sha256": "02384c89b5b1a63b4f582c2cf6f762d81f0cb604fdca8e783f62794444144a3d"
         }
       ],
-      "sns": {
-        "angle": "전직 수당 250만원 이상 경력직 대상 12월 위촉 시책1(매월 MMP 50% 12개월) + 시책2(14~17차월 각 2,000% 총 8,000%)",
-        "hook": "12월 경력 위촉자 8,000% 파격 지급! 매월 정산 MMP 50% + 1차월 13~16회차 각 2,000%!",
-        "youtube_title": "12월 보험TM 경력 위촉자 총 8,000% 지급 + 매월 50% | 라이나원 직영 IMC센터 #Shorts",
-        "hashtags": [
-          "#라이나생명",
-          "#라이나원",
-          "#8000프로지급",
-          "#경력리쿠르팅",
-          "#보험TM",
-          "#미체결DB",
-          "#12월이직",
-          "#광화문IMC센터"
-        ]
-      },
       "contact_label": "010-5208-9363 · 채용담당자"
     },
     {
-      "id": "case3_worklife_env",
-      "slot": "C",
+      "id": "case3_worklife",
+      "slot": "3",
       "active": true,
-      "name": "C안 (광화문 주5일·8000%·에메랄드/크리스마스 6장)",
+      "name": "3안 (에메랄드 · 주5일 내근)",
       "subTitle": "광화문내근/주5일",
       "title": "주5일내근/라이나원직영/동의콜/8000%지급",
       "keyword": "광화문내근,주5일,동의콜,8000%지급,라이나원",
@@ -193,22 +163,313 @@
           "sha256": "6f701bcfe1a7aa0e7f987e7b0c839a021db065b6e1206e7574f9aee56458a981"
         }
       ],
-      "sns": {
-        "angle": "10시 출근 5시30분 칼퇴근 주5일 워라밸 + 12월 위촉자 경력시책 총 8,000% + 매월 MMP 50%",
-        "hook": "주 5일 내근 워라밸에 12월 위촉자 8,000% 지급 프로모션까지! 라이나원 직영 동의콜 위촉 안내",
-        "youtube_title": "주5일 내근 워라밸 + 12월 8,000% 지급 프로모션! 라이나원 직영 IMC센터 #Shorts",
-        "hashtags": [
-          "#라이나원",
-          "#8000프로지급",
-          "#주5일내근",
-          "#워라밸",
-          "#동의콜",
-          "#광화문근무",
-          "#12월모집",
-          "#라이나생명"
-        ]
-      },
       "contact_label": "010-5208-9363 · 채용담당자"
+    },
+    {
+      "id": "case4_guaranteed150",
+      "slot": "4",
+      "active": true,
+      "name": "4안 (코발트 · 월1건 150만)",
+      "subTitle": "월1건150만보장",
+      "title": "월1건150만보장/라이나원직영/교육비200만",
+      "keyword": "월1건150만,프로신입,라이나원,교육비200만",
+      "imageFile": "case4_p0.jpg,case1_p1.jpg,case1_p2.jpg,case1_p3.jpg,case1_p4.jpg,case1_p5.jpg",
+      "imageFiles": [
+        "case4_p0.jpg",
+        "case1_p1.jpg",
+        "case1_p2.jpg",
+        "case1_p3.jpg",
+        "case1_p4.jpg",
+        "case1_p5.jpg"
+      ],
+      "images": [
+        {
+          "file": "case4_p0.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case4_p0.jpg",
+          "sha256": "616a927ab9faa3ea9c09279b19e1f58c232ad416d1f4869dcd1331f8f99de464"
+        },
+        {
+          "file": "case1_p1.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p1.jpg",
+          "sha256": "23fcde61b21d6ae2848d63bfde408bf2ef1fd065faf42e0424051ec1be460451"
+        },
+        {
+          "file": "case1_p2.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p2.jpg",
+          "sha256": "b82c65d21a641d3875c387ea1abb621068b661ede7eae8b70e8b0e138a1117a7"
+        },
+        {
+          "file": "case1_p3.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p3.jpg",
+          "sha256": "18b26a48e76b0b400c8e7fcc7657e27c6010c75ffdc9bcc9838ff29a3184489b"
+        },
+        {
+          "file": "case1_p4.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p4.jpg",
+          "sha256": "25f96eb80be13262c630e392f51bf67ff83a82829490eb3acb393aae3373e61a"
+        },
+        {
+          "file": "case1_p5.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p5.jpg",
+          "sha256": "939b82a46df3a57fd5c3ee30e877131c3bf0700f6e8fe0737f3aca9f2d2cd284"
+        }
+      ],
+      "contact_label": "010-5208-9363 · 광화문 IMC센터 채용팀"
+    },
+    {
+      "id": "case5_vip_career",
+      "slot": "5",
+      "active": true,
+      "name": "5안 (블랙골드 · VIP 경력)",
+      "subTitle": "전직250만↑우대",
+      "title": "VIP경력8000%/라이나원직영/매월MMP50%",
+      "keyword": "경력우대,8000%,매월50%,라이나원,OB채널",
+      "imageFile": "case5_p0.jpg,case2_p1.jpg,case2_p2.jpg,case2_p3.jpg,case2_p4.jpg,case2_p5.jpg",
+      "imageFiles": [
+        "case5_p0.jpg",
+        "case2_p1.jpg",
+        "case2_p2.jpg",
+        "case2_p3.jpg",
+        "case2_p4.jpg",
+        "case2_p5.jpg"
+      ],
+      "images": [
+        {
+          "file": "case5_p0.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case5_p0.jpg",
+          "sha256": "eac50af25bb54e0a9ea548d259ba873b659aed7837ac9e645fac4ac24d790537"
+        },
+        {
+          "file": "case2_p1.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p1.jpg",
+          "sha256": "aa61b8596a0d96f179e7850902fddcf7026617004b7b485de448cbebf7811689"
+        },
+        {
+          "file": "case2_p2.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p2.jpg",
+          "sha256": "b24c3b6cfdf11722b57920151d24cffa4ea141937003fc686dc4d421b0d69615"
+        },
+        {
+          "file": "case2_p3.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p3.jpg",
+          "sha256": "a747be7684ad59257fbb23bdcf722aa19eb57ca097eac02385a4026e03b626b9"
+        },
+        {
+          "file": "case2_p4.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p4.jpg",
+          "sha256": "3b12c9b3c40377fff16d8faf4226a5c0d98119cf1348e60ea49661b7684e3590"
+        },
+        {
+          "file": "case2_p5.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p5.jpg",
+          "sha256": "02384c89b5b1a63b4f582c2cf6f762d81f0cb604fdca8e783f62794444144a3d"
+        }
+      ],
+      "contact_label": "010-5208-9363 · 경력위촉 전담팀"
+    },
+    {
+      "id": "case6_peach_worklife",
+      "slot": "6",
+      "active": true,
+      "name": "6안 (피치 · 10시출근 칼퇴)",
+      "subTitle": "10시출근/5시30분",
+      "title": "10시출근5시반칼퇴/라이나원직영/주5일내근",
+      "keyword": "10시출근,칼퇴근,주5일내근,워라밸,라이나원",
+      "imageFile": "case6_p0.jpg,case3_p1.jpg,case3_p2.jpg,case3_p3.jpg,case3_p4.jpg,case3_p5.jpg",
+      "imageFiles": [
+        "case6_p0.jpg",
+        "case3_p1.jpg",
+        "case3_p2.jpg",
+        "case3_p3.jpg",
+        "case3_p4.jpg",
+        "case3_p5.jpg"
+      ],
+      "images": [
+        {
+          "file": "case6_p0.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case6_p0.jpg",
+          "sha256": "44eaa8e16dbd28daad0b5a1d0d2d555bb0729055ee7fab145b16cff9cfaa10cd"
+        },
+        {
+          "file": "case3_p1.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p1.jpg",
+          "sha256": "785ce47df39819471b1c046af4fa1930f006c1d713f74f2c0bc194e978429d5f"
+        },
+        {
+          "file": "case3_p2.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p2.jpg",
+          "sha256": "3d6f814160baa060c9f4d2847acfc90d742789c0cf94a8b802c189412c72b965"
+        },
+        {
+          "file": "case3_p3.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p3.jpg",
+          "sha256": "47f00e3c0fcc2fcbe9f14f7df0768ef44fcfb9728d6a01c2b5064a07abbb6b0f"
+        },
+        {
+          "file": "case3_p4.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p4.jpg",
+          "sha256": "80a4596f14b25113baa068f4de596df32db9bd27fdb3114054fcb1f5fceac417"
+        },
+        {
+          "file": "case3_p5.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p5.jpg",
+          "sha256": "6f701bcfe1a7aa0e7f987e7b0c839a021db065b6e1206e7574f9aee56458a981"
+        }
+      ],
+      "contact_label": "010-5208-9363 · 채용담당자"
+    },
+    {
+      "id": "case7_career_switch",
+      "slot": "7",
+      "active": true,
+      "name": "7안 (스카이블루 · 커리어전환)",
+      "subTitle": "상담·영업경력환영",
+      "title": "상담영업경력환영/라이나원직영/최대1000만",
+      "keyword": "상담경력,영업경력,최대1000만,라이나원,위촉",
+      "imageFile": "case7_p0.jpg,case1_p1.jpg,case1_p2.jpg,case1_p3.jpg,case1_p4.jpg,case1_p5.jpg",
+      "imageFiles": [
+        "case7_p0.jpg",
+        "case1_p1.jpg",
+        "case1_p2.jpg",
+        "case1_p3.jpg",
+        "case1_p4.jpg",
+        "case1_p5.jpg"
+      ],
+      "images": [
+        {
+          "file": "case7_p0.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case7_p0.jpg",
+          "sha256": "9856be4071c2349b99a58258fb5c8f6bc2246e207f123b7920780a74040abfdb"
+        },
+        {
+          "file": "case1_p1.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p1.jpg",
+          "sha256": "23fcde61b21d6ae2848d63bfde408bf2ef1fd065faf42e0424051ec1be460451"
+        },
+        {
+          "file": "case1_p2.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p2.jpg",
+          "sha256": "b82c65d21a641d3875c387ea1abb621068b661ede7eae8b70e8b0e138a1117a7"
+        },
+        {
+          "file": "case1_p3.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p3.jpg",
+          "sha256": "18b26a48e76b0b400c8e7fcc7657e27c6010c75ffdc9bcc9838ff29a3184489b"
+        },
+        {
+          "file": "case1_p4.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p4.jpg",
+          "sha256": "25f96eb80be13262c630e392f51bf67ff83a82829490eb3acb393aae3373e61a"
+        },
+        {
+          "file": "case1_p5.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p5.jpg",
+          "sha256": "939b82a46df3a57fd5c3ee30e877131c3bf0700f6e8fe0737f3aca9f2d2cd284"
+        }
+      ],
+      "contact_label": "010-5208-9363 · OB채널 인사담당"
+    },
+    {
+      "id": "case8_dec_dday",
+      "slot": "8",
+      "active": true,
+      "name": "8안 (딥레드 · 12월 마감임박)",
+      "subTitle": "12월위촉마감임박",
+      "title": "12월마감임박/라이나원직영/총8000%지급",
+      "keyword": "12월프로모션,8000%지급,매월50%,라이나원",
+      "imageFile": "case8_p0.jpg,case2_p1.jpg,case2_p2.jpg,case2_p3.jpg,case2_p4.jpg,case2_p5.jpg",
+      "imageFiles": [
+        "case8_p0.jpg",
+        "case2_p1.jpg",
+        "case2_p2.jpg",
+        "case2_p3.jpg",
+        "case2_p4.jpg",
+        "case2_p5.jpg"
+      ],
+      "images": [
+        {
+          "file": "case8_p0.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case8_p0.jpg",
+          "sha256": "a65bd51eab0977b620c509c0dfbafb6fd54595b9742d8310179f82209b8b8d6b"
+        },
+        {
+          "file": "case2_p1.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p1.jpg",
+          "sha256": "aa61b8596a0d96f179e7850902fddcf7026617004b7b485de448cbebf7811689"
+        },
+        {
+          "file": "case2_p2.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p2.jpg",
+          "sha256": "b24c3b6cfdf11722b57920151d24cffa4ea141937003fc686dc4d421b0d69615"
+        },
+        {
+          "file": "case2_p3.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p3.jpg",
+          "sha256": "a747be7684ad59257fbb23bdcf722aa19eb57ca097eac02385a4026e03b626b9"
+        },
+        {
+          "file": "case2_p4.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p4.jpg",
+          "sha256": "3b12c9b3c40377fff16d8faf4226a5c0d98119cf1348e60ea49661b7684e3590"
+        },
+        {
+          "file": "case2_p5.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p5.jpg",
+          "sha256": "02384c89b5b1a63b4f582c2cf6f762d81f0cb604fdca8e783f62794444144a3d"
+        }
+      ],
+      "contact_label": "010-5208-9363 · 이수연 팀장"
+    },
+    {
+      "id": "case9_db_support",
+      "slot": "9",
+      "active": true,
+      "name": "9안 (차콜민트 · 동의콜DB)",
+      "subTitle": "동의콜·미체결DB",
+      "title": "동의콜DB100%제공/라이나원직영/8000%",
+      "keyword": "동의콜,미체결DB,DB제공,8000%지급,라이나원",
+      "imageFile": "case9_p0.jpg,case3_p1.jpg,case3_p2.jpg,case3_p3.jpg,case3_p4.jpg,case3_p5.jpg",
+      "imageFiles": [
+        "case9_p0.jpg",
+        "case3_p1.jpg",
+        "case3_p2.jpg",
+        "case3_p3.jpg",
+        "case3_p4.jpg",
+        "case3_p5.jpg"
+      ],
+      "images": [
+        {
+          "file": "case9_p0.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case9_p0.jpg",
+          "sha256": "920f0babb457d17797a42c61b33e6701263133af98aaa75c29c86ba7cece76d3"
+        },
+        {
+          "file": "case3_p1.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p1.jpg",
+          "sha256": "785ce47df39819471b1c046af4fa1930f006c1d713f74f2c0bc194e978429d5f"
+        },
+        {
+          "file": "case3_p2.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p2.jpg",
+          "sha256": "3d6f814160baa060c9f4d2847acfc90d742789c0cf94a8b802c189412c72b965"
+        },
+        {
+          "file": "case3_p3.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p3.jpg",
+          "sha256": "47f00e3c0fcc2fcbe9f14f7df0768ef44fcfb9728d6a01c2b5064a07abbb6b0f"
+        },
+        {
+          "file": "case3_p4.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p4.jpg",
+          "sha256": "80a4596f14b25113baa068f4de596df32db9bd27fdb3114054fcb1f5fceac417"
+        },
+        {
+          "file": "case3_p5.jpg",
+          "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p5.jpg",
+          "sha256": "6f701bcfe1a7aa0e7f987e7b0c839a021db065b6e1206e7574f9aee56458a981"
+        }
+      ],
+      "contact_label": "010-5208-9363 · 라이나원 직영 채용팀"
     }
   ],
   "promotion_summary": {

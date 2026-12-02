@@ -33,7 +33,7 @@ try:
 except Exception:
     filedialog = None
 
-ENGINE_VERSION = "3.5.9"
+ENGINE_VERSION = "3.6.0"
 WINDOW_TITLE = f"TELEJOB AUTO AD  v{ENGINE_VERSION}"
 MUTEX_NAME = "Global\\TelejobAutoAd_SingleInstance_Mutex_v3"
 OTA_VERSION_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/version.json"
@@ -298,7 +298,7 @@ def sync_remote_campaigns_manifest(cfg):
         downloaded = 0
         new_presets = []
 
-        for idx, c in enumerate(cases[:3]):
+        for idx, c in enumerate(cases):
             img_files_list = []
             # 1) v3.5+ 다중 images 배열 우선 처리
             if isinstance(c.get("images"), list) and c["images"]:
@@ -1214,7 +1214,8 @@ class TelejobApp:
                 "imageFile": ",".join(img_list),
                 "imageFiles": img_list,
             })
-        self.cfg["presets"] = new_presets
+        existing_extra = self.cfg.get("presets", [])[len(new_presets):]
+        self.cfg["presets"] = new_presets + existing_extra
 
         save_config(self.cfg)
         self.log(
@@ -1374,7 +1375,7 @@ class TelejobApp:
             tag_name = "기본"
             if chosen_preset or image_paths:
                 img_tag = f" + 포스터({len(image_paths)}장)" if image_paths else ""
-                tag_name = f"{chr(65+next_idx)}안({presets[next_idx]['subTitle']}){img_tag}"
+                tag_name = f"Case {next_idx+1}({presets[next_idx]['subTitle']}){img_tag}"
 
             if len(active_before) >= 3:
                 # 무삭제 제자리 끌어올리기(WI_MDATE 갱신): 공고번호 유지 · 유령/비활성 공고 0건 원천 차단
