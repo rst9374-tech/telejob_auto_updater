@@ -33,7 +33,7 @@ try:
 except Exception:
     filedialog = None
 
-ENGINE_VERSION = "3.6.0"
+ENGINE_VERSION = "3.6.2"
 WINDOW_TITLE = f"TELEJOB AUTO AD  v{ENGINE_VERSION}"
 MUTEX_NAME = "Global\\TelejobAutoAd_SingleInstance_Mutex_v3"
 OTA_VERSION_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/version.json"
@@ -41,6 +41,13 @@ OTA_ENGINE_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_up
 CAMPAIGN_MANIFEST_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/campaigns_manifest.json"
 TELEJOB_PUBLIC_LIST_URL = "https://www.telejob.co.kr/pages/job/list"
 TELEJOB_POST_VIEW_URL = "https://www.telejob.co.kr/pages/wa/view?wiSeq="
+BOHUMJOB_BASE_URL = "https://www.xn--2e0ba040jyhkvxcq4z.com"
+BOHUMJOB_BOARD_URL = f"{BOHUMJOB_BASE_URL}/bbs/board.php?bo_table=guin"
+BOHUMJOB_POST_WR_ID = "2128"
+BOHUMJOB_POST_VIEW_URL = f"{BOHUMJOB_BOARD_URL}&wr_id={BOHUMJOB_POST_WR_ID}"
+TELEMON_BASE_URL = "https://telemon.co.kr"
+TELEMON_EMPLOYMENT_URL = f"{TELEMON_BASE_URL}/mypage_company/employment"
+TELEMON_POST_VIEW_URL = f"{TELEMON_BASE_URL}/recruit?seq="
 RUN_REG_PATH = r"Software\Microsoft\Windows\CurrentVersion\Run"
 RUN_REG_NAME = "TelejobAutoAd"
 
@@ -50,6 +57,7 @@ else:
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 CONFIG_PATH = os.path.join(BASE_DIR, "config.json")
+RECRUITING_ACCOUNTS_PATH = os.path.join(BASE_DIR, "recruiting_accounts.local.json")
 VERSION_PATH = os.path.join(BASE_DIR, "version.json")
 MANIFEST_LOCAL_PATH = os.path.join(BASE_DIR, "campaigns_manifest.json")
 ENGINE_PATH = os.path.join(BASE_DIR, "telejob_engine.py")
@@ -128,6 +136,18 @@ DEFAULT_CONFIG = {
     "auto_ota_update": True,
     "last_manifest_version": "",
     "last_preset_index": -1,
+    "bohumjob_enabled": True,
+    "bohumjob_id": "",
+    "bohumjob_pw": "",
+    "bohumjob_hours": [9, 15],
+    "bohumjob_last_slots": [],
+    "bohumjob_wr_id": BOHUMJOB_POST_WR_ID,
+    "telemon_enabled": True,
+    "telemon_id": "",
+    "telemon_pw": "",
+    "telemon_hours": [9, 15],
+    "telemon_last_slots": [],
+    "telemon_auto_post_if_empty": False,
     "presets": DEFAULT_PRESETS,
 }
 
@@ -732,6 +752,380 @@ class TelejobClient:
         return True
 
 
+def load_bohumjob_credentials(cfg):
+    bid = str(cfg.get("bohumjob_id", "") or "").strip()
+    bpw = str(cfg.get("bohumjob_pw", "") or "").strip()
+    if bid and bpw:
+        return bid, bpw
+    if os.path.exists(RECRUITING_ACCOUNTS_PATH):
+        try:
+            with open(RECRUITING_ACCOUNTS_PATH, "r", encoding="utf-8") as f:
+                acc = json.load(f).get("accounts", {}).get("bohumjob", {})
+            bid = str(acc.get("user_id", "") or "").strip()
+            bpw = str(acc.get("user_pw", "") or "").strip()
+            if bid and bpw:
+                return bid, bpw
+        except Exception:
+            pass
+    return "", ""
+
+
+class BohumjobClient:
+    """보험영업잡(bo_table=guin) 접속일(최근 로그인) 갱신 전용 경량 HTTP 클라이언트"""
+
+    def __init__(self, timeout=20):
+        self.timeout = timeout
+        self.cj = http.cookiejar.CookieJar()
+        self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.cj))
+        self.opener.addheaders = [
+            ("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"),
+            ("Accept-Language", "ko-KR,ko;q=0.9"),
+        ]
+
+    def close(self):
+        try:
+            self.cj.clear()
+        except Exception:
+            pass
+        self.opener = None
+        self.cj = None
+
+    def refresh_activity_login(self, user_id, user_pw):
+        login_url = f"{BOHUMJOB_BASE_URL}/bbs/login.php"
+        check_url = f"{BOHUMJOB_BASE_URL}/bbs/login_check.php"
+        with self.opener.open(login_url, timeout=self.timeout) as r1:
+            r1.read()
+        data = urllib.parse.urlencode({
+            "mb_id": user_id,
+            "mb_password": user_pw,
+            "url": BOHUMJOB_BOARD_URL,
+        }).encode("utf-8")
+        req = urllib.request.Request(
+            check_url,
+            data=data,
+            headers={
+                "Referer": login_url,
+                "Content-Type": "application/x-www-form-urlencoded",
+            },
+        )
+        with self.opener.open(req, timeout=self.timeout) as resp:
+            html = resp.read().decode("utf-8", errors="ignore")
+        logged_in = ("logout.php" in html) or ("로그아웃" in html)
+        if not logged_in:
+            raise RuntimeError("보험영업잡 로그인 세션 확인 실패")
+        return True
+
+
+def load_telemon_credentials(cfg):
+    tid = str(cfg.get("telemon_id", "") or "").strip()
+    tpw = str(cfg.get("telemon_pw", "") or "").strip()
+    if tid and tpw:
+        return tid, tpw
+    if os.path.exists(RECRUITING_ACCOUNTS_PATH):
+        try:
+            with open(RECRUITING_ACCOUNTS_PATH, "r", encoding="utf-8") as f:
+                acc = json.load(f).get("accounts", {}).get("telemon", {})
+            tid = str(acc.get("user_id", "") or "").strip()
+            tpw = str(acc.get("user_pw", "") or "").strip()
+            if tid and tpw:
+                return tid, tpw
+        except Exception:
+            pass
+    tid = os.environ.get("TELEMON_USER_ID", "").strip()
+    tpw = os.environ.get("TELEMON_USER_PW", "").strip()
+    if tid and tpw:
+        return tid, tpw
+    return "", ""
+
+
+class TelemonClient:
+    """텔레몬(telemon.co.kr) 기업회원 전용 경량 HTTP 클라이언트 (로그인·이미지업로드·공고등록/수정·목록조회)"""
+
+    BASE_URL = TELEMON_BASE_URL
+
+    def __init__(self, timeout=25):
+        self.timeout = timeout
+        self.cj = http.cookiejar.CookieJar()
+        self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.cj))
+        self.opener.addheaders = [
+            ("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"),
+            ("Accept-Language", "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7"),
+            ("Connection", "close"),
+        ]
+
+    def close(self):
+        try:
+            self.cj.clear()
+        except Exception:
+            pass
+        self.opener = None
+        self.cj = None
+
+    @staticmethod
+    def _extract_json(raw_text):
+        """텔레몬 응답에 <script>console.log(...)</script>가 선행되는 경우 JSON 본문만 안전 추출"""
+        text = (raw_text or "").strip()
+        try:
+            return json.loads(text)
+        except Exception:
+            pass
+        m = re.search(r"(\{[\s\S]*\})\s*$", text)
+        if m:
+            return json.loads(m.group(1))
+        raise RuntimeError(f"텔레몬 JSON 응답 파싱 실패: {text[:160]}")
+
+    def login(self, user_id, user_pw):
+        login_page = f"{self.BASE_URL}/login?type=company"
+        with self.opener.open(login_page, timeout=self.timeout) as r1:
+            r1.read()
+        data = urllib.parse.urlencode({
+            "user_type": "company",
+            "returnUrl": "",
+            "user_id": user_id,
+            "user_password": user_pw,
+        }).encode("utf-8")
+        req = urllib.request.Request(
+            f"{self.BASE_URL}/auth/signin",
+            data=data,
+            headers={
+                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+                "X-Requested-With": "XMLHttpRequest",
+                "Referer": login_page,
+                "Origin": self.BASE_URL,
+            },
+        )
+        with self.opener.open(req, timeout=self.timeout) as resp:
+            raw = resp.read().decode("utf-8", errors="ignore")
+        res = self._extract_json(raw)
+        if not res.get("success"):
+            raise RuntimeError(f"텔레몬 로그인 실패: {res.get('message', res)}")
+        return res
+
+    def upload_editor_image(self, image_path):
+        """텔레몬 에디터 이미지 업로드 (/api/upload_image, field=image) + SHA-256 URL 캐시"""
+        file_hash = sha256_file(image_path)
+        cache_key = f"telemon:{file_hash}"
+        cache = load_design_cache()
+        if cache_key in cache and cache[cache_key].get("url"):
+            return cache[cache_key]["url"]
+
+        filename = os.path.basename(image_path)
+        mime_type = mimetypes.guess_type(image_path)[0] or "image/jpeg"
+        with open(image_path, "rb") as f:
+            file_bytes = f.read()
+
+        boundary = f"----TelemonImgUpload{uuid.uuid4().hex}"
+        parts = [
+            f"--{boundary}\r\n".encode("utf-8"),
+            (
+                f'Content-Disposition: form-data; name="image"; filename="{filename}"\r\n'
+                f"Content-Type: {mime_type}\r\n\r\n"
+            ).encode("utf-8"),
+            file_bytes,
+            b"\r\n",
+            f"--{boundary}--\r\n".encode("utf-8"),
+        ]
+        body = b"".join(parts)
+        req = urllib.request.Request(
+            f"{self.BASE_URL}/api/upload_image",
+            data=body,
+            headers={
+                "Content-Type": f"multipart/form-data; boundary={boundary}",
+                "X-Requested-With": "XMLHttpRequest",
+                "Referer": f"{self.BASE_URL}/mypage_company/job_register",
+                "Origin": self.BASE_URL,
+            },
+        )
+        with self.opener.open(req, timeout=self.timeout) as resp:
+            raw = resp.read().decode("utf-8", errors="ignore")
+        res = self._extract_json(raw)
+        if not res.get("success") or not res.get("url"):
+            raise RuntimeError(f"텔레몬 이미지 업로드 실패({filename}): {res}")
+
+        img_url = str(res["url"]).strip()
+        if not img_url.startswith("http"):
+            img_url = f"{self.BASE_URL}{img_url if img_url.startswith('/') else '/' + img_url}"
+
+        cache[cache_key] = {
+            "url": img_url,
+            "localFile": filename,
+            "uploadedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        }
+        save_design_cache(cache)
+        return img_url
+
+    @staticmethod
+    def build_editor_html(uploaded_urls):
+        blocks = []
+        for u in uploaded_urls:
+            blocks.append(
+                f'<p style="text-align: center;"><img src="{u}" style="max-width: 100%; height: auto; margin: 10px 0;" alt="채용공고 안내"></p>'
+            )
+        blocks.append("<p><br></p>")
+        return "".join(blocks)
+
+    def get_listings(self):
+        """기업 채용공고 관리(/mypage_company/employment)에서 진행중·대기중 공고 목록 파싱"""
+        with self.opener.open(f"{self.BASE_URL}/mypage_company/employment", timeout=self.timeout) as resp:
+            html = resp.read().decode("utf-8", errors="ignore")
+
+        counts = {}
+        for label, key in [("진행중", "progress"), ("마감", "deadline"), ("임시저장", "save"), ("대기", "wait"), ("거절", "rejected")]:
+            m = re.search(rf"{label}\s*<span[^>]*>\((\d+)\)</span>", html)
+            counts[key] = int(m.group(1)) if m else 0
+
+        items = []
+        seen = set()
+        for li_m in re.finditer(r"<li[^>]*>([\s\S]*?)</li>", html):
+            li_html = li_m.group(1)
+            seq_m = re.search(r"(?:recruit\?seq=|job_register\?seq=|closePost\(|deletePost\(|copyPost\()(\d+)", li_html)
+            if not seq_m:
+                continue
+            seq = seq_m.group(1)
+            if seq in seen:
+                continue
+            seen.add(seq)
+            title_m = re.search(r'<a[^>]*href="[^"]*recruit\?seq=\d+[^"]*"[^>]*>([\s\S]*?)</a>', li_html)
+            raw_title = ""
+            if title_m:
+                cand = re.sub(r"<[^>]+>", "", title_m.group(1)).strip()
+                if cand and cand not in ("공고보기", "수정", "삭제"):
+                    raw_title = cand
+            if not raw_title:
+                h_m = re.search(r"<(?:h[2-5]|p)[^>]*class=\"[^\"]*(?:tit|title|subject|name)[^\"]*\"[^>]*>([\s\S]*?)</", li_html, re.I)
+                if h_m:
+                    raw_title = re.sub(r"<[^>]+>", "", h_m.group(1)).strip()
+            if not raw_title or raw_title in ("진행중", "대기", "마감", "임시저장", "거절"):
+                raw_title = f"텔레몬 채용공고 #{seq}"
+            date_m = re.search(r"(\d{2,4}[.-]\d{2}(?:[.-]\d{2})?\s*등록|\d{4}[.-]\d{2}[.-]\d{2})", li_html)
+            status_lbl = "승인대기" if (counts.get("progress", 0) == 0 and counts.get("wait", 0) > 0) else "진행중"
+            items.append({
+                "seq": seq,
+                "title": raw_title,
+                "subtitle": f"텔레몬 {status_lbl}",
+                "modDate": date_m.group(1).strip() if date_m else status_lbl,
+                "url": f"{TELEMON_POST_VIEW_URL}{seq}&menu=0",
+            })
+        return items, counts
+
+    @staticmethod
+    def build_posting_payload(preset, uploaded_urls=None, overrides=None, action_type="register", employment_seq=None):
+        """텔레몬 공고 등록(/mypage_company/job_register/submit) 전체 표준 필드 구성"""
+        preset = preset or {}
+        overrides = overrides or {}
+        raw_kw = str(preset.get("keyword", "") or "")
+        kw_list = [x.strip() for x in raw_kw.split(",") if x.strip()][:5]
+        if not kw_list:
+            kw_list = ["라이나원", "보험TM", "아웃바운드", "광화문", "주5일"]
+
+        editor_html = (
+            TelemonClient.build_editor_html(uploaded_urls)
+            if uploaded_urls
+            else "<p>라이나원(직영) 광화문 IMC센터 보험설계사(TM) 위촉 모집 안내입니다. 문의: 010-5208-9363 (이수연 팀장)</p>"
+        )
+
+        # 단일 필드
+        fields = [
+            ("action_type", action_type),
+            ("title", overrides.get("title") or preset.get("title") or "라이나원직영/프로신입/8000%지급/교육비200만"),
+            ("subtitle", overrides.get("subtitle") or preset.get("subTitle") or "8000%지급/프로신입"),
+            ("business_type", overrides.get("business_type", "보험")),
+            ("selected_industries", json.dumps(overrides.get("selected_industries", ["보험"]), ensure_ascii=False)),
+            ("career", overrides.get("career", "경력무관")),
+            ("career_ignore", overrides.get("career_ignore", "")),
+            ("edu", overrides.get("edu", "학력무관")),
+            ("edu_level", overrides.get("edu_level", "")),
+            ("planner", str(overrides.get("planner", "1"))),
+            ("recruit_count", str(overrides.get("recruit_count", "0"))),
+            ("recruit_count_unknown", str(overrides.get("recruit_count_unknown", "1"))),
+            ("salary_type", overrides.get("salary_type", "월급")),
+            ("salary_negotiable", str(overrides.get("salary_negotiable", "1"))),
+            ("work_pattern", overrides.get("work_pattern", "주 5일")),
+            ("work_time_type", overrides.get("work_time_type", "시간 지정")),
+            ("work_start_time", overrides.get("work_start_time", "09:00")),
+            ("work_end_time", overrides.get("work_end_time", "18:00")),
+            ("time_negotiable_input", overrides.get("time_negotiable_input", "")),
+            ("recruit_period_type", overrides.get("recruit_period_type", "상시 채용")),
+            ("company_name", overrides.get("company_name", "라이나원(직영) 광화문 IMC센터")),
+            ("address_main", overrides.get("address_main", "서울 종로구 삼봉로 48")),
+            ("address_detail", overrides.get("address_detail", "라이나타워 7층")),
+            ("location_sido[0]", overrides.get("location_sido", "서울")),
+            ("location_sigu[0]", overrides.get("location_sigu", "종로구")),
+            ("location_dong[0]", overrides.get("location_dong", "청진동")),
+            ("manager_name", overrides.get("manager_name", "이수연 팀장")),
+            ("manager_tel", overrides.get("manager_tel", "01052089363")),
+            ("keywords", json.dumps(overrides.get("keywords", kw_list), ensure_ascii=False)),
+            ("editor_type", "직접입력"),
+            ("editorTxt2", editor_html),
+            ("logo_type", overrides.get("logo_type", "기업로고")),
+        ]
+        if employment_seq:
+            fields.append(("employment_seq", str(employment_seq)))
+
+        # 배열 필드
+        for d in overrides.get("duty", ["out", "tm", "fc"]):
+            fields.append(("duty[]", d))
+        for et in overrides.get("employment_type", ["appoint"]):
+            fields.append(("employment_type[]", et))
+        for wd in overrides.get("work_days", ["mon", "tue", "wed", "thu", "fri"]):
+            fields.append(("work_days[]", wd))
+        for am in overrides.get("apply_method", ["온라인 지원", "문자 지원", "전화 지원"]):
+            fields.append(("apply_methodp[]", am))
+
+        return fields
+
+    def submit_job_posting(self, fields):
+        boundary = f"----TelemonJobSubmit{uuid.uuid4().hex}"
+        parts = []
+        for k, v in fields:
+            parts.append(f"--{boundary}\r\n".encode("utf-8"))
+            parts.append(f'Content-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode("utf-8"))
+        parts.append(f"--{boundary}--\r\n".encode("utf-8"))
+        body = b"".join(parts)
+
+        req = urllib.request.Request(
+            f"{self.BASE_URL}/mypage_company/job_register/submit",
+            data=body,
+            headers={
+                "Content-Type": f"multipart/form-data; boundary={boundary}",
+                "X-Requested-With": "XMLHttpRequest",
+                "Referer": f"{self.BASE_URL}/mypage_company/job_register",
+                "Origin": self.BASE_URL,
+            },
+        )
+        with self.opener.open(req, timeout=self.timeout) as resp:
+            raw = resp.read().decode("utf-8", errors="ignore")
+        res = self._extract_json(raw)
+        if not res.get("success"):
+            raise RuntimeError(f"텔레몬 공고 등록/수정 실패: {res.get('message', res)}")
+        return res
+
+    def _post_employment_action(self, action, seq):
+        data = urllib.parse.urlencode({"seq": str(seq)}).encode("utf-8")
+        req = urllib.request.Request(
+            f"{self.BASE_URL}/mypage_company/employment/{action}",
+            data=data,
+            headers={
+                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+                "X-Requested-With": "XMLHttpRequest",
+                "Referer": TELEMON_EMPLOYMENT_URL,
+                "Origin": self.BASE_URL,
+            },
+        )
+        with self.opener.open(req, timeout=self.timeout) as resp:
+            raw = resp.read().decode("utf-8", errors="ignore")
+        return self._extract_json(raw)
+
+    def copy_post(self, seq):
+        return self._post_employment_action("copy", seq)
+
+    def close_post(self, seq):
+        return self._post_employment_action("close", seq)
+
+    def delete_post(self, seq):
+        return self._post_employment_action("delete", seq)
+
+
 class TelejobApp:
     # HASTE Monotone Dark Palette
     BG_MAIN = "#09090B"
@@ -760,6 +1154,9 @@ class TelejobApp:
         self.next_run_timestamp = None
         self.success_count = 0
         self.fail_count = 0
+        self._row_urls = {}
+        self._telemon_listings = []
+        self._telemon_counts = {}
 
         self._setup_styles()
         self._build_ui()
@@ -1010,21 +1407,25 @@ class TelejobApp:
                 "imageFile": img_v,
             })
 
-        # 4. 실시간 게재 공고 목록 카드
+        # 4. 실시간 게재 공고 목록 카드 (텔레잡 · 보험영업잡 · 텔레몬 통합)
         board_card = self._card(self.root)
         hdr_b = tk.Frame(board_card, bg=self.BG_CARD)
         hdr_b.pack(fill="x", pady=(0, 6))
         tk.Label(
-            hdr_b, text="ACTIVE LISTINGS (3)", font=("Segoe UI", 8, "bold"),
+            hdr_b, text="ACTIVE LISTINGS (텔레잡 · 보험영업잡 · 텔레몬)", font=("Segoe UI", 8, "bold"),
             fg=self.FG_MUTED, bg=self.BG_CARD
         ).pack(side="left")
+
+        w_tm, _ = self._btn(hdr_b, "텔레몬 공고등록", self.run_telemon_post_manual, padx=8)
+        w_tm.pack(side="right", padx=(8, 0))
+
         tk.Label(
             hdr_b, text="🔗 열기 클릭 또는 항목 더블클릭 시 공고 바로 열기", font=("맑은 고딕", 8),
             fg=self.FG_MUTED, bg=self.BG_CARD
         ).pack(side="right")
 
         cols = ("rank", "wiSeq", "subTitle", "title", "link", "modDate")
-        self.tree = ttk.Treeview(board_card, columns=cols, show="headings", height=3, style="Dark.Treeview")
+        self.tree = ttk.Treeview(board_card, columns=cols, show="headings", height=5, style="Dark.Treeview")
         self.tree.heading("rank", text="순위")
         self.tree.heading("wiSeq", text="공고번호")
         self.tree.heading("subTitle", text="부제목")
@@ -1111,7 +1512,13 @@ class TelejobApp:
         webbrowser.open(TELEJOB_PUBLIC_LIST_URL)
 
     def _open_tree_row_link(self, item_id):
+        custom_url = self._row_urls.get(item_id)
         vals = self.tree.item(item_id, "values")
+        label = vals[1] if (vals and len(vals) >= 2) else item_id
+        if custom_url:
+            self.log(f"공고 상세페이지 열기 ({label}) -> {custom_url}")
+            webbrowser.open(custom_url)
+            return
         if vals and len(vals) >= 2:
             wi_seq = vals[1]
             url = f"{TELEJOB_POST_VIEW_URL}{wi_seq}"
@@ -1222,14 +1629,46 @@ class TelejobApp:
             f"설정 저장 완료 (주기 {interval}분 · 문구로테이션 {'ON' if self.cfg['use_abc_rotation'] else 'OFF'} · 포스터교체 {'ON' if self.cfg['use_design_rotation'] else 'OFF'})"
         )
 
-    def update_table(self, posts):
+    def update_table(self, posts, telemon_posts=None):
+        if telemon_posts is not None:
+            self._telemon_listings = list(telemon_posts)
+
         def _update():
+            self._row_urls.clear()
             for item in self.tree.get_children():
                 self.tree.delete(item)
             for idx, p in enumerate(posts, 1):
-                self.tree.insert("", "end", values=(
+                iid = self.tree.insert("", "end", values=(
                     f"#{idx}", p["wiSeq"], p["subTitle"], p["title"], "🔗 열기 ↗", p["modDate"]
                 ))
+                self._row_urls[iid] = f"{TELEJOB_POST_VIEW_URL}{p['wiSeq']}"
+
+            if self.cfg.get("bohumjob_enabled", True):
+                wr_id = str(self.cfg.get("bohumjob_wr_id") or BOHUMJOB_POST_WR_ID).strip()
+                last_slots = self.cfg.get("bohumjob_last_slots", [])
+                b_date = last_slots[-1] if last_slots else "09·15시 자동"
+                b_iid = self.tree.insert("", "end", values=(
+                    "보험", f"#{wr_id}", "보험영업잡", f"보험영업잡 (#{wr_id}) · 무도배 접속일 자동갱신", "🔗 열기 ↗", b_date
+                ))
+                self._row_urls[b_iid] = f"{BOHUMJOB_BOARD_URL}&wr_id={wr_id}"
+
+            if self.cfg.get("telemon_enabled", True):
+                if self._telemon_listings:
+                    for tp in self._telemon_listings:
+                        t_iid = self.tree.insert("", "end", values=(
+                            "텔레몬", f"TM-{tp['seq']}", tp.get("subtitle", "진행중"),
+                            tp.get("title", f"텔레몬 공고 #{tp['seq']}"), "🔗 열기 ↗",
+                            tp.get("modDate") or "진행중"
+                        ))
+                        self._row_urls[t_iid] = tp.get("url") or TELEMON_EMPLOYMENT_URL
+                else:
+                    t_slots = self.cfg.get("telemon_last_slots", [])
+                    t_date = t_slots[-1] if t_slots else "승인완료·대기"
+                    t_iid = self.tree.insert("", "end", values=(
+                        "텔레몬", "기업승인", "헤이스트에이아이",
+                        "텔레몬(telemon.co.kr) 기업회원 승인완료 · 공고 등록/관리", "🔗 열기 ↗", t_date
+                    ))
+                    self._row_urls[t_iid] = TELEMON_EMPLOYMENT_URL
         self.root.after(0, _update)
 
     def _refresh_preset_inputs_from_cfg(self):
@@ -1258,9 +1697,23 @@ class TelejobApp:
         try:
             client.login(self.id_var.get().strip(), self.pw_var.get().strip())
             active = client.get_active_posts()
-            self.update_table(active)
+            tm_posts = None
+            if self.cfg.get("telemon_enabled", True):
+                tid, tpw = load_telemon_credentials(self.cfg)
+                if tid and tpw:
+                    t_client = TelemonClient()
+                    try:
+                        t_client.login(tid, tpw)
+                        tm_posts, tm_counts = t_client.get_listings()
+                        self._telemon_counts = tm_counts
+                    except Exception as te:
+                        self.log(f"[텔레몬] 현황 조회 스킵: {te}")
+                    finally:
+                        t_client.close()
+            self.update_table(active, telemon_posts=tm_posts)
             seqs_str = " / ".join(f"#{p['wiSeq']} ({p['subTitle']})" for p in active) if active else "없음"
-            self.log(f"게재 현황 동기화 완료: {seqs_str}")
+            tm_cnt = len(tm_posts) if tm_posts is not None else len(self._telemon_listings)
+            self.log(f"게재 현황 동기화 완료: 텔레잡 [{seqs_str}] · 보험영업잡 #2128 · 텔레몬 {tm_cnt}건")
         except Exception as e:
             self.log(f"조회 오류: {e}")
         finally:
@@ -1406,6 +1859,13 @@ class TelejobApp:
                 self.success_count += 1
                 self.log(f"보충 게재 완료  |  복제 #{source_seq} -> 신규 #{new_seq} [{tag_name}] 게재")
 
+            self._maybe_run_bohumjob_refresh(is_manual=is_manual)
+            self._maybe_run_telemon_sync(
+                is_manual=is_manual,
+                preset=chosen_preset or presets[next_idx],
+                image_paths=image_paths,
+            )
+
         except Exception as e:
             self.fail_count += 1
             self.log(f"오류 발생: {e}")
@@ -1415,6 +1875,128 @@ class TelejobApp:
             gc.collect()
             self.is_working = False
             self.root.after(0, self._update_header_labels)
+
+    def _maybe_run_bohumjob_refresh(self, is_manual=False):
+        if not self.cfg.get("bohumjob_enabled", True):
+            return
+        bid, bpw = load_bohumjob_credentials(self.cfg)
+        if not bid or not bpw:
+            return
+        now = datetime.datetime.now()
+        today = now.strftime("%Y-%m-%d")
+        target_hours = self.cfg.get("bohumjob_hours", [9, 15])
+        slot_key = None
+        for h in target_hours:
+            try:
+                hi = int(h)
+                if hi <= now.hour < hi + 3:
+                    slot_key = f"{today}-{hi:02d}"
+                    break
+            except Exception:
+                pass
+        done_slots = list(self.cfg.get("bohumjob_last_slots", []))
+        if not is_manual:
+            if not slot_key or slot_key in done_slots:
+                return
+        b_client = BohumjobClient()
+        try:
+            b_client.refresh_activity_login(bid, bpw)
+            if slot_key and slot_key not in done_slots:
+                done_slots.append(slot_key)
+                self.cfg["bohumjob_last_slots"] = done_slots[-14:]
+                save_config(self.cfg)
+            label = slot_key if slot_key else f"{today}-manual"
+            self.log(f"보험영업잡 접속일 갱신 완료 ({label} · 1페이지 최상단 유지)")
+        except Exception as be:
+            self.log(f"[보험영업잡] 접속일 갱신 실패: {be}")
+        finally:
+            b_client.close()
+
+    def _maybe_run_telemon_sync(self, is_manual=False, preset=None, image_paths=None, force_post=False):
+        if not self.cfg.get("telemon_enabled", True) and not force_post:
+            return
+        tid, tpw = load_telemon_credentials(self.cfg)
+        if not tid or not tpw:
+            if force_post:
+                self.log("[텔레몬] 계정이 설정되지 않았습니다 (recruiting_accounts.local.json 확인).")
+            return
+
+        now = datetime.datetime.now()
+        today = now.strftime("%Y-%m-%d")
+        target_hours = self.cfg.get("telemon_hours", [9, 15])
+        slot_key = None
+        for h in target_hours:
+            try:
+                hi = int(h)
+                if hi <= now.hour < hi + 3:
+                    slot_key = f"{today}-{hi:02d}"
+                    break
+            except Exception:
+                pass
+        done_slots = list(self.cfg.get("telemon_last_slots", []))
+        if not is_manual and not force_post:
+            if not slot_key or slot_key in done_slots:
+                return
+
+        t_client = TelemonClient()
+        try:
+            t_client.login(tid, tpw)
+            listings, counts = t_client.get_listings()
+            self._telemon_listings = listings
+            self._telemon_counts = counts
+
+            should_post = force_post or (
+                self.cfg.get("telemon_auto_post_if_empty", False)
+                and counts.get("progress", 0) == 0
+                and counts.get("wait", 0) == 0
+            )
+            if should_post:
+                presets = self.cfg.get("presets", DEFAULT_PRESETS)
+                use_preset = preset or (presets[0] if presets else DEFAULT_PRESETS[0])
+                use_imgs = image_paths if image_paths is not None else resolve_design_paths(use_preset)
+                uploaded_urls = []
+                for img_p in use_imgs:
+                    uploaded_urls.append(t_client.upload_editor_image(img_p))
+                payload = t_client.build_posting_payload(use_preset, uploaded_urls=uploaded_urls, action_type="register")
+                res = t_client.submit_job_posting(payload)
+                listings, counts = t_client.get_listings()
+                self._telemon_listings = listings
+                self._telemon_counts = counts
+                self.log(f"텔레몬 공고 등록 완료 (진행중 {counts.get('progress', 0)} · 대기 {counts.get('wait', 0)} · {res.get('message', 'OK')})")
+            else:
+                label = slot_key if slot_key else f"{today}-manual"
+                self.log(f"텔레몬 세션·목록 동기화 완료 ({label} · 진행중 {counts.get('progress', 0)} · 대기 {counts.get('wait', 0)})")
+
+            if slot_key and slot_key not in done_slots:
+                done_slots.append(slot_key)
+                self.cfg["telemon_last_slots"] = done_slots[-14:]
+                save_config(self.cfg)
+        except Exception as te:
+            self.log(f"[텔레몬] 동기화/등록 실패: {te}")
+        finally:
+            t_client.close()
+
+    def run_telemon_post_manual(self):
+        if self.is_working:
+            self.log("작업이 이미 진행 중입니다.")
+            return
+        self.on_save_config()
+
+        def _worker():
+            self.is_working = True
+            self.root.after(0, lambda: self.status_text.config(text="텔레몬 등록 중..."))
+            try:
+                presets = self.cfg.get("presets", DEFAULT_PRESETS)
+                idx = max(0, int(self.cfg.get("last_preset_index", 0))) % len(presets)
+                chosen = presets[idx]
+                imgs = resolve_design_paths(chosen)
+                self._maybe_run_telemon_sync(is_manual=True, preset=chosen, image_paths=imgs, force_post=True)
+                self.fetch_current_status_only()
+            finally:
+                self.is_working = False
+                self.root.after(0, self._update_header_labels)
+
+        threading.Thread(target=_worker, daemon=True).start()
 
     def _update_header_labels(self):
         if self.is_running:

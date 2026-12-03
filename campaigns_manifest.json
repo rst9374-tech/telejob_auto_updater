@@ -1,11 +1,12 @@
 {
-  "manifest_version": "2026-12-v11-golden9-final",
+  "manifest_version": "2026-12-v12-golden9-kakao",
   "season_label": "2026년 12월 위촉자 황금비율 9-Case (3세트 · 60분 무삭제 순환 · 9인 9색 스튜디오 첫 장)",
   "announcement_no": "L-2026-12-004",
   "contact": {
     "manager": "이수연 팀장",
     "phone": "010-5208-9363",
-    "channel": "라이나생명 OB채널 · 라이나원(직영) IMC센터"
+    "channel": "라이나생명 OB채널 · 라이나원(직영) IMC센터",
+    "kakao": "ssytt1223"
   },
   "legal_notices": [
     "※ 실제 소득은 실적에 따라 달라질 수 있습니다.",
@@ -58,7 +59,7 @@
         {
           "file": "case1_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p5.jpg",
-          "sha256": "939b82a46df3a57fd5c3ee30e877131c3bf0700f6e8fe0737f3aca9f2d2cd284"
+          "sha256": "9290aea87429db1cdeb4a3264f3c9ee457204137f665bbafd3050afb16f05efb"
         }
       ],
       "contact_label": "010-5208-9363 · 이수연 팀장"
@@ -109,7 +110,7 @@
         {
           "file": "case2_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p5.jpg",
-          "sha256": "02384c89b5b1a63b4f582c2cf6f762d81f0cb604fdca8e783f62794444144a3d"
+          "sha256": "64e5ba0e3fb2e6aa928bcdaa34bf230a2117db32fb0a637d3ed5b52a42fd87db"
         }
       ],
       "contact_label": "010-5208-9363 · 채용담당자"
@@ -160,7 +161,7 @@
         {
           "file": "case3_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p5.jpg",
-          "sha256": "6f701bcfe1a7aa0e7f987e7b0c839a021db065b6e1206e7574f9aee56458a981"
+          "sha256": "74d672f752dbef0c966e2958e3ebcf939c1efc0c01b9c7da48a523322bb18a4c"
         }
       ],
       "contact_label": "010-5208-9363 · 채용담당자"
@@ -211,7 +212,7 @@
         {
           "file": "case1_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p5.jpg",
-          "sha256": "939b82a46df3a57fd5c3ee30e877131c3bf0700f6e8fe0737f3aca9f2d2cd284"
+          "sha256": "9290aea87429db1cdeb4a3264f3c9ee457204137f665bbafd3050afb16f05efb"
         }
       ],
       "contact_label": "010-5208-9363 · 광화문 IMC센터 채용팀"
@@ -262,7 +263,7 @@
         {
           "file": "case2_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p5.jpg",
-          "sha256": "02384c89b5b1a63b4f582c2cf6f762d81f0cb604fdca8e783f62794444144a3d"
+          "sha256": "64e5ba0e3fb2e6aa928bcdaa34bf230a2117db32fb0a637d3ed5b52a42fd87db"
         }
       ],
       "contact_label": "010-5208-9363 · 경력위촉 전담팀"
@@ -313,7 +314,7 @@
         {
           "file": "case3_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p5.jpg",
-          "sha256": "6f701bcfe1a7aa0e7f987e7b0c839a021db065b6e1206e7574f9aee56458a981"
+          "sha256": "74d672f752dbef0c966e2958e3ebcf939c1efc0c01b9c7da48a523322bb18a4c"
         }
       ],
       "contact_label": "010-5208-9363 · 채용담당자"
@@ -364,7 +365,7 @@
         {
           "file": "case1_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p5.jpg",
-          "sha256": "939b82a46df3a57fd5c3ee30e877131c3bf0700f6e8fe0737f3aca9f2d2cd284"
+          "sha256": "9290aea87429db1cdeb4a3264f3c9ee457204137f665bbafd3050afb16f05efb"
         }
       ],
       "contact_label": "010-5208-9363 · OB채널 인사담당"
@@ -415,7 +416,7 @@
         {
           "file": "case2_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p5.jpg",
-          "sha256": "02384c89b5b1a63b4f582c2cf6f762d81f0cb604fdca8e783f62794444144a3d"
+          "sha256": "64e5ba0e3fb2e6aa928bcdaa34bf230a2117db32fb0a637d3ed5b52a42fd87db"
         }
       ],
       "contact_label": "010-5208-9363 · 이수연 팀장"
@@ -466,7 +467,7 @@
         {
           "file": "case3_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p5.jpg",
-          "sha256": "6f701bcfe1a7aa0e7f987e7b0c839a021db065b6e1206e7574f9aee56458a981"
+          "sha256": "74d672f752dbef0c966e2958e3ebcf939c1efc0c01b9c7da48a523322bb18a4c"
         }
       ],
       "contact_label": "010-5208-9363 · 라이나원 직영 채용팀"
