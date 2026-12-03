@@ -33,7 +33,7 @@ try:
 except Exception:
     filedialog = None
 
-ENGINE_VERSION = "3.6.2"
+ENGINE_VERSION = "3.6.3"
 WINDOW_TITLE = f"TELEJOB AUTO AD  v{ENGINE_VERSION}"
 MUTEX_NAME = "Global\\TelejobAutoAd_SingleInstance_Mutex_v3"
 OTA_VERSION_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/version.json"
@@ -65,6 +65,7 @@ EXE_PATH = os.path.join(BASE_DIR, "TelejobAutoAd.exe")
 LOG_DIR = os.path.join(BASE_DIR, "logs")
 DESIGN_DIR = os.path.join(BASE_DIR, "designs")
 DESIGN_CACHE_PATH = os.path.join(DESIGN_DIR, "design_url_cache.json")
+GROWTH_LEDGER_PATH = os.path.join(BASE_DIR, "telejob_growth_ledger.json")
 
 os.makedirs(LOG_DIR, exist_ok=True)
 os.makedirs(DESIGN_DIR, exist_ok=True)
@@ -147,7 +148,9 @@ DEFAULT_CONFIG = {
     "telemon_pw": "",
     "telemon_hours": [9, 15],
     "telemon_last_slots": [],
-    "telemon_auto_post_if_empty": False,
+    "telemon_auto_post_if_empty": True,
+    "telemon_auto_refresh_enabled": True,
+    "use_self_learning": True,
     "presets": DEFAULT_PRESETS,
 }
 
@@ -509,12 +512,20 @@ class TelejobClient:
             sub_m = re.search(r'<p class="preview_sub_copy">([\s\S]*?)</p>', tr)
             main_m = re.search(r'<p class="preview_main_copy[^"]*"[^>]*>([\s\S]*?)</p>', tr)
             dates = re.findall(r'<p class="respond_tdtext(?: sub)? spoca font14">([^<]+)</p>', tr)
+            tr_text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", tr)).strip()
+            app_m = re.search(r"총지원자/미열람\s*(\d+)\s*/\s*(\d+)", tr_text)
+            cb_m = re.search(r"콜백신청\s*(\d+)", tr_text)
+            sc_m = re.search(r"인재스크랩\s*(\d+)", tr_text)
 
             posts.append({
                 "wiSeq": wi_seq,
                 "subTitle": sub_m.group(1).strip() if sub_m else "",
                 "title": main_m.group(1).strip() if main_m else "",
                 "modDate": " ".join(d.strip() for d in dates) if dates else "",
+                "applicants": int(app_m.group(1)) if app_m else 0,
+                "unread": int(app_m.group(2)) if app_m else 0,
+                "callbacks": int(cb_m.group(1)) if cb_m else 0,
+                "scraps": int(sc_m.group(1)) if sc_m else 0,
             })
         return posts
 
@@ -815,6 +826,26 @@ class BohumjobClient:
             raise RuntimeError("보험영업잡 로그인 세션 확인 실패")
         return True
 
+    def get_post_metrics(self, wr_id=BOHUMJOB_POST_WR_ID):
+        """보험영업잡 1페이지 노출 순위 및 공고 상태 실측"""
+        wr_id_s = str(wr_id).strip()
+        metrics = {"wr_id": wr_id_s, "list_rank": -1, "total_rows": 0, "views": 0, "applicants": 0}
+        with self.opener.open(BOHUMJOB_BOARD_URL, timeout=self.timeout) as resp:
+            lh = resp.read().decode("utf-8", errors="ignore")
+        uniq = []
+        for x in re.findall(r"wr_id=(\d+)", lh):
+            if x not in uniq:
+                uniq.append(x)
+        metrics["total_rows"] = len(uniq)
+        if wr_id_s in uniq:
+            metrics["list_rank"] = uniq.index(wr_id_s) + 1
+        with self.opener.open(f"{BOHUMJOB_BOARD_URL}&wr_id={wr_id_s}", timeout=self.timeout) as resp:
+            vh = resp.read().decode("utf-8", errors="ignore")
+        hit_m = re.search(r"조회\s*(?:수)?\s*[:：]?\s*(\d[\d,]*)", re.sub(r"<[^>]+>", " ", vh))
+        if hit_m:
+            metrics["views"] = int(hit_m.group(1).replace(",", ""))
+        return metrics
+
 
 def load_telemon_credentials(cfg):
     tid = str(cfg.get("telemon_id", "") or "").strip()
@@ -998,6 +1029,11 @@ class TelemonClient:
             if not raw_title or raw_title in ("진행중", "대기", "마감", "임시저장", "거절"):
                 raw_title = f"텔레몬 채용공고 #{seq}"
             date_m = re.search(r"(\d{2,4}[.-]\d{2}(?:[.-]\d{2})?\s*등록|\d{4}[.-]\d{2}[.-]\d{2})", li_html)
+            li_text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", li_html)).strip()
+            app_m = re.search(r"지원자\s*(\d+)", li_text)
+            unr_m = re.search(r"미열람\s*(\d+)", li_text)
+            cb_m = re.search(r"콜백신청\s*(\d+)", li_text)
+            sc_m = re.search(r"스크랩\s*(\d+)", li_text)
             status_lbl = "승인대기" if (counts.get("progress", 0) == 0 and counts.get("wait", 0) > 0) else "진행중"
             items.append({
                 "seq": seq,
@@ -1005,8 +1041,30 @@ class TelemonClient:
                 "subtitle": f"텔레몬 {status_lbl}",
                 "modDate": date_m.group(1).strip() if date_m else status_lbl,
                 "url": f"{TELEMON_POST_VIEW_URL}{seq}&menu=0",
+                "applicants": int(app_m.group(1)) if app_m else 0,
+                "unread": int(unr_m.group(1)) if unr_m else 0,
+                "callbacks": int(cb_m.group(1)) if cb_m else 0,
+                "scraps": int(sc_m.group(1)) if sc_m else 0,
             })
         return items, counts
+
+    def get_post_metrics(self, seq):
+        """텔레몬 공고 수정 페이지(employmentData)에서 서버 실측 조회수(view_count) 및 제목 추출"""
+        with self.opener.open(f"{self.BASE_URL}/mypage_company/job_register?seq={seq}", timeout=self.timeout) as resp:
+            html = resp.read().decode("utf-8", errors="ignore")
+        m_data = re.search(r"var\s+employmentData\s*=\s*(\{[\s\S]*?\});", html)
+        if not m_data:
+            return {"seq": str(seq), "views": 0, "title": "", "status": ""}
+        d = json.loads(m_data.group(1))
+        return {
+            "seq": str(d.get("seq", seq)),
+            "views": int(d.get("view_count") or 0),
+            "title": str(d.get("employment_title") or ""),
+            "subtitle": str(d.get("employment_sub_title") or ""),
+            "status": str(d.get("status") or ""),
+            "reg_date": str(d.get("reg_date") or ""),
+            "updated_at": str(d.get("updated_at") or ""),
+        }
 
     @staticmethod
     def build_posting_payload(preset, uploaded_urls=None, overrides=None, action_type="register", employment_seq=None):
@@ -1126,6 +1184,295 @@ class TelemonClient:
         return self._post_employment_action("delete", seq)
 
 
+class RecruitingGrowthLearner:
+    """
+    3대 플랫폼(텔레잡·보험영업잡·텔레몬) 조회수(클릭수)·지원자수 실측 스냅샷 및
+    7일 롤링 집계 · 주 1회(7일 간격) 시간대 × 제목·포스터 스타일 자가학습 가중치 엔진
+    (telejob_growth_ledger.json, 로컬 전용)
+    """
+
+    EVALUATION_WINDOW_DAYS = 7
+    REBALANCE_INTERVAL_DAYS = 7
+
+    TIME_SLOTS = (
+        ("commute_08_10", "출근(08~10시)", 8, 10),
+        ("morning_10_12", "오전(10~12시)", 10, 12),
+        ("lunch_12_14", "점심(12~14시)", 12, 14),
+        ("afternoon_15_18", "오후(15~18시)", 15, 18),
+        ("evening_19_22", "저녁(19~22시)", 19, 22),
+    )
+
+    STYLE_RULES = (
+        ("rookie", "신입·주부환영", ("신입", "프로신입", "초보", "주부", "무경력", "입문")),
+        ("worklife", "워라밸·내근", ("주5일", "내근", "광화문", "재택", "워라밸", "칼퇴")),
+        ("career", "경력우대", ("경력", "미체결", "동의콜", "전직", "이직")),
+        ("salary", "급여·수당강조", ("8000%", "보장", "교육비", "정착", "월1건", "매월", "고소득")),
+    )
+
+    def __init__(self, ledger_path=GROWTH_LEDGER_PATH, evaluation_window_days=7, rebalance_interval_days=7):
+        self.ledger_path = ledger_path
+        self.evaluation_window_days = max(1, int(evaluation_window_days))
+        self.rebalance_interval_days = max(1, int(rebalance_interval_days))
+        self.data = self._load()
+
+    def _default_ledger(self):
+        now_ts = round(time.time(), 2)
+        return {
+            "schema_version": "3.6.3-weekly",
+            "evaluation_window_days": self.evaluation_window_days,
+            "rebalance_interval_days": self.rebalance_interval_days,
+            "started_at_ts": now_ts,
+            "last_rebalanced_ts": 0.0,
+            "last_rebalanced_at": "",
+            "updated_at": "",
+            "last_snapshots": {},
+            "time_slots": {},
+            "styles": {},
+            "slot_style_matrix": {},
+            "presets": {},
+            "history": [],
+        }
+
+    def _load(self):
+        if os.path.exists(self.ledger_path):
+            try:
+                with open(self.ledger_path, "r", encoding="utf-8") as f:
+                    d = json.load(f)
+                base = self._default_ledger()
+                base.update(d)
+                return base
+            except Exception:
+                pass
+        return self._default_ledger()
+
+    def save(self):
+        try:
+            self.data["updated_at"] = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            tmp = self.ledger_path + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(self.data, f, ensure_ascii=False, indent=2)
+            os.replace(tmp, self.ledger_path)
+        except Exception:
+            pass
+
+    @classmethod
+    def classify_time_slot(cls, hour):
+        for key, label, sh, eh in cls.TIME_SLOTS:
+            if sh <= hour < eh:
+                return key, label
+        return "offpeak", "기타시간대"
+
+    @classmethod
+    def classify_style(cls, text):
+        s = str(text or "")
+        for key, label, kws in cls.STYLE_RULES:
+            if any(k in s for k in kws):
+                return key, label
+        return "salary", "급여·수당강조"
+
+    @classmethod
+    def classify_preset_style(cls, preset):
+        if not isinstance(preset, dict):
+            return "salary", "급여·수당강조"
+        combined = " ".join([
+            str(preset.get("name", "")),
+            str(preset.get("subTitle", "")),
+            str(preset.get("title", "")),
+            str(preset.get("keyword", "")),
+        ])
+        return cls.classify_style(combined)
+
+    @staticmethod
+    def _bump_bucket(bucket_map, key, label, d_views, d_score, hours, vph):
+        b = bucket_map.setdefault(key, {
+            "label": label,
+            "samples": 0,
+            "total_delta_views": 0,
+            "total_delta_score": 0.0,
+            "total_hours": 0.0,
+            "avg_views_per_hour": 0.0,
+            "efficiency_score": 0.0,
+        })
+        b["samples"] += 1
+        b["total_delta_views"] += int(d_views)
+        b["total_delta_score"] = round(float(b["total_delta_score"]) + float(d_score), 3)
+        b["total_hours"] = round(float(b["total_hours"]) + float(hours), 3)
+        if b["total_hours"] > 0:
+            b["avg_views_per_hour"] = round(b["total_delta_views"] / b["total_hours"], 3)
+            b["efficiency_score"] = round(b["total_delta_score"] / b["total_hours"], 3)
+        elif vph > 0:
+            b["avg_views_per_hour"] = round(vph, 3)
+
+    def record_snapshot(self, platform, post_id, metrics, title="", preset_idx=None):
+        now = datetime.datetime.now()
+        now_ts = time.time()
+        slot_key, slot_label = self.classify_time_slot(now.hour)
+        style_key, style_label = self.classify_style(title)
+
+        views = int(metrics.get("views", 0) or 0)
+        applicants = int(metrics.get("applicants", 0) or 0)
+        callbacks = int(metrics.get("callbacks", 0) or 0)
+        scraps = int(metrics.get("scraps", 0) or 0)
+        list_rank = int(metrics.get("list_rank", -1) if metrics.get("list_rank") is not None else -1)
+
+        snap_key = f"{platform}:{post_id}"
+        prev = self.data["last_snapshots"].get(snap_key)
+
+        d_views = 0
+        d_apps = 0
+        d_cbs = 0
+        d_scraps = 0
+        elapsed_h = 0.0
+        vph = 0.0
+        d_score = 0.0
+
+        if prev:
+            elapsed_h = max(0.05, (now_ts - float(prev.get("ts", now_ts))) / 3600.0)
+            d_views = max(0, views - int(prev.get("views", 0)))
+            d_apps = max(0, applicants - int(prev.get("applicants", 0)))
+            d_cbs = max(0, callbacks - int(prev.get("callbacks", 0)))
+            d_scraps = max(0, scraps - int(prev.get("scraps", 0)))
+            vph = round(d_views / elapsed_h, 3)
+            d_score = round(d_views * 1.0 + d_scraps * 3.0 + d_cbs * 8.0 + d_apps * 15.0, 3)
+
+        snap = {
+            "ts": round(now_ts, 2),
+            "at": now.strftime("%Y-%m-%d %H:%M:%S"),
+            "platform": platform,
+            "post_id": str(post_id),
+            "title": str(title)[:80],
+            "slot": slot_key,
+            "slot_label": slot_label,
+            "style": style_key,
+            "style_label": style_label,
+            "preset_idx": preset_idx,
+            "views": views,
+            "applicants": applicants,
+            "callbacks": callbacks,
+            "scraps": scraps,
+            "list_rank": list_rank,
+            "elapsed_hours": round(elapsed_h, 3),
+            "delta_views": d_views,
+            "delta_score": d_score,
+            "views_per_hour": vph,
+        }
+        self.data["last_snapshots"][snap_key] = snap
+        self.data["history"].append(snap)
+        # 7일 이상(최대 2,000건) 롤링 스냅샷 보관
+        if len(self.data["history"]) > 2000:
+            self.data["history"] = self.data["history"][-2000:]
+        self.maybe_rebalance_weekly(now_ts=now_ts)
+        self.save()
+        return snap
+
+    def maybe_rebalance_weekly(self, now_ts=None, force=False):
+        """7일 롤링 윈도우 집계 + 주 1회(7일 간격) 가중치 리밸런싱 (하루 노이즈 차단)"""
+        now_ts = float(now_ts if now_ts is not None else time.time())
+        interval_sec = self.rebalance_interval_days * 86400.0
+        window_sec = self.evaluation_window_days * 86400.0
+
+        started_ts = float(self.data.get("started_at_ts") or now_ts)
+        last_reb = float(self.data.get("last_rebalanced_ts") or 0.0)
+        anchor_ts = last_reb if last_reb > 0 else started_ts
+
+        if not force and (now_ts - anchor_ts) < interval_sec:
+            return False
+
+        cutoff_ts = now_ts - window_sec
+        new_slots = {}
+        new_styles = {}
+        new_matrix = {}
+        new_presets = {}
+
+        for h in self.data.get("history", []):
+            h_ts = float(h.get("ts") or 0.0)
+            if h_ts < cutoff_ts:
+                continue
+            eh = float(h.get("elapsed_hours") or 0.0)
+            if eh <= 0:
+                continue
+            dv = int(h.get("delta_views") or 0)
+            ds = float(h.get("delta_score") or 0.0)
+            vph = float(h.get("views_per_hour") or 0.0)
+            sk = h.get("slot") or "offpeak"
+            sl = h.get("slot_label") or sk
+            stk = h.get("style") or "salary"
+            stl = h.get("style_label") or stk
+
+            self._bump_bucket(new_slots, sk, sl, dv, ds, eh, vph)
+            self._bump_bucket(new_styles, stk, stl, dv, ds, eh, vph)
+            self._bump_bucket(new_matrix, f"{sk}:{stk}", f"{sl}×{stl}", dv, ds, eh, vph)
+            if h.get("preset_idx") is not None:
+                pidx = int(h["preset_idx"])
+                self._bump_bucket(new_presets, str(pidx), f"Case {pidx+1}", dv, ds, eh, vph)
+
+        self.data["time_slots"] = new_slots
+        self.data["styles"] = new_styles
+        self.data["slot_style_matrix"] = new_matrix
+        self.data["presets"] = new_presets
+        self.data["last_rebalanced_ts"] = round(now_ts, 2)
+        self.data["last_rebalanced_at"] = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        return True
+
+    def choose_next_preset_index(self, presets, last_idx, now_hour=None):
+        """7일 주간 리밸런싱 완료 후 시간대×스타일 효율 가중치 우선 + 저클릭 자동 순환 교체"""
+        n = len(presets)
+        if n <= 1:
+            return 0
+        seq_next = (int(last_idx) + 1) % n
+        if now_hour is None:
+            now_hour = datetime.datetime.now().hour
+        slot_key, _ = self.classify_time_slot(now_hour)
+
+        # 최초 7일 수집 완료(첫 주간 리밸런싱) 전에는 모든 케이스를 균등 로테이션하여 표본 확보
+        if float(self.data.get("last_rebalanced_ts") or 0.0) <= 0.0:
+            return seq_next
+
+        total_score = sum(float(v.get("total_delta_score", 0.0)) for v in self.data.get("styles", {}).values())
+        if total_score <= 0:
+            return seq_next
+
+        # 4회 중 1회는 순차 탐색(저클릭/미측정 스타일도 지속 검증)
+        total_samples = sum(int(v.get("samples", 0)) for v in self.data.get("styles", {}).values())
+        if total_samples % 4 == 0:
+            return seq_next
+
+        scored = []
+        for idx, p in enumerate(presets):
+            if idx == last_idx and n > 1:
+                continue
+            style_key, _ = self.classify_preset_style(p)
+            mat = self.data.get("slot_style_matrix", {}).get(f"{slot_key}:{style_key}", {})
+            sty = self.data.get("styles", {}).get(style_key, {})
+            pre = self.data.get("presets", {}).get(str(idx), {})
+            eff = (
+                float(mat.get("efficiency_score", 0.0)) * 0.50
+                + float(sty.get("efficiency_score", 0.0)) * 0.30
+                + float(pre.get("efficiency_score", 0.0)) * 0.20
+            )
+            scored.append((eff, idx))
+        if not scored:
+            return seq_next
+        scored.sort(key=lambda x: x[0], reverse=True)
+        return scored[0][1] if scored[0][0] > 0 else seq_next
+
+    def get_summary_text(self):
+        best_slot = max(
+            self.data.get("time_slots", {}).values(),
+            key=lambda x: x.get("efficiency_score", 0.0),
+            default=None,
+        )
+        best_style = max(
+            self.data.get("styles", {}).values(),
+            key=lambda x: x.get("efficiency_score", 0.0),
+            default=None,
+        )
+        reb = self.data.get("last_rebalanced_at") or f"{self.evaluation_window_days}일 수집중"
+        s_txt = f"{best_slot['label']}({best_slot['avg_views_per_hour']}/h)" if best_slot else "7일수집중"
+        st_txt = f"{best_style['label']}({best_style['efficiency_score']})" if best_style else "7일수집중"
+        return f"7일학습[{reb}] 최적시간대={s_txt} · 최적스타일={st_txt} · 누적={len(self.data.get('history', []))}건"
+
+
 class TelejobApp:
     # HASTE Monotone Dark Palette
     BG_MAIN = "#09090B"
@@ -1157,6 +1504,7 @@ class TelejobApp:
         self._row_urls = {}
         self._telemon_listings = []
         self._telemon_counts = {}
+        self.growth_learner = RecruitingGrowthLearner()
 
         self._setup_styles()
         self._build_ui()
@@ -1697,7 +2045,28 @@ class TelejobApp:
         try:
             client.login(self.id_var.get().strip(), self.pw_var.get().strip())
             active = client.get_active_posts()
+            for p in active:
+                self.growth_learner.record_snapshot("telejob", p["wiSeq"], p, title=p.get("title", ""))
+
+            bj_rank_txt = "#2128"
+            if self.cfg.get("bohumjob_enabled", True):
+                bid, bpw = load_bohumjob_credentials(self.cfg)
+                if bid and bpw:
+                    b_client = BohumjobClient()
+                    try:
+                        b_client.refresh_activity_login(bid, bpw)
+                        wr_id = str(self.cfg.get("bohumjob_wr_id") or BOHUMJOB_POST_WR_ID).strip()
+                        bm = b_client.get_post_metrics(wr_id)
+                        self.growth_learner.record_snapshot("bohumjob", wr_id, bm, title="보험영업잡 라이나원직영")
+                        if bm.get("list_rank", -1) > 0:
+                            bj_rank_txt = f"#{wr_id}(1p {bm['list_rank']}위)"
+                    except Exception:
+                        pass
+                    finally:
+                        b_client.close()
+
             tm_posts = None
+            tm_views_sum = 0
             if self.cfg.get("telemon_enabled", True):
                 tid, tpw = load_telemon_credentials(self.cfg)
                 if tid and tpw:
@@ -1706,6 +2075,16 @@ class TelejobApp:
                         t_client.login(tid, tpw)
                         tm_posts, tm_counts = t_client.get_listings()
                         self._telemon_counts = tm_counts
+                        for tp in tm_posts:
+                            try:
+                                pm = t_client.get_post_metrics(tp["seq"])
+                                tp["views"] = pm.get("views", 0)
+                                if pm.get("title"):
+                                    tp["title"] = pm["title"]
+                                tm_views_sum += int(tp["views"])
+                                self.growth_learner.record_snapshot("telemon", tp["seq"], tp, title=tp["title"])
+                            except Exception:
+                                pass
                     except Exception as te:
                         self.log(f"[텔레몬] 현황 조회 스킵: {te}")
                     finally:
@@ -1713,7 +2092,10 @@ class TelejobApp:
             self.update_table(active, telemon_posts=tm_posts)
             seqs_str = " / ".join(f"#{p['wiSeq']} ({p['subTitle']})" for p in active) if active else "없음"
             tm_cnt = len(tm_posts) if tm_posts is not None else len(self._telemon_listings)
-            self.log(f"게재 현황 동기화 완료: 텔레잡 [{seqs_str}] · 보험영업잡 #2128 · 텔레몬 {tm_cnt}건")
+            self.log(
+                f"게재 현황 동기화 완료: 텔레잡 [{seqs_str}] · 보험영업잡 {bj_rank_txt} · "
+                f"텔레몬 {tm_cnt}건(조회 {tm_views_sum}) | {self.growth_learner.get_summary_text()}"
+            )
         except Exception as e:
             self.log(f"조회 오류: {e}")
         finally:
@@ -1816,7 +2198,11 @@ class TelejobApp:
                 raise RuntimeError("등록된 원본 공고가 없습니다.")
 
             presets = self.cfg.get("presets", DEFAULT_PRESETS)
-            next_idx = (int(self.cfg.get("last_preset_index", -1)) + 1) % len(presets)
+            last_idx = int(self.cfg.get("last_preset_index", -1))
+            if self.cfg.get("use_self_learning", True):
+                next_idx = self.growth_learner.choose_next_preset_index(presets, last_idx, now_hour)
+            else:
+                next_idx = (last_idx + 1) % len(presets)
             chosen_preset = presets[next_idx] if self.cfg.get("use_abc_rotation", True) else None
 
             image_paths = []
@@ -1838,6 +2224,8 @@ class TelejobApp:
                     self.cfg["last_preset_index"] = next_idx
                     save_config(self.cfg)
                 active_after = client.get_active_posts()
+                for ap in active_after:
+                    self.growth_learner.record_snapshot("telejob", ap["wiSeq"], ap, title=ap.get("title", ""), preset_idx=next_idx if ap["wiSeq"] == target_seq else None)
                 self.update_table(active_after)
                 self.success_count += 1
                 self.log(f"무삭제 1위 끌어올리기 완료  |  #{target_seq} [{tag_name}] (삭제 0건 · 유령공고 0건)")
@@ -1855,6 +2243,8 @@ class TelejobApp:
                     save_config(self.cfg)
                 client.open_post(new_seq)
                 active_after = client.get_active_posts()
+                for ap in active_after:
+                    self.growth_learner.record_snapshot("telejob", ap["wiSeq"], ap, title=ap.get("title", ""), preset_idx=next_idx if ap["wiSeq"] == new_seq else None)
                 self.update_table(active_after)
                 self.success_count += 1
                 self.log(f"보충 게재 완료  |  복제 #{source_seq} -> 신규 #{new_seq} [{tag_name}] 게재")
@@ -1901,12 +2291,16 @@ class TelejobApp:
         b_client = BohumjobClient()
         try:
             b_client.refresh_activity_login(bid, bpw)
+            wr_id = str(self.cfg.get("bohumjob_wr_id") or BOHUMJOB_POST_WR_ID).strip()
+            bm = b_client.get_post_metrics(wr_id)
+            self.growth_learner.record_snapshot("bohumjob", wr_id, bm, title="보험영업잡 라이나원직영")
             if slot_key and slot_key not in done_slots:
                 done_slots.append(slot_key)
                 self.cfg["bohumjob_last_slots"] = done_slots[-14:]
                 save_config(self.cfg)
             label = slot_key if slot_key else f"{today}-manual"
-            self.log(f"보험영업잡 접속일 갱신 완료 ({label} · 1페이지 최상단 유지)")
+            rank_info = f"1p {bm['list_rank']}위/{bm['total_rows']}" if bm.get("list_rank", -1) > 0 else "상단 유지"
+            self.log(f"보험영업잡 접속일 갱신 완료 ({label} · {rank_info})")
         except Exception as be:
             self.log(f"[보험영업잡] 접속일 갱신 실패: {be}")
         finally:
@@ -1944,28 +2338,51 @@ class TelejobApp:
             listings, counts = t_client.get_listings()
             self._telemon_listings = listings
             self._telemon_counts = counts
+            tm_views_sum = 0
+            for tp in listings:
+                try:
+                    pm = t_client.get_post_metrics(tp["seq"])
+                    tp["views"] = pm.get("views", 0)
+                    if pm.get("title"):
+                        tp["title"] = pm["title"]
+                    tm_views_sum += int(tp["views"])
+                    self.growth_learner.record_snapshot("telemon", tp["seq"], tp, title=tp["title"])
+                except Exception:
+                    pass
 
             should_post = force_post or (
-                self.cfg.get("telemon_auto_post_if_empty", False)
+                self.cfg.get("telemon_auto_post_if_empty", True)
                 and counts.get("progress", 0) == 0
                 and counts.get("wait", 0) == 0
             )
-            if should_post:
+            should_refresh = (
+                not should_post
+                and bool(listings)
+                and counts.get("progress", 0) > 0
+                and self.cfg.get("telemon_auto_refresh_enabled", True)
+                and bool(slot_key)
+                and (slot_key not in done_slots)
+            )
+            if should_post or should_refresh:
                 presets = self.cfg.get("presets", DEFAULT_PRESETS)
                 use_preset = preset or (presets[0] if presets else DEFAULT_PRESETS[0])
                 use_imgs = image_paths if image_paths is not None else resolve_design_paths(use_preset)
                 uploaded_urls = []
                 for img_p in use_imgs:
                     uploaded_urls.append(t_client.upload_editor_image(img_p))
-                payload = t_client.build_posting_payload(use_preset, uploaded_urls=uploaded_urls, action_type="register")
+                target_seq = listings[0]["seq"] if should_refresh else None
+                payload = t_client.build_posting_payload(
+                    use_preset, uploaded_urls=uploaded_urls, action_type="register", employment_seq=target_seq
+                )
                 res = t_client.submit_job_posting(payload)
                 listings, counts = t_client.get_listings()
                 self._telemon_listings = listings
                 self._telemon_counts = counts
-                self.log(f"텔레몬 공고 등록 완료 (진행중 {counts.get('progress', 0)} · 대기 {counts.get('wait', 0)} · {res.get('message', 'OK')})")
+                act_lbl = f"제자리 갱신(#{target_seq})" if should_refresh else "신규 보충 등록"
+                self.log(f"텔레몬 공고 {act_lbl} 완료 (진행중 {counts.get('progress', 0)} · 대기 {counts.get('wait', 0)} · 조회 {tm_views_sum} · {res.get('message', 'OK')})")
             else:
                 label = slot_key if slot_key else f"{today}-manual"
-                self.log(f"텔레몬 세션·목록 동기화 완료 ({label} · 진행중 {counts.get('progress', 0)} · 대기 {counts.get('wait', 0)})")
+                self.log(f"텔레몬 세션·지표 동기화 완료 ({label} · 진행중 {counts.get('progress', 0)} · 조회 {tm_views_sum})")
 
             if slot_key and slot_key not in done_slots:
                 done_slots.append(slot_key)
