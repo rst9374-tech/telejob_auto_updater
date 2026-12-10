@@ -1,7 +1,7 @@
 {
-  "manifest_version": "2026-12-v12-golden9-kakao",
-  "season_label": "2026년 12월 위촉자 황금비율 9-Case (3세트 · 60분 무삭제 순환 · 9인 9색 스튜디오 첫 장)",
-  "announcement_no": "L-2026-12-004",
+  "manifest_version": "2027-01-v1-golden9",
+  "season_label": "2027년 1월 위촉자 리쿠르팅 프로모션 9-Case (신입 200~280만 · 프로신입 월150만+최대1,600만 · 경력 1~3차년 총 6,000% · 지인추천 90만/40만)",
+  "announcement_no": "L-2027-01-004",
   "contact": {
     "manager": "이수연 팀장",
     "phone": "010-5208-9363",
@@ -17,10 +17,10 @@
       "id": "case1_pro_rookie",
       "slot": "1",
       "active": true,
-      "name": "1안 (버건디 산타 · 프로신입)",
-      "subTitle": "8000%지급/프로신입",
-      "title": "라이나원직영/프로신입/8000%지급/교육비200만",
-      "keyword": "라이나원,OB채널,8000%지급,프로신입,교육비",
+      "name": "1안 (버건디 · 1월 프로신입)",
+      "subTitle": "최대1600만/프로신입",
+      "title": "라이나원직영/프로신입최대1600만/월150만보장",
+      "keyword": "라이나원,OB채널,최대1600만,프로신입,월150만보장",
       "imageFile": "case1_p0.jpg,case1_p1.jpg,case1_p2.jpg,case1_p3.jpg,case1_p4.jpg,case1_p5.jpg",
       "imageFiles": [
         "case1_p0.jpg",
@@ -34,27 +34,27 @@
         {
           "file": "case1_p0.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p0.jpg",
-          "sha256": "e7a5276da961ba5ebc1f41fac9e4a78ea3f91b7fea2852add787e58de90b4378"
+          "sha256": "5e761c01c913a99a4d33afc20b3250f91da776f25e44cb00ad90d4e8712f9cc8"
         },
         {
           "file": "case1_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p1.jpg",
-          "sha256": "23fcde61b21d6ae2848d63bfde408bf2ef1fd065faf42e0424051ec1be460451"
+          "sha256": "15d4659fc277bf20ce801dd6554a75ec863c812b9bf718b04a859528616f2593"
         },
         {
           "file": "case1_p2.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p2.jpg",
-          "sha256": "b82c65d21a641d3875c387ea1abb621068b661ede7eae8b70e8b0e138a1117a7"
+          "sha256": "f6fef500dfbceb1585d5fc5e5ac1325e53071b37d44cfaffb61acc20945ec043"
         },
         {
           "file": "case1_p3.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p3.jpg",
-          "sha256": "18b26a48e76b0b400c8e7fcc7657e27c6010c75ffdc9bcc9838ff29a3184489b"
+          "sha256": "551c61f8ba9530ac9fc2cfb8ef338d7dfe2f87796b7adef419cc3311c0ebfac6"
         },
         {
           "file": "case1_p4.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p4.jpg",
-          "sha256": "25f96eb80be13262c630e392f51bf67ff83a82829490eb3acb393aae3373e61a"
+          "sha256": "411e258723c516c53d7ea2a41f9ac933e3e2bf794d08b2da40839f755a2a782d"
         },
         {
           "file": "case1_p5.jpg",
@@ -65,13 +65,13 @@
       "contact_label": "010-5208-9363 · 이수연 팀장"
     },
     {
-      "id": "case2_career_8000",
+      "id": "case2_career_6000",
       "slot": "2",
       "active": true,
-      "name": "2안 (테라코타 · 경력 8000%)",
-      "subTitle": "경력8000%/매월50%",
-      "title": "경력8000%/라이나원직영/매월50%/미체결DB",
-      "keyword": "8000%지급,매월50%,경력,미체결DB,라이나원",
+      "name": "2안 (테라코타 · 경력 6000%)",
+      "subTitle": "경력6000%/매월50%",
+      "title": "경력6000%/라이나원직영/매월50%/미체결DB",
+      "keyword": "6000%지급,매월50%,경력,미체결DB,라이나원",
       "imageFile": "case2_p0.jpg,case2_p1.jpg,case2_p2.jpg,case2_p3.jpg,case2_p4.jpg,case2_p5.jpg",
       "imageFiles": [
         "case2_p0.jpg",
@@ -85,32 +85,32 @@
         {
           "file": "case2_p0.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p0.jpg",
-          "sha256": "5634af939070875a41028a6f88599721126dca79872adedcea38599b6155b1f3"
+          "sha256": "0fe82b80393558fce801cbaf77e5a7f05d0d7b4bc20a832f36ecb8a7d0d7407b"
         },
         {
           "file": "case2_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p1.jpg",
-          "sha256": "aa61b8596a0d96f179e7850902fddcf7026617004b7b485de448cbebf7811689"
+          "sha256": "a1529aadc9f065035f6d1efe357effbeab39226b2875923238743974b4c67927"
         },
         {
           "file": "case2_p2.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p2.jpg",
-          "sha256": "b24c3b6cfdf11722b57920151d24cffa4ea141937003fc686dc4d421b0d69615"
+          "sha256": "92d05058c9fb5b9f3839e8419d3b78099d3fcdc6331769d554fc5e8538acbca9"
         },
         {
           "file": "case2_p3.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p3.jpg",
-          "sha256": "a747be7684ad59257fbb23bdcf722aa19eb57ca097eac02385a4026e03b626b9"
+          "sha256": "3d177bf1665fba83613cfa29c0f2b487d0b37c8f720a561ec8b714f63ca0ece3"
         },
         {
           "file": "case2_p4.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p4.jpg",
-          "sha256": "3b12c9b3c40377fff16d8faf4226a5c0d98119cf1348e60ea49661b7684e3590"
+          "sha256": "d1843434d56a27c7d10b4f8570cb14bb554b86d268ae6c17e4cda721da6dccea"
         },
         {
           "file": "case2_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p5.jpg",
-          "sha256": "64e5ba0e3fb2e6aa928bcdaa34bf230a2117db32fb0a637d3ed5b52a42fd87db"
+          "sha256": "041dfdcbf7d88b1647de2fc8bfa575089ae65997cd3a4d9f28e81fffe0c864d2"
         }
       ],
       "contact_label": "010-5208-9363 · 채용담당자"
@@ -121,8 +121,8 @@
       "active": true,
       "name": "3안 (에메랄드 · 주5일 내근)",
       "subTitle": "광화문내근/주5일",
-      "title": "주5일내근/라이나원직영/동의콜/8000%지급",
-      "keyword": "광화문내근,주5일,동의콜,8000%지급,라이나원",
+      "title": "주5일내근/라이나원직영/동의콜/최대1600만",
+      "keyword": "광화문내근,주5일,동의콜,최대1600만,라이나원",
       "imageFile": "case3_p0.jpg,case3_p1.jpg,case3_p2.jpg,case3_p3.jpg,case3_p4.jpg,case3_p5.jpg",
       "imageFiles": [
         "case3_p0.jpg",
@@ -136,12 +136,12 @@
         {
           "file": "case3_p0.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p0.jpg",
-          "sha256": "ab9eabb8859184880c0f44efa0ef8aaa36e2fb22d80643833aae21da92fa82d9"
+          "sha256": "a5166b7c8083590d812448f5d67bad2126e1dbecec220d4b5a9e085fa0482ca2"
         },
         {
           "file": "case3_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p1.jpg",
-          "sha256": "785ce47df39819471b1c046af4fa1930f006c1d713f74f2c0bc194e978429d5f"
+          "sha256": "02800668df521410fc967e2223bc5d038c56d2ce6b0a9e5d5ca37faff5a9fd27"
         },
         {
           "file": "case3_p2.jpg",
@@ -151,17 +151,17 @@
         {
           "file": "case3_p3.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p3.jpg",
-          "sha256": "47f00e3c0fcc2fcbe9f14f7df0768ef44fcfb9728d6a01c2b5064a07abbb6b0f"
+          "sha256": "953233feecdcdcbfcf08e074c995be0b98af37c68eef619430159261debf342a"
         },
         {
           "file": "case3_p4.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p4.jpg",
-          "sha256": "80a4596f14b25113baa068f4de596df32db9bd27fdb3114054fcb1f5fceac417"
+          "sha256": "07a9768054d06f6c9799dca3af0bf45942891968e3028f5114036e6c8c1fea4d"
         },
         {
           "file": "case3_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p5.jpg",
-          "sha256": "74d672f752dbef0c966e2958e3ebcf939c1efc0c01b9c7da48a523322bb18a4c"
+          "sha256": "8bec261366926555c208f1e7864ca3083660dcb930b262e65502751e2db66e8c"
         }
       ],
       "contact_label": "010-5208-9363 · 채용담당자"
@@ -172,8 +172,8 @@
       "active": true,
       "name": "4안 (코발트 · 월1건 150만)",
       "subTitle": "월1건150만보장",
-      "title": "월1건150만보장/라이나원직영/교육비200만",
-      "keyword": "월1건150만,프로신입,라이나원,교육비200만",
+      "title": "월1건150만보장/라이나원직영/최대1600만지원",
+      "keyword": "월1건150만,프로신입,라이나원,최대1600만",
       "imageFile": "case4_p0.jpg,case1_p1.jpg,case1_p2.jpg,case1_p3.jpg,case1_p4.jpg,case1_p5.jpg",
       "imageFiles": [
         "case4_p0.jpg",
@@ -187,27 +187,27 @@
         {
           "file": "case4_p0.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case4_p0.jpg",
-          "sha256": "616a927ab9faa3ea9c09279b19e1f58c232ad416d1f4869dcd1331f8f99de464"
+          "sha256": "2cc0f7b9086b79e2a55672ee5b66e51315047ba66831bb9c4eb4f31e3c0c28ce"
         },
         {
           "file": "case1_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p1.jpg",
-          "sha256": "23fcde61b21d6ae2848d63bfde408bf2ef1fd065faf42e0424051ec1be460451"
+          "sha256": "15d4659fc277bf20ce801dd6554a75ec863c812b9bf718b04a859528616f2593"
         },
         {
           "file": "case1_p2.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p2.jpg",
-          "sha256": "b82c65d21a641d3875c387ea1abb621068b661ede7eae8b70e8b0e138a1117a7"
+          "sha256": "f6fef500dfbceb1585d5fc5e5ac1325e53071b37d44cfaffb61acc20945ec043"
         },
         {
           "file": "case1_p3.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p3.jpg",
-          "sha256": "18b26a48e76b0b400c8e7fcc7657e27c6010c75ffdc9bcc9838ff29a3184489b"
+          "sha256": "551c61f8ba9530ac9fc2cfb8ef338d7dfe2f87796b7adef419cc3311c0ebfac6"
         },
         {
           "file": "case1_p4.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p4.jpg",
-          "sha256": "25f96eb80be13262c630e392f51bf67ff83a82829490eb3acb393aae3373e61a"
+          "sha256": "411e258723c516c53d7ea2a41f9ac933e3e2bf794d08b2da40839f755a2a782d"
         },
         {
           "file": "case1_p5.jpg",
@@ -222,9 +222,9 @@
       "slot": "5",
       "active": true,
       "name": "5안 (블랙골드 · VIP 경력)",
-      "subTitle": "전직250만↑우대",
-      "title": "VIP경력8000%/라이나원직영/매월MMP50%",
-      "keyword": "경력우대,8000%,매월50%,라이나원,OB채널",
+      "subTitle": "경력3년6000%우대",
+      "title": "VIP경력6000%/라이나원직영/1~3차년우대",
+      "keyword": "경력우대,6000%,매월50%,라이나원,OB채널",
       "imageFile": "case5_p0.jpg,case2_p1.jpg,case2_p2.jpg,case2_p3.jpg,case2_p4.jpg,case2_p5.jpg",
       "imageFiles": [
         "case5_p0.jpg",
@@ -238,32 +238,32 @@
         {
           "file": "case5_p0.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case5_p0.jpg",
-          "sha256": "eac50af25bb54e0a9ea548d259ba873b659aed7837ac9e645fac4ac24d790537"
+          "sha256": "e8210c20d7efeb1bd8bc1ee69fa011a93b4a61eddbb4eb3120f3ccac01fd015c"
         },
         {
           "file": "case2_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p1.jpg",
-          "sha256": "aa61b8596a0d96f179e7850902fddcf7026617004b7b485de448cbebf7811689"
+          "sha256": "a1529aadc9f065035f6d1efe357effbeab39226b2875923238743974b4c67927"
         },
         {
           "file": "case2_p2.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p2.jpg",
-          "sha256": "b24c3b6cfdf11722b57920151d24cffa4ea141937003fc686dc4d421b0d69615"
+          "sha256": "92d05058c9fb5b9f3839e8419d3b78099d3fcdc6331769d554fc5e8538acbca9"
         },
         {
           "file": "case2_p3.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p3.jpg",
-          "sha256": "a747be7684ad59257fbb23bdcf722aa19eb57ca097eac02385a4026e03b626b9"
+          "sha256": "3d177bf1665fba83613cfa29c0f2b487d0b37c8f720a561ec8b714f63ca0ece3"
         },
         {
           "file": "case2_p4.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p4.jpg",
-          "sha256": "3b12c9b3c40377fff16d8faf4226a5c0d98119cf1348e60ea49661b7684e3590"
+          "sha256": "d1843434d56a27c7d10b4f8570cb14bb554b86d268ae6c17e4cda721da6dccea"
         },
         {
           "file": "case2_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p5.jpg",
-          "sha256": "64e5ba0e3fb2e6aa928bcdaa34bf230a2117db32fb0a637d3ed5b52a42fd87db"
+          "sha256": "041dfdcbf7d88b1647de2fc8bfa575089ae65997cd3a4d9f28e81fffe0c864d2"
         }
       ],
       "contact_label": "010-5208-9363 · 경력위촉 전담팀"
@@ -289,12 +289,12 @@
         {
           "file": "case6_p0.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case6_p0.jpg",
-          "sha256": "44eaa8e16dbd28daad0b5a1d0d2d555bb0729055ee7fab145b16cff9cfaa10cd"
+          "sha256": "a5dc3f6adce4cb0727189cd31d9e76c59497070d9d8eb0dfc03db4d9a0d5f14f"
         },
         {
           "file": "case3_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p1.jpg",
-          "sha256": "785ce47df39819471b1c046af4fa1930f006c1d713f74f2c0bc194e978429d5f"
+          "sha256": "02800668df521410fc967e2223bc5d038c56d2ce6b0a9e5d5ca37faff5a9fd27"
         },
         {
           "file": "case3_p2.jpg",
@@ -304,17 +304,17 @@
         {
           "file": "case3_p3.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p3.jpg",
-          "sha256": "47f00e3c0fcc2fcbe9f14f7df0768ef44fcfb9728d6a01c2b5064a07abbb6b0f"
+          "sha256": "953233feecdcdcbfcf08e074c995be0b98af37c68eef619430159261debf342a"
         },
         {
           "file": "case3_p4.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p4.jpg",
-          "sha256": "80a4596f14b25113baa068f4de596df32db9bd27fdb3114054fcb1f5fceac417"
+          "sha256": "07a9768054d06f6c9799dca3af0bf45942891968e3028f5114036e6c8c1fea4d"
         },
         {
           "file": "case3_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p5.jpg",
-          "sha256": "74d672f752dbef0c966e2958e3ebcf939c1efc0c01b9c7da48a523322bb18a4c"
+          "sha256": "8bec261366926555c208f1e7864ca3083660dcb930b262e65502751e2db66e8c"
         }
       ],
       "contact_label": "010-5208-9363 · 채용담당자"
@@ -325,8 +325,8 @@
       "active": true,
       "name": "7안 (스카이블루 · 커리어전환)",
       "subTitle": "상담·영업경력환영",
-      "title": "상담영업경력환영/라이나원직영/최대1000만",
-      "keyword": "상담경력,영업경력,최대1000만,라이나원,위촉",
+      "title": "상담영업경력환영/라이나원직영/최대1600만",
+      "keyword": "상담경력,영업경력,최대1600만,라이나원,위촉",
       "imageFile": "case7_p0.jpg,case1_p1.jpg,case1_p2.jpg,case1_p3.jpg,case1_p4.jpg,case1_p5.jpg",
       "imageFiles": [
         "case7_p0.jpg",
@@ -340,27 +340,27 @@
         {
           "file": "case7_p0.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case7_p0.jpg",
-          "sha256": "9856be4071c2349b99a58258fb5c8f6bc2246e207f123b7920780a74040abfdb"
+          "sha256": "de86d6ed38a2618a395540f6066ba76fd70d038c8de9e0d2b4678734331d74fb"
         },
         {
           "file": "case1_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p1.jpg",
-          "sha256": "23fcde61b21d6ae2848d63bfde408bf2ef1fd065faf42e0424051ec1be460451"
+          "sha256": "15d4659fc277bf20ce801dd6554a75ec863c812b9bf718b04a859528616f2593"
         },
         {
           "file": "case1_p2.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p2.jpg",
-          "sha256": "b82c65d21a641d3875c387ea1abb621068b661ede7eae8b70e8b0e138a1117a7"
+          "sha256": "f6fef500dfbceb1585d5fc5e5ac1325e53071b37d44cfaffb61acc20945ec043"
         },
         {
           "file": "case1_p3.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p3.jpg",
-          "sha256": "18b26a48e76b0b400c8e7fcc7657e27c6010c75ffdc9bcc9838ff29a3184489b"
+          "sha256": "551c61f8ba9530ac9fc2cfb8ef338d7dfe2f87796b7adef419cc3311c0ebfac6"
         },
         {
           "file": "case1_p4.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p4.jpg",
-          "sha256": "25f96eb80be13262c630e392f51bf67ff83a82829490eb3acb393aae3373e61a"
+          "sha256": "411e258723c516c53d7ea2a41f9ac933e3e2bf794d08b2da40839f755a2a782d"
         },
         {
           "file": "case1_p5.jpg",
@@ -371,13 +371,13 @@
       "contact_label": "010-5208-9363 · OB채널 인사담당"
     },
     {
-      "id": "case8_dec_dday",
+      "id": "case8_jan_dday",
       "slot": "8",
       "active": true,
-      "name": "8안 (딥레드 · 12월 마감임박)",
-      "subTitle": "12월위촉마감임박",
-      "title": "12월마감임박/라이나원직영/총8000%지급",
-      "keyword": "12월프로모션,8000%지급,매월50%,라이나원",
+      "name": "8안 (딥레드 · 1월 마감임박)",
+      "subTitle": "1월위촉마감임박",
+      "title": "1월마감임박/라이나원직영/최대1600만·6000%",
+      "keyword": "1월프로모션,최대1600만,6000%지급,라이나원",
       "imageFile": "case8_p0.jpg,case2_p1.jpg,case2_p2.jpg,case2_p3.jpg,case2_p4.jpg,case2_p5.jpg",
       "imageFiles": [
         "case8_p0.jpg",
@@ -391,32 +391,32 @@
         {
           "file": "case8_p0.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case8_p0.jpg",
-          "sha256": "a65bd51eab0977b620c509c0dfbafb6fd54595b9742d8310179f82209b8b8d6b"
+          "sha256": "02bcf9325829536bba9844ce449a8af784b522573f93da84a4c702dc7efbb1dc"
         },
         {
           "file": "case2_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p1.jpg",
-          "sha256": "aa61b8596a0d96f179e7850902fddcf7026617004b7b485de448cbebf7811689"
+          "sha256": "a1529aadc9f065035f6d1efe357effbeab39226b2875923238743974b4c67927"
         },
         {
           "file": "case2_p2.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p2.jpg",
-          "sha256": "b24c3b6cfdf11722b57920151d24cffa4ea141937003fc686dc4d421b0d69615"
+          "sha256": "92d05058c9fb5b9f3839e8419d3b78099d3fcdc6331769d554fc5e8538acbca9"
         },
         {
           "file": "case2_p3.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p3.jpg",
-          "sha256": "a747be7684ad59257fbb23bdcf722aa19eb57ca097eac02385a4026e03b626b9"
+          "sha256": "3d177bf1665fba83613cfa29c0f2b487d0b37c8f720a561ec8b714f63ca0ece3"
         },
         {
           "file": "case2_p4.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p4.jpg",
-          "sha256": "3b12c9b3c40377fff16d8faf4226a5c0d98119cf1348e60ea49661b7684e3590"
+          "sha256": "d1843434d56a27c7d10b4f8570cb14bb554b86d268ae6c17e4cda721da6dccea"
         },
         {
           "file": "case2_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p5.jpg",
-          "sha256": "64e5ba0e3fb2e6aa928bcdaa34bf230a2117db32fb0a637d3ed5b52a42fd87db"
+          "sha256": "041dfdcbf7d88b1647de2fc8bfa575089ae65997cd3a4d9f28e81fffe0c864d2"
         }
       ],
       "contact_label": "010-5208-9363 · 이수연 팀장"
@@ -427,8 +427,8 @@
       "active": true,
       "name": "9안 (차콜민트 · 동의콜DB)",
       "subTitle": "동의콜·미체결DB",
-      "title": "동의콜DB100%제공/라이나원직영/8000%",
-      "keyword": "동의콜,미체결DB,DB제공,8000%지급,라이나원",
+      "title": "동의콜DB100%제공/라이나원직영/경력6000%",
+      "keyword": "동의콜,미체결DB,DB제공,6000%지급,라이나원",
       "imageFile": "case9_p0.jpg,case3_p1.jpg,case3_p2.jpg,case3_p3.jpg,case3_p4.jpg,case3_p5.jpg",
       "imageFiles": [
         "case9_p0.jpg",
@@ -442,12 +442,12 @@
         {
           "file": "case9_p0.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case9_p0.jpg",
-          "sha256": "920f0babb457d17797a42c61b33e6701263133af98aaa75c29c86ba7cece76d3"
+          "sha256": "f3ec067061fcfc20339c6c0461df9391fe4466e0da951cf16bda36c910aac7f8"
         },
         {
           "file": "case3_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p1.jpg",
-          "sha256": "785ce47df39819471b1c046af4fa1930f006c1d713f74f2c0bc194e978429d5f"
+          "sha256": "02800668df521410fc967e2223bc5d038c56d2ce6b0a9e5d5ca37faff5a9fd27"
         },
         {
           "file": "case3_p2.jpg",
@@ -457,26 +457,28 @@
         {
           "file": "case3_p3.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p3.jpg",
-          "sha256": "47f00e3c0fcc2fcbe9f14f7df0768ef44fcfb9728d6a01c2b5064a07abbb6b0f"
+          "sha256": "953233feecdcdcbfcf08e074c995be0b98af37c68eef619430159261debf342a"
         },
         {
           "file": "case3_p4.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p4.jpg",
-          "sha256": "80a4596f14b25113baa068f4de596df32db9bd27fdb3114054fcb1f5fceac417"
+          "sha256": "07a9768054d06f6c9799dca3af0bf45942891968e3028f5114036e6c8c1fea4d"
         },
         {
           "file": "case3_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p5.jpg",
-          "sha256": "74d672f752dbef0c966e2958e3ebcf939c1efc0c01b9c7da48a523322bb18a4c"
+          "sha256": "8bec261366926555c208f1e7864ca3083660dcb930b262e65502751e2db66e8c"
         }
       ],
       "contact_label": "010-5208-9363 · 라이나원 직영 채용팀"
     }
   ],
   "promotion_summary": {
-    "month": "2026년 12월 위촉자",
-    "target": "생보 OB채널 경력 위촉자 (전직사 수당 250만 원 이상 증빙 가능자)",
-    "policy1": "신계약 정산 MMP 대비 50% 매월 지급 (실적 1~12차월 -> 지급 2~13차월, 미유지 시 12회차 환수 / TM 수당지급지침 준용)",
-    "policy2": "1차월 실적 13~16회차 입금 MMP 대비 총 8,000% 지급 (14·15·16·17차월 각 2,000%)"
+    "month": "2027년 1월 위촉자",
+    "rookie": "신입(3년내 보험 무경력): 정착지원비 총 200~280만원 (Impact 200만 / Fulltime 280만, 4·7차월 분할)",
+    "pro_rookie": "프로신입: 1~12차월 월 150만원 보장수당 + 전직소득 구간별 최대 1,600만원 정착지원비(1·2차월 분할 / 증빙 불가 시 280만원)",
+    "common_bonus": "신입·프로신입 공통: 1~6차월 연속 달성 시 7차월 최대 200만원 추가 지원",
+    "career": "경력: 1차년 신계약 50%(연 600%) + 2차년 350%(4,200%) + 3차년 100%(1,200%) = 총 6,000% 정착 우대",
+    "referral": "지인 추천 프로모션: 프로신입 90만원 / 경력 40만원 (4차월 지급)"
   }
 }

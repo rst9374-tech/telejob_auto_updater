@@ -33,7 +33,7 @@ try:
 except Exception:
     filedialog = None
 
-ENGINE_VERSION = "3.6.3"
+ENGINE_VERSION = "3.6.4"
 WINDOW_TITLE = f"TELEJOB AUTO AD  v{ENGINE_VERSION}"
 MUTEX_NAME = "Global\\TelejobAutoAd_SingleInstance_Mutex_v3"
 OTA_VERSION_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/version.json"
@@ -98,28 +98,28 @@ DEFAULT_CASE1_IMAGES = [
 
 DEFAULT_PRESETS = [
     {
-        "name": "A안 (12월 프로신입·8000%·딥네이비 산타 5장)",
-        "subTitle": "8000%지급/프로신입",
-        "title": "라이나OB프로신입/8000%지급/교육비200만",
-        "keyword": "라이나생보,OB채널,8000%지급,프로신입,교육비",
-        "imageFile": "case1_p1.jpg,case1_p2.jpg,case1_p3.jpg,case1_p4.jpg,case1_p5.jpg",
-        "imageFiles": ["case1_p1.jpg", "case1_p2.jpg", "case1_p3.jpg", "case1_p4.jpg", "case1_p5.jpg"],
+        "name": "A안 (1월 프로신입·최대1600만·딥네이비)",
+        "subTitle": "최대1600만/프로신입",
+        "title": "라이나원직영/프로신입최대1600만/월150만보장",
+        "keyword": "라이나원,OB채널,최대1600만,프로신입,월150만보장",
+        "imageFile": "case1_p0.jpg,case1_p1.jpg,case1_p2.jpg,case1_p3.jpg,case1_p4.jpg,case1_p5.jpg",
+        "imageFiles": ["case1_p0.jpg", "case1_p1.jpg", "case1_p2.jpg", "case1_p3.jpg", "case1_p4.jpg", "case1_p5.jpg"],
     },
     {
-        "name": "B안 (경력/8000%·웜 테라코타 벤토 5장)",
-        "subTitle": "8000%지급/매월50%",
-        "title": "라이나원직영/8000%지급/미체결DB/아웃바운드",
-        "keyword": "8000%지급,아웃바운드,라이나원,보험,동의콜",
-        "imageFile": "case2_p1.jpg,case2_p2.jpg,case2_p3.jpg,case2_p4.jpg,case2_p5.jpg",
-        "imageFiles": ["case2_p1.jpg", "case2_p2.jpg", "case2_p3.jpg", "case2_p4.jpg", "case2_p5.jpg"],
+        "name": "B안 (1월 경력 6000%·웜 테라코타)",
+        "subTitle": "경력6000%/매월50%",
+        "title": "경력6000%/라이나원직영/매월50%/미체결DB",
+        "keyword": "6000%지급,매월50%,경력,미체결DB,라이나원",
+        "imageFile": "case2_p0.jpg,case2_p1.jpg,case2_p2.jpg,case2_p3.jpg,case2_p4.jpg,case2_p5.jpg",
+        "imageFiles": ["case2_p0.jpg", "case2_p1.jpg", "case2_p2.jpg", "case2_p3.jpg", "case2_p4.jpg", "case2_p5.jpg"],
     },
     {
-        "name": "C안 (워라밸/8000%·크리스마스 초대장 5장)",
-        "subTitle": "주5일/8000%지급",
-        "title": "라이나원직영/8000%지급/주5일/동의콜위촉",
-        "keyword": "8000%지급,보험TM,광화문,주5일내근,상담원",
-        "imageFile": "case3_p1.jpg,case3_p2.jpg,case3_p3.jpg,case3_p4.jpg,case3_p5.jpg",
-        "imageFiles": ["case3_p1.jpg", "case3_p2.jpg", "case3_p3.jpg", "case3_p4.jpg", "case3_p5.jpg"],
+        "name": "C안 (1월 주5일 내근·에메랄드)",
+        "subTitle": "광화문내근/주5일",
+        "title": "주5일내근/라이나원직영/동의콜/최대1600만",
+        "keyword": "광화문내근,주5일,동의콜,최대1600만,라이나원",
+        "imageFile": "case3_p0.jpg,case3_p1.jpg,case3_p2.jpg,case3_p3.jpg,case3_p4.jpg,case3_p5.jpg",
+        "imageFiles": ["case3_p0.jpg", "case3_p1.jpg", "case3_p2.jpg", "case3_p3.jpg", "case3_p4.jpg", "case3_p5.jpg"],
     },
 ]
 
@@ -1915,7 +1915,14 @@ class TelejobApp:
 
     def manual_ota_check(self):
         def _worker():
-            self.log("원격 업데이트 확인 중...")
+            self.log("원격 공고물 및 버전 업데이트 확인 중...")
+            c_changed, c_msg = sync_remote_campaigns_manifest(self.cfg)
+            if c_changed:
+                self._refresh_preset_inputs_from_cfg()
+                self.log(c_msg)
+            else:
+                self.log(f"공고물 상태: {c_msg}")
+
             updated, ver, notes = check_and_download_ota()
             if updated:
                 self.log(f"신규 버전(v{ver}) 적용 완료 ({notes}) -> 재시작합니다.")
@@ -2033,7 +2040,7 @@ class TelejobApp:
         self.root.after(0, _apply)
 
     def _startup_sync_and_status(self):
-        if self.cfg.get("auto_campaign_sync", True):
+        if self.cfg.get("auto_campaign_sync", True) or ("--restart" in sys.argv):
             changed, msg = sync_remote_campaigns_manifest(self.cfg)
             if changed:
                 self._refresh_preset_inputs_from_cfg()
