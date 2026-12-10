@@ -922,11 +922,25 @@ class BohumjobClient:
         fields["wr_subject"] = subject or default_subject
         fields["wr_content"] = content_html or default_content
 
-        # multipart/form-data 전송
+        # multipart/form-data 전송 (모집분야 chk_ca_name[] 다중 필드 포함)
+        ca_selected = []
+        for cm in re.finditer(r'<input[^>]*name=["\']chk_ca_name\[\]["\'][^>]*>', fbody, re.I):
+            tag = cm.group(0)
+            if "checked" in tag.lower():
+                vm = re.search(r'value=["\']([^"\']+)["\']', tag, re.I)
+                if vm:
+                    ca_selected.append(vm.group(1))
+        if not ca_selected:
+            ca_selected = ["보험설계사", "디비설계사", "콜센터영업"]
+
         boundary = f"----TelejobBohumjob{uuid.uuid4().hex}"
         parts = []
         for k, v in fields.items():
+            if k == "chk_ca_name[]":
+                continue
             parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode("utf-8"))
+        for cv in ca_selected[:3]:
+            parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"chk_ca_name[]\"\r\n\r\n{cv}\r\n".encode("utf-8"))
         parts.append(f"--{boundary}--\r\n".encode("utf-8"))
         body = b"".join(parts)
 
