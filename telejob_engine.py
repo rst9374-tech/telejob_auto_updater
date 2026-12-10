@@ -33,7 +33,7 @@ try:
 except Exception:
     filedialog = None
 
-ENGINE_VERSION = "3.6.4"
+ENGINE_VERSION = "3.6.5"
 WINDOW_TITLE = f"TELEJOB AUTO AD  v{ENGINE_VERSION}"
 MUTEX_NAME = "Global\\TelejobAutoAd_SingleInstance_Mutex_v3"
 OTA_VERSION_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/version.json"
@@ -846,6 +846,105 @@ class BohumjobClient:
             metrics["views"] = int(hit_m.group(1).replace(",", ""))
         return metrics
 
+    def update_post_content(self, wr_id=BOHUMJOB_POST_WR_ID, subject=None, content_html=None):
+        """보험영업잡(Gnuboard bo_table=guin) 기존 공고 제목·본문 안전 수정 (기존 필드 100% 보존)"""
+        wr_id_s = str(wr_id).strip()
+        edit_url = f"{BOHUMJOB_BASE_URL}/bbs/write.php?w=u&bo_table=guin&wr_id={wr_id_s}"
+        with self.opener.open(edit_url, timeout=self.timeout) as resp:
+            html = resp.read().decode("utf-8", errors="ignore")
+        fm = re.search(r'<form[^>]*name=["\']fwrite["\'][^>]*>(.*?)</form>', html, re.S | re.I)
+        if not fm:
+            raise RuntimeError("보험영업잡 수정 폼(fwrite) 로드 실패")
+        fbody = fm.group(1)
+
+        # Gnuboard write token 발급
+        tok_req = urllib.request.Request(
+            f"{BOHUMJOB_BASE_URL}/bbs/write_token.php",
+            data=urllib.parse.urlencode({"bo_table": "guin"}).encode("utf-8"),
+            headers={"Referer": edit_url, "X-Requested-With": "XMLHttpRequest"},
+        )
+        with self.opener.open(tok_req, timeout=self.timeout) as tr:
+            tok_json = json.loads(tr.read().decode("utf-8", errors="ignore"))
+        token = str(tok_json.get("token", "") or "").strip()
+        if not token:
+            raise RuntimeError(f"보험영업잡 write_token 발급 실패: {tok_json}")
+
+        fields = {"token": token}
+        for m in re.finditer(r"<input([^>]+)>", fbody, re.I):
+            a = m.group(1)
+            nm = re.search(r'name=["\']([^"\']+)["\']', a, re.I)
+            if not nm:
+                continue
+            name = nm.group(1)
+            if name.startswith("bf_file"):
+                continue
+            tp_m = re.search(r'type=["\']([^"\']+)["\']', a, re.I)
+            tp = (tp_m.group(1).lower() if tp_m else "text")
+            vl_m = re.search(r'value=["\']([^"\']*)["\']', a, re.I)
+            vl = (vl_m.group(1) if vl_m else "")
+            if tp in ("hidden", "text") or (tp in ("radio", "checkbox") and "checked" in a.lower()):
+                fields[name] = vl
+        for m in re.finditer(r'<select[^>]*name=["\']([^"\']+)["\'][^>]*>(.*?)</select>', fbody, re.S | re.I):
+            sel = re.search(r'<option[^>]*selected[^>]*value=["\']([^"\']*)["\']', m.group(2), re.I)
+            if not sel:
+                sel = re.search(r'<option[^>]*value=["\']([^"\']*)["\'][^>]*selected', m.group(2), re.I)
+            fields[m.group(1)] = sel.group(1) if sel else ""
+
+        default_subject = "[라이나원 직영] 27년 1월 OB채널 보험설계사(TM) 모집 · 프로신입 최대 1,600만 · 경력 6,000% · 주5일 내근"
+        default_content = (
+            "<p>◇ 모집분야 :</p>"
+            "<p>라이나생명 OB채널 · 라이나원(직영) IMC센터 보험설계사(TM 아웃바운드) 위촉 모집 (공고번호: L-2027-01-004)</p>"
+            "<p><br /></p>"
+            "<p>◇ 업무내용 :</p>"
+            "<p>- 본사 제공 동의콜·미체결 DB 기반 전화 상담 및 보험 상품 안내 (100% 내근 상담)</p>"
+            "<p>- 신규·경력자 맞춤형 정착 교육 및 1:1 코칭 지원</p>"
+            "<p><br /></p>"
+            "<p>◇ 자격요건 :</p>"
+            "<p>- 신입(3년내 무경력)·프로신입·경력자 모두 지원 가능 (학력·성별·연령 무관)</p>"
+            "<p>- 긍정적인 마인드와 성실하게 꾸준히 활동하실 분 우대</p>"
+            "<p>- 생명보험·손해보험 설계사 자격 보유자 및 동종업계 TM 경력자 우대</p>"
+            "<p><br /></p>"
+            "<p>◇ 27년 1월 위촉자 특별 지원 혜택 :</p>"
+            "<p>- 신입(3년내 무경력) : 정착지원비 총 200~280만 원 (4·7차월 분할)</p>"
+            "<p>- 프로신입 : 1~12차월 월 150만 원 보장수당 + 전직소득 구간별 최대 1,600만 원 정착지원 (증빙 불가 시 280만 원)</p>"
+            "<p>- 신입·프로신입 공통 : 1~6차월 연속 달성 시 7차월 최대 200만 원 추가 지원</p>"
+            "<p>- 경력 우대 : 1차년 신계약 매월 50%(연 600%) + 2차년 350% + 3차년 100% (총 6,000% 장기 정착 우대)</p>"
+            "<p>- 지인 추천 프로모션 : 프로신입 90만 원 / 경력 40만 원 (4차월 지급)</p>"
+            "<p>- 근무지 : 서울 종로구 삼봉로 48 라이나타워 7층 라이나원 직영 센터 (주 5일 내근 10:00~17:30)</p>"
+            "<p>- 지원 및 문의 : 010-5208-9363 (이수연 팀장 / 카톡 ssytt1223 / 전화·문자 간편 문의)</p>"
+            "<p><br /></p>"
+            "<p>※ 실제 소득은 실적에 따라 달라질 수 있습니다.</p>"
+            "<p>※ 보험설계사 위촉 모집이며, 근로자 채용 공고가 아닙니다.</p>"
+        )
+        fields["w"] = "u"
+        fields["bo_table"] = "guin"
+        fields["wr_id"] = wr_id_s
+        fields["wr_subject"] = subject or default_subject
+        fields["wr_content"] = content_html or default_content
+
+        # multipart/form-data 전송
+        boundary = f"----TelejobBohumjob{uuid.uuid4().hex}"
+        parts = []
+        for k, v in fields.items():
+            parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode("utf-8"))
+        parts.append(f"--{boundary}--\r\n".encode("utf-8"))
+        body = b"".join(parts)
+
+        post_req = urllib.request.Request(
+            f"{BOHUMJOB_BASE_URL}/bbs/write_update.php",
+            data=body,
+            headers={
+                "Referer": edit_url,
+                "Content-Type": f"multipart/form-data; boundary={boundary}",
+                "Content-Length": str(len(body)),
+            },
+        )
+        with self.opener.open(post_req, timeout=self.timeout) as pr:
+            res_html = pr.read().decode("utf-8", errors="ignore")
+        if "alert(" in res_html and "wr_id=" not in res_html and "오류" in res_html:
+            raise RuntimeError("보험영업잡 게시글 수정 응답 오류")
+        return True
+
 
 def load_telemon_credentials(cfg):
     tid = str(cfg.get("telemon_id", "") or "").strip()
@@ -1085,8 +1184,8 @@ class TelemonClient:
         # 단일 필드
         fields = [
             ("action_type", action_type),
-            ("title", overrides.get("title") or preset.get("title") or "라이나원직영/프로신입/8000%지급/교육비200만"),
-            ("subtitle", overrides.get("subtitle") or preset.get("subTitle") or "8000%지급/프로신입"),
+            ("title", overrides.get("title") or preset.get("title") or "라이나원직영/프로신입최대1600만/월150만보장"),
+            ("subtitle", overrides.get("subtitle") or preset.get("subTitle") or "최대1600만/프로신입"),
             ("business_type", overrides.get("business_type", "보험")),
             ("selected_industries", json.dumps(overrides.get("selected_industries", ["보험"]), ensure_ascii=False)),
             ("career", overrides.get("career", "경력무관")),
@@ -1206,7 +1305,7 @@ class RecruitingGrowthLearner:
         ("rookie", "신입·주부환영", ("신입", "프로신입", "초보", "주부", "무경력", "입문")),
         ("worklife", "워라밸·내근", ("주5일", "내근", "광화문", "재택", "워라밸", "칼퇴")),
         ("career", "경력우대", ("경력", "미체결", "동의콜", "전직", "이직")),
-        ("salary", "급여·수당강조", ("8000%", "보장", "교육비", "정착", "월1건", "매월", "고소득")),
+        ("salary", "급여·수당강조", ("6000%", "1600만", "보장", "정착", "월1건", "매월", "고소득")),
     )
 
     def __init__(self, ledger_path=GROWTH_LEDGER_PATH, evaluation_window_days=7, rebalance_interval_days=7):
@@ -2299,6 +2398,12 @@ class TelejobApp:
         try:
             b_client.refresh_activity_login(bid, bpw)
             wr_id = str(self.cfg.get("bohumjob_wr_id") or BOHUMJOB_POST_WR_ID).strip()
+            if is_manual:
+                try:
+                    b_client.update_post_content(wr_id)
+                    self.log(f"보험영업잡 #{wr_id} 27년 1월 프로모션 공고 본문·제목 자동 갱신 완료")
+                except Exception as ue:
+                    self.log(f"[보험영업잡] 본문 자동 수정 스킵: {ue}")
             bm = b_client.get_post_metrics(wr_id)
             self.growth_learner.record_snapshot("bohumjob", wr_id, bm, title="보험영업잡 라이나원직영")
             if slot_key and slot_key not in done_slots:
@@ -2367,8 +2472,7 @@ class TelejobApp:
                 and bool(listings)
                 and counts.get("progress", 0) > 0
                 and self.cfg.get("telemon_auto_refresh_enabled", True)
-                and bool(slot_key)
-                and (slot_key not in done_slots)
+                and (is_manual or (bool(slot_key) and (slot_key not in done_slots)))
             )
             if should_post or should_refresh:
                 presets = self.cfg.get("presets", DEFAULT_PRESETS)
