@@ -107,123 +107,129 @@ THEMES: Dict[str, Dict[str, Any]] = {
         "head_top_margin": 144,
         "model_obj_pos": "72% top",
     },
-    "THEME_B_BURGUNDY": {
-        "label": "버건디 · 경력 6000%",
-        "name": "럭셔리 크리스마스 버건디·와인 × 샴페인 골드 (VIP 명조 세리프)",
+    "THEME_B_PINE": {
+        "label": "파인에메랄드 · 경력 6000%",
+        "name": "딥 파인 에메랄드 × 샴페인 골드 (NotoSansKR 통일)",
         "model_gender": "female",
-        "dark": "#2F0610",
-        "mid": "#4A0E1C",
-        "mid_light": "#641528",
-        "glass": "rgba(47, 6, 16, 0.89)",
-        "footer_bg": "rgba(38, 4, 12, 0.96)",
-        "badge_bg": "rgba(74, 14, 28, 0.94)",
-        "gold_bright": "#F0CA7A",
-        "gold_display": "#F7D77E",
-        "gold_deep": "#C8943A",
-        "gold_border": "rgba(240, 202, 122, 0.56)",
-        "gold_border_strong": "rgba(240, 202, 122, 0.86)",
-        "ivory": "#FDF8F5",
-        "ivory_text": "#FFFDF9",
-        "card_light": "rgba(253, 248, 245, 0.97)",
-        "scrim_light_top": "253, 248, 245",
-        "scrim_light_bot": "253, 248, 245",
-        "scrim_dark_rgb": "47, 6, 16",
-        "scrim_deep_rgb": "32, 3, 10",
-        "body_text": "#2d171c",
-        "sub_text": "#59333b",
-        "accent": "#9E1F32",
-        "accent_bg": "#9E1F32",
-        "cta_bg": "#F0CA7A",
-        "cta_border": "#FFF0C8",
-        "cta_fg": "#2F0610",
-        "num_pop_bg": "rgba(240, 202, 122, 0.28)",
-        "font_display": "'HANBatangDisplay', 'Batang', serif",
+        "dark": "#08241E",
+        "mid": "#0F3D34",
+        "mid_light": "#144E43",
+        "glass": "rgba(8, 36, 30, 0.88)",
+        "footer_bg": "rgba(6, 27, 22, 0.96)",
+        "badge_bg": "rgba(15, 61, 52, 0.94)",
+        "gold_bright": "#E6C26B",
+        "gold_display": "#F5D276",
+        "gold_deep": "#C99B3B",
+        "gold_border": "rgba(212, 175, 55, 0.55)",
+        "gold_border_strong": "rgba(230, 194, 107, 0.84)",
+        "ivory": "#FDFBF5",
+        "ivory_text": "#FFFDF7",
+        "card_light": "rgba(253, 251, 245, 0.97)",
+        "scrim_light_top": "253, 251, 245",
+        "scrim_light_bot": "253, 251, 245",
+        "scrim_dark_rgb": "8, 36, 30",
+        "scrim_deep_rgb": "5, 22, 18",
+        "body_text": "#1c2b25",
+        "sub_text": "#384d45",
+        "accent": "#9E2234",
+        "accent_bg": "#9E2234",
+        "cta_bg": "#E6C26B",
+        "cta_border": "#FFF2C6",
+        "cta_fg": "#08241E",
+        "num_pop_bg": "rgba(230, 194, 107, 0.28)",
+        "font_display": "'NotoKR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif",
         "font_body": "'NotoKR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif",
-        "display_weight": 700,
-        "display_tracking": "-0.045em",
+        "display_weight": 900,
+        "display_tracking": "-0.04em",
         "sub_tracking": "-0.015em",
-        "radius_banner": "8px",
-        "radius_card": "6px",
-        "radius_pill": "4px",
-        "radius_badge": "4px",
-        "radius_cta": "6px",
-        "radius_footer": "6px",
-        "light_head_extra": "outline: 1.5px solid rgba(200, 148, 58, 0.55); outline-offset: -6px;",
-        "dark_head_extra": "outline: 1.5px solid rgba(240, 202, 122, 0.52); outline-offset: -6px;",
-        "light_card_extra": "outline: 1px solid rgba(200, 148, 58, 0.44); outline-offset: -5px;",
-        "qa_card_extra": "border-left: 5px solid #C8943A; outline: 1px solid rgba(200, 148, 58, 0.44); outline-offset: -5px;",
-        "dark_card_extra": "outline: 1px solid rgba(240, 202, 122, 0.40); outline-offset: -5px;",
+        "radius_banner": "20px",
+        "radius_card": "18px",
+        "radius_pill": "999px",
+        "radius_badge": "12px",
+        "radius_cta": "14px",
+        "radius_footer": "12px",
+        "light_head_extra": "",
+        "dark_head_extra": "",
+        "light_card_extra": "",
+        "qa_card_extra": "border-left: 7px solid #0F3D34;",
+        "dark_card_extra": "",
         "assets": {
-            "p0": "concept_b_model.jpg",
-            "p1": "concept_b_cream_frame.jpg",
-            "p2": "concept_b_cream_frame.jpg",
+            "p0": "case2_emerald_model.jpg",
+            "p1": "detail_p1_frame.jpg",
+            "p2": "detail_p4_wreath.jpg",
             "p3": "detail_p3_giftbox.jpg",
-            "p4": "concept_b_cream_frame.jpg",
-            "p5": "concept_b_cream_frame.jpg",
+            "p4": "detail_p4_wreath.jpg",
+            "p5": "detail_p1_frame.jpg",
         },
-        "p3_vignette": "radial-gradient(ellipse 84% 66% at 50% 48%, rgba(74, 14, 28, 0.96) 0%, rgba(62, 10, 22, 0.90) 56%, rgba(47, 6, 16, 0.36) 84%, rgba(36, 4, 12, 0.14) 100%)",
+        "p3_vignette": "",
         "snow_decor": False,
-        "head_top_margin": 158,
-        "model_obj_pos": "72% top",
+        "head_top_margin": 144,
+        "model_obj_pos": "center top",
+        "p0_scrim_fade_start": 46,
+        "p0_card_pad": "11px 14px",
+        "p0_mid_gap": 8,
     },
-    "THEME_C_NAVY": {
-        "label": "로열네이비 · 주5일 자율",
-        "name": "윈터 화이트 · 로열 네이비 크리스마스 × 실버·샴페인 골드 (산뜻돋움 에디토리얼)",
+    "THEME_C_EVERGREEN": {
+        "label": "에버그린 · 주5일 자율",
+        "name": "딥 에버그린 × 샴페인 골드 (NotoSansKR 통일)",
         "model_gender": "female",
-        "dark": "#08172E",
-        "mid": "#0E2342",
-        "mid_light": "#163561",
-        "glass": "rgba(8, 23, 46, 0.89)",
-        "footer_bg": "rgba(6, 17, 36, 0.96)",
-        "badge_bg": "rgba(14, 35, 66, 0.94)",
-        "gold_bright": "#F2D280",
-        "gold_display": "#F7DA88",
-        "gold_deep": "#C8A858",
-        "gold_border": "rgba(242, 210, 128, 0.56)",
-        "gold_border_strong": "rgba(242, 210, 128, 0.86)",
-        "ivory": "#F4F8FD",
-        "ivory_text": "#FFFFFF",
-        "card_light": "rgba(244, 248, 253, 0.97)",
-        "scrim_light_top": "244, 248, 253",
-        "scrim_light_bot": "244, 248, 253",
-        "scrim_dark_rgb": "8, 23, 46",
-        "scrim_deep_rgb": "5, 15, 32",
-        "body_text": "#142338",
-        "sub_text": "#354b6b",
-        "accent": "#1E4D8C",
-        "accent_bg": "#1E4D8C",
-        "cta_bg": "#F2D280",
-        "cta_border": "#FFF6DA",
-        "cta_fg": "#08172E",
-        "num_pop_bg": "rgba(242, 210, 128, 0.28)",
-        "font_display": "'HanDotumDisplay', 'NotoKR', 'Malgun Gothic', sans-serif",
-        "font_body": "'HanDotumDisplay', 'NotoKR', 'Malgun Gothic', sans-serif",
-        "display_weight": 800,
-        "display_tracking": "-0.02em",
-        "sub_tracking": "0.005em",
-        "radius_banner": "12px",
-        "radius_card": "12px",
-        "radius_pill": "8px",
-        "radius_badge": "8px",
-        "radius_cta": "10px",
-        "radius_footer": "10px",
-        "light_head_extra": "border-left: 7px solid #1E4D8C;",
-        "dark_head_extra": "border-left: 7px solid #F2D280;",
-        "light_card_extra": "border-left: 6px solid #1E4D8C;",
-        "qa_card_extra": "border-left: 7px solid #1E4D8C;",
-        "dark_card_extra": "border-left: 5px solid #F2D280;",
+        "dark": "#092321",
+        "mid": "#113B38",
+        "mid_light": "#174D49",
+        "glass": "rgba(9, 35, 33, 0.88)",
+        "footer_bg": "rgba(7, 26, 24, 0.96)",
+        "badge_bg": "rgba(17, 59, 56, 0.94)",
+        "gold_bright": "#E6C26B",
+        "gold_display": "#F5D276",
+        "gold_deep": "#C99B3B",
+        "gold_border": "rgba(212, 175, 55, 0.55)",
+        "gold_border_strong": "rgba(230, 194, 107, 0.84)",
+        "ivory": "#FAF9F4",
+        "ivory_text": "#FFFDF7",
+        "card_light": "rgba(250, 249, 244, 0.97)",
+        "scrim_light_top": "250, 249, 244",
+        "scrim_light_bot": "250, 249, 244",
+        "scrim_dark_rgb": "9, 35, 33",
+        "scrim_deep_rgb": "6, 22, 20",
+        "body_text": "#1c2b29",
+        "sub_text": "#384d49",
+        "accent": "#A82435",
+        "accent_bg": "#A82435",
+        "cta_bg": "#E6C26B",
+        "cta_border": "#FFF2C6",
+        "cta_fg": "#092321",
+        "num_pop_bg": "rgba(230, 194, 107, 0.28)",
+        "font_display": "'NotoKR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif",
+        "font_body": "'NotoKR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif",
+        "display_weight": 900,
+        "display_tracking": "-0.04em",
+        "sub_tracking": "-0.015em",
+        "radius_banner": "20px",
+        "radius_card": "18px",
+        "radius_pill": "999px",
+        "radius_badge": "12px",
+        "radius_cta": "14px",
+        "radius_footer": "12px",
+        "light_head_extra": "",
+        "dark_head_extra": "",
+        "light_card_extra": "",
+        "qa_card_extra": "border-left: 7px solid #113B38;",
+        "dark_card_extra": "",
         "assets": {
-            "p0": "concept_c_model.jpg",
+            "p0": "case3_emerald_model.jpg",
             "p1": "concept_c_light_frame.jpg",
-            "p2": "concept_c_light_frame.jpg",
+            "p2": "detail_p4_wreath.jpg",
             "p3": "detail_p3_giftbox.jpg",
-            "p4": "concept_c_light_frame.jpg",
+            "p4": "detail_p1_frame.jpg",
             "p5": "concept_c_light_frame.jpg",
         },
-        "p3_vignette": "radial-gradient(ellipse 84% 66% at 50% 48%, rgba(14, 35, 66, 0.96) 0%, rgba(10, 26, 52, 0.90) 56%, rgba(8, 23, 46, 0.42) 84%, rgba(5, 15, 32, 0.18) 100%)",
-        "snow_decor": True,
+        "p3_vignette": "",
+        "snow_decor": False,
         "head_top_margin": 144,
-        "model_obj_pos": "72% top",
+        "model_obj_pos": "center top",
+        "p0_scrim_fade_start": 46,
+        "p0_card_pad": "11px 14px",
+        "p0_mid_gap": 8,
     },
 }
 
@@ -233,12 +239,12 @@ CASE_THEME_PREFIX = {
     "case1_": "THEME_A_EMERALD",
     "case4_": "THEME_A_EMERALD",
     "case7_": "THEME_A_EMERALD",
-    "case2_": "THEME_B_BURGUNDY",
-    "case5_": "THEME_B_BURGUNDY",
-    "case8_": "THEME_B_BURGUNDY",
-    "case3_": "THEME_C_NAVY",
-    "case6_": "THEME_C_NAVY",
-    "case9_": "THEME_C_NAVY",
+    "case2_": "THEME_B_PINE",
+    "case5_": "THEME_B_PINE",
+    "case8_": "THEME_B_PINE",
+    "case3_": "THEME_C_EVERGREEN",
+    "case6_": "THEME_C_EVERGREEN",
+    "case9_": "THEME_C_EVERGREEN",
 }
 
 
@@ -306,9 +312,9 @@ def _pop_numbers_html(val: Any) -> str:
 def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[str, Dict[str, Any]]:
     """
     24개 고유 포스터 JPEG(case1~9_p0 + case1~3_p1~p5)에 대한 3색 크리스마스 홍보 포스터 명세 생성.
-    - THEME_A_EMERALD (#103339·텔레몬 #20003·case4·case7): 포레스트 에메랄드 × 샴페인 골드
-    - THEME_B_BURGUNDY (#103340·case5·case8): 럭셔리 버건디/와인 × 샴페인 골드
-    - THEME_C_NAVY (#103341·case6·case9): 로열 네이비 · 윈터 화이트 × 실버골드
+    - THEME_A_EMERALD (#103339·텔레몬 #20003·case4·case7): 포레스트 에메랄드 × 샴페인 골드 (합격 기준본)
+    - THEME_B_PINE (#103340·case5·case8): 딥 파인 에메랄드 × 샴페인 골드
+    - THEME_C_EVERGREEN (#103341·case6·case9): 딥 에버그린 × 샴페인 골드
     - 사람 모델: p0(첫 페이지 9종) 전용 / 상세 p1~p5 모델 0% · AI 가짜 오피스 사진 0%
     """
     contact = manifest.get("contact") or {}
@@ -353,7 +359,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case2_p0.jpg"] = {
         "file": "case2_p0.jpg",
-        "theme": "THEME_B_BURGUNDY",
+        "theme": "THEME_B_PINE",
         "template": "p0_promo_model",
         "asset": _theme_asset("case2_p0.jpg", "p0"),
         "badge_left": "라이나생명 OB채널 · 27년 1월 경력 위촉",
@@ -379,7 +385,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case3_p0.jpg"] = {
         "file": "case3_p0.jpg",
-        "theme": "THEME_C_NAVY",
+        "theme": "THEME_C_EVERGREEN",
         "template": "p0_promo_model",
         "asset": _theme_asset("case3_p0.jpg", "p0"),
         "badge_left": "라이나원(직영) IMC센터 · 주 5일 자율",
@@ -431,7 +437,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case5_p0.jpg"] = {
         "file": "case5_p0.jpg",
-        "theme": "THEME_B_BURGUNDY",
+        "theme": "THEME_B_PINE",
         "template": "p0_promo_model",
         "asset": _theme_asset("case5_p0.jpg", "p0"),
         "badge_left": "라이나생명 OB채널 · 27년 1월 VIP 경력",
@@ -457,7 +463,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case6_p0.jpg"] = {
         "file": "case6_p0.jpg",
-        "theme": "THEME_C_NAVY",
+        "theme": "THEME_C_EVERGREEN",
         "template": "p0_promo_model",
         "asset": _theme_asset("case6_p0.jpg", "p0"),
         "badge_left": "라이나원(직영) 광화문 · 주 5일 자율 영업",
@@ -509,7 +515,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case8_p0.jpg"] = {
         "file": "case8_p0.jpg",
-        "theme": "THEME_B_BURGUNDY",
+        "theme": "THEME_B_PINE",
         "template": "p0_promo_model",
         "asset": _theme_asset("case8_p0.jpg", "p0"),
         "badge_left": "27년 1월 위촉 특별 프로모션",
@@ -535,7 +541,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case9_p0.jpg"] = {
         "file": "case9_p0.jpg",
-        "theme": "THEME_C_NAVY",
+        "theme": "THEME_C_EVERGREEN",
         "template": "p0_promo_model",
         "asset": _theme_asset("case9_p0.jpg", "p0"),
         "badge_left": "라이나원(직영) IMC센터 · DB 전액 지원",
@@ -665,10 +671,10 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
         "cta": cta_staff,
     }
 
-    # ── 그룹 2 상세 p1~p5 (THEME_B_BURGUNDY · 인물 0% · 대형 홍보 타이포 · 통일 테두리 프레임) ─
+    # ── 그룹 2 상세 p1~p5 (THEME_B_PINE · 인물 0% · 대형 홍보 타이포 · 통일 라운드 프레임) ──────
     specs["case2_p1.jpg"] = {
         "file": "case2_p1.jpg",
-        "theme": "THEME_B_BURGUNDY",
+        "theme": "THEME_B_PINE",
         "template": "p1_timeline",
         "asset": _theme_asset("case2_p1.jpg", "p1"),
         "badge_left": "라이나생명 OB채널 · 27년 1월 경력 위촉",
@@ -689,7 +695,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case2_p2.jpg"] = {
         "file": "case2_p2.jpg",
-        "theme": "THEME_B_BURGUNDY",
+        "theme": "THEME_B_PINE",
         "template": "p2_qna_frame",
         "asset": _theme_asset("case2_p2.jpg", "p2"),
         "badge_left": "라이나ONE · 경력 위촉 Q&A 팩트체크",
@@ -709,7 +715,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case2_p3.jpg"] = {
         "file": "case2_p3.jpg",
-        "theme": "THEME_B_BURGUNDY",
+        "theme": "THEME_B_PINE",
         "template": "p3_dark_bignum",
         "asset": _theme_asset("case2_p3.jpg", "p3"),
         "badge_left": "라이나ONE · 27년 1월 경력 특별 시책",
@@ -732,7 +738,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case2_p4.jpg"] = {
         "file": "case2_p4.jpg",
-        "theme": "THEME_B_BURGUNDY",
+        "theme": "THEME_B_PINE",
         "template": "p4_summary_frame",
         "asset": _theme_asset("case2_p4.jpg", "p4"),
         "badge_left": "라이나생명 · 27년 1월 경력 위촉 요약",
@@ -753,7 +759,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case2_p5.jpg"] = {
         "file": "case2_p5.jpg",
-        "theme": "THEME_B_BURGUNDY",
+        "theme": "THEME_B_PINE",
         "template": "p5_infra_frame",
         "asset": _theme_asset("case2_p5.jpg", "p5"),
         "badge_left": "광화문 라이나타워 7층 · 라이나ONE IMC센터",
@@ -771,10 +777,10 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
         "cta": cta_staff,
     }
 
-    # ── 그룹 3 상세 p1~p5 (THEME_C_NAVY · 인물 0% · 대형 홍보 타이포 · 통일 테두리 프레임) ────
+    # ── 그룹 3 상세 p1~p5 (THEME_C_EVERGREEN · 인물 0% · 대형 홍보 타이포 · 통일 라운드 프레임) ─
     specs["case3_p1.jpg"] = {
         "file": "case3_p1.jpg",
-        "theme": "THEME_C_NAVY",
+        "theme": "THEME_C_EVERGREEN",
         "template": "p1_timeline",
         "asset": _theme_asset("case3_p1.jpg", "p1"),
         "badge_left": "27년 1월 라이나ONE 주 5일 자율 위촉",
@@ -795,7 +801,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case3_p2.jpg"] = {
         "file": "case3_p2.jpg",
-        "theme": "THEME_C_NAVY",
+        "theme": "THEME_C_EVERGREEN",
         "template": "p2_qna_frame",
         "asset": _theme_asset("case3_p2.jpg", "p2"),
         "badge_left": "라이나ONE · 여유로운 자율 영업 Q&A",
@@ -815,7 +821,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case3_p3.jpg"] = {
         "file": "case3_p3.jpg",
-        "theme": "THEME_C_NAVY",
+        "theme": "THEME_C_EVERGREEN",
         "template": "p3_dark_bignum",
         "asset": _theme_asset("case3_p3.jpg", "p3"),
         "badge_left": "이런 분께 딱 맞는 라이나ONE 위촉",
@@ -838,7 +844,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case3_p4.jpg"] = {
         "file": "case3_p4.jpg",
-        "theme": "THEME_C_NAVY",
+        "theme": "THEME_C_EVERGREEN",
         "template": "p4_summary_frame",
         "asset": _theme_asset("case3_p4.jpg", "p4"),
         "badge_left": "27년 1월 라이나생명 리쿠르팅 요약",
@@ -859,7 +865,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case3_p5.jpg"] = {
         "file": "case3_p5.jpg",
-        "theme": "THEME_C_NAVY",
+        "theme": "THEME_C_EVERGREEN",
         "template": "p5_infra_frame",
         "asset": _theme_asset("case3_p5.jpg", "p5"),
         "badge_left": "광화문 라이나타워 7층 · 라이나ONE IMC센터",
@@ -886,30 +892,6 @@ def _base_css(theme: Dict[str, Any]) -> str:
   font-family: 'NotoKR';
   src: url('file:///C:/Windows/Fonts/NotoSansKR-VF.ttf') format('truetype');
   font-weight: 100 900;
-  font-style: normal;
-}}
-@font-face {{
-  font-family: 'HANBatangDisplay';
-  src: url('file:///C:/Windows/Fonts/HANBatang.ttf') format('truetype');
-  font-weight: 100 500;
-  font-style: normal;
-}}
-@font-face {{
-  font-family: 'HANBatangDisplay';
-  src: url('file:///C:/Windows/Fonts/HANBatangB.ttf') format('truetype');
-  font-weight: 600 900;
-  font-style: normal;
-}}
-@font-face {{
-  font-family: 'HanDotumDisplay';
-  src: url('file:///C:/Windows/Fonts/HanSantteutDotum-Regular.ttf') format('truetype');
-  font-weight: 100 500;
-  font-style: normal;
-}}
-@font-face {{
-  font-family: 'HanDotumDisplay';
-  src: url('file:///C:/Windows/Fonts/HanSantteutDotum-Bold.ttf') format('truetype');
-  font-weight: 600 900;
   font-style: normal;
 }}
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
@@ -1145,10 +1127,13 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
         hl_box = spec.get("highlight_box", "")
         notice_val = str(spec.get("notice_no", "") or "").strip()
         notice_left = f'<div class="notice-pill" style="margin-top:8px; display:inline-block;">공고번호 : {_esc(notice_val)}</div>' if notice_val else ""
+        p0_scrim_fade = int(theme.get("p0_scrim_fade_start", 40))
+        p0_card_pad = str(theme.get("p0_card_pad", "13px 15px"))
+        p0_mid_gap = int(theme.get("p0_mid_gap", 10))
         extra_css = f"""
         .layer {{ z-index: 3; }}
         .bg-photo {{ object-position: {theme['model_obj_pos']}; }}
-        .scrim {{ background: linear-gradient(90deg, rgba({theme['scrim_dark_rgb']},0.90) 0%, rgba({theme['scrim_dark_rgb']},0.44) 46%, rgba({theme['scrim_dark_rgb']},0.0) 68%), linear-gradient(180deg, rgba({theme['scrim_dark_rgb']},0.34) 0%, rgba({theme['scrim_dark_rgb']},0.0) 40%, rgba({theme['scrim_deep_rgb']},0.91) 60%, rgba({theme['scrim_deep_rgb']},0.98) 100%); }}
+        .scrim {{ background: linear-gradient(90deg, rgba({theme['scrim_dark_rgb']},0.90) 0%, rgba({theme['scrim_dark_rgb']},0.44) 46%, rgba({theme['scrim_dark_rgb']},0.0) 68%), linear-gradient(180deg, rgba({theme['scrim_dark_rgb']},0.34) 0%, rgba({theme['scrim_dark_rgb']},0.0) {p0_scrim_fade}%, rgba({theme['scrim_deep_rgb']},0.91) 60%, rgba({theme['scrim_deep_rgb']},0.98) 100%); }}
         .santa-hero {{ max-width: 470px; margin-top: 12px; }}
         .kicker {{ display:inline-block; padding:6px 14px; border-radius:{theme['radius_pill']}; background:{theme['accent']}; border:1.5px solid {theme['gold_bright']}; color:{theme['ivory_text']}; font-size:17.5px; font-weight:800; margin-bottom:8px; box-shadow:0 6px 16px rgba(0,0,0,0.34); }}
         .hero-eyebrow {{ font-family:{theme['font_display']}; font-size:34px; font-weight:{theme['display_weight']}; line-height:1.12; letter-spacing:{theme['display_tracking']}; color:{theme['ivory_text']}; text-shadow:0 3px 0 rgba(0,0,0,0.58), 0 8px 22px rgba(0,0,0,0.85); }}
@@ -1158,9 +1143,9 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
         .sk-pill {{ background:{theme['glass']}; border:1.5px solid {theme['gold_border_strong']}; border-radius:{theme['radius_card']}; padding:8px 6px; backdrop-filter:blur(12px); text-align:center; box-shadow:0 8px 20px rgba(0,0,0,0.38); {theme['dark_card_extra']} }}
         .sk-l {{ display:block; font-size:12px; font-weight:700; letter-spacing:-0.45px; color:{theme['ivory_text']}; margin-bottom:2px; white-space:nowrap; }}
         .sk-v {{ font-family:{theme['font_display']}; font-size:21px; font-weight:{theme['display_weight']}; letter-spacing:{theme['display_tracking']}; white-space:nowrap; }}
-        .santa-mid {{ margin-top:auto; margin-bottom:10px; display:flex; flex-direction:column; gap:10px; }}
-        .santa-grid {{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }}
-        .santa-card {{ background:{theme['glass']}; border:1.5px solid {theme['gold_border']}; border-radius:{theme['radius_card']}; padding:13px 15px; backdrop-filter:blur(16px); color:{theme['ivory_text']}; box-shadow:0 10px 26px rgba(0,0,0,0.40); {theme['dark_card_extra']} }}
+        .santa-mid {{ margin-top:auto; margin-bottom:10px; display:flex; flex-direction:column; gap:{p0_mid_gap}px; }}
+        .santa-grid {{ display:grid; grid-template-columns:1fr 1fr; gap:{p0_mid_gap}px; }}
+        .santa-card {{ background:{theme['glass']}; border:1.5px solid {theme['gold_border']}; border-radius:{theme['radius_card']}; padding:{p0_card_pad}; backdrop-filter:blur(16px); color:{theme['ivory_text']}; box-shadow:0 10px 26px rgba(0,0,0,0.40); {theme['dark_card_extra']} }}
         .sc-top {{ display:flex; align-items:center; gap:7px; margin-bottom:5px; }}
         .sc-num {{ padding:2px 8px; border-radius:{theme['radius_pill']}; background:{theme['gold_bright']}; color:{theme['dark']}; font-size:14px; font-weight:900; flex-shrink:0; }}
         .sc-ico {{ width:19px; height:19px; color:{theme['gold_bright']}; flex-shrink:0; }}
@@ -1738,7 +1723,7 @@ def sync_manifest(manifest: Dict[str, Any], notice_no: str, sha_map: Dict[str, s
 
     clean_notice = str(notice_no or "").strip()
     updated = {
-        "manifest_version": "2027-01-v7-3theme-v3610-solid",
+        "manifest_version": "2027-01-v8-3emerald-unified-v3611",
         "notice_number": clean_notice,
         "announcement_no": clean_notice,
         "season_label": (
@@ -1850,11 +1835,12 @@ def sync_manifest(manifest: Dict[str, Any], notice_no: str, sha_map: Dict[str, s
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="라이나원 3색 3서체 플랫 솔리드 크리스마스 홍보 포스터 24종(HTML5+CSS3) 생성기")
+    parser = argparse.ArgumentParser(description="라이나원 에메랄드 3톤 통합 플랫 솔리드 크리스마스 홍보 포스터 24종(HTML5+CSS3) 생성기")
     parser.add_argument("--notice-no", nargs="?", const="", default="", help="우상단 단일 공고번호 (기본값 '' = 미표기)")
     parser.add_argument("--no-manifest-sync", action="store_true", help="campaigns_manifest.json 갱신 생략")
     parser.add_argument("--out-dir", default="", help="출력 디렉터리 재정의 (테스트 프리뷰용)")
     parser.add_argument("--only", nargs="*", default=[], help="특정 파일명 또는 접두사 필터 (예: case1_ case4_p0)")
+    parser.add_argument("--skip-theme", nargs="*", default=[], help="렌더 생략할 테마 ID (예: THEME_A_EMERALD 보존용)")
     parser.add_argument("--workers", type=int, default=4, help="병렬 Headless 렌더 워커 수")
     args = parser.parse_args()
 
@@ -1868,6 +1854,9 @@ def main() -> None:
     sorted_keys = sorted(specs.keys())
     if args.only:
         sorted_keys = [k for k in sorted_keys if any(k == p or k.startswith(p) for p in args.only)]
+    if args.skip_theme:
+        skip_set = set(args.skip_theme)
+        sorted_keys = [k for k in sorted_keys if specs[k].get("theme") not in skip_set]
 
     def _job(fn: str) -> Dict[str, Any]:
         return render_poster(specs[fn], os.path.join(out_dir, fn), browser_exe=browser_exe)
@@ -1878,6 +1867,12 @@ def main() -> None:
             results.append(res)
 
     sha_map = {r["file"]: r["sha256"] for r in results}
+    if out_dir == DESIGNS_DIR:
+        for fn in specs.keys():
+            if fn not in sha_map:
+                fp = os.path.join(DESIGNS_DIR, fn)
+                if os.path.exists(fp):
+                    sha_map[fn] = sha256_file(fp)
 
     if (not args.no_manifest_sync) and (out_dir == DESIGNS_DIR) and (not args.only):
         updated_manifest = sync_manifest(manifest, args.notice_no, sha_map)

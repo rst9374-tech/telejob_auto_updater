@@ -1,7 +1,7 @@
 # COMPLIANCE_AND_DESIGN_SPEC — 라이나원(직영) 리쿠르팅 포스터 심의 · 디자인 · 시각검수 1-SOT 표준
 
 > **적용 대상**: `C:\Users\김성규\Desktop\HASTE-DATA\05_텔레잡\` (24종 포스터 · `campaigns_manifest.json` · `telejob_engine.py` · 텔레잡/텔레몬/보험영업잡 전 플랫폼)  
-> **기준 버전**: `v3.6.10` (`2027-01-v7-3theme-v3610-solid` · 100% 여성 모델 · UI `linear-gradient` 0건 플랫 솔리드 · 3색 3서체 개성 차별화) · **해상도 규격**: `896×1200px` JPEG (Headless Chrome `2×` HiDPI `1792×2400` 렌더링 후 Lanczos 다운샘플링)  
+> **기준 버전**: `v3.6.11` (`2027-01-v8-3emerald-unified-v3611` · 100% 여성 모델 · UI `linear-gradient` 0건 플랫 솔리드 · `#103339` 합격본 기준 에메랄드 3톤 + `NotoSansKR-VF 900` + 18px 라운드 통일 · `p0` 상단 우측 무잘림) · **해상도 규격**: `896×1200px` JPEG (Headless Chrome `2×` HiDPI `1792×2400` 렌더링 후 Lanczos 다운샘플링)  
 > **보안 원칙 (`[Lock 17]`)**: 계정 ID, 비밀번호, 쿠키, 토큰, 개인 실명, 전화번호, 카카오톡 ID 등 PII/인증정보 일체 문서·채팅·로그 비노출 (포스터 렌더링 시 연락처는 로컬 보안 설정/매니페스트 런타임 값만 주입)
 
 ---
@@ -39,32 +39,28 @@
 
 ---
 
-## 3. HTML5+CSS3 3색 · 3서체 · 플랫 솔리드 크리스마스 홍보 포스터 시스템 (`v3.6.10` · `Spec #54 §4.7`)
+## 3. HTML5+CSS3 에메랄드 3톤 통합 · 플랫 솔리드 크리스마스 홍보 포스터 시스템 (`v3.6.11` · `Spec #54 §4.7`)
 
-- **3대 공고 100% 여성 모델 통일 × 3색 3서체 개성 차별화 × UI `linear-gradient` 0% 플랫 솔리드**:
-  1. **공고 1 (`case1` `#103339` 프로신입·1,600만 + 텔레몬 `#20003`, `case4·case7`) — `THEME_A_EMERALD` (에메랄드 `#0D3B2E` × 플랫 골드 `#E6C26B` × 크림슨 `#A82435` × 웜크림 `#FDFBF5`)**
-     - **서체 · 스타일**: 정통 임팩트 볼드 산세리프 `NotoSansKR-VF` (`weight 900`, 자간 `-0.04em`), 둥근 배지(`999px`) + 라운드 카드(`18px`)
-     - `p0` (여성 모델 전용): `detail_p4_santa_model.jpg` (산타모자 미소 여성 모델)
-     - `p1·p5`: `detail_p1_frame.jpg` (웜크림 솔가지·골드/레드볼) · `p2·p4`: `detail_p4_wreath.jpg` (유칼립투스 리스) · `p3`: `detail_p3_giftbox.jpg` (딥에메랄드 벨벳·선물상자)
-  2. **공고 2 (`case2` `#103340` 경력 6,000%·매월 50%·미체결DB, `case5·case8`) — `THEME_B_BURGUNDY` (럭셔리 버건디 `#4A0E1C` × 플랫 골드 `#F0CA7A` × 루비 `#9E1F32` × 로즈아이보리 `#FDF8F5`)**
-     - **서체 · 스타일**: 럭셔리 명조 세리프 디스플레이 `HANBatangB` / `HANBatang` (헤드라인·빅넘버·강조 숫자 `.num-pop` 적용, 본문/필수고지는 고딕 가독 유지), 샤프 럭셔리 카드(`6px~8px`) + 더블 헤어라인 VIP 인비테이션 테두리
-     - `p0` (여성 모델 전용): `concept_b_model.jpg` (버건디 크리스마스 여성 모델 — 기존 남성 모델 완전 교체)
-     - `p1·p2·p4·p5`: `concept_b_cream_frame.jpg` (로즈아이보리 + 새틴 버건디 리본·솔가지·레드 베리 테두리)
-     - `p3`: `detail_p3_giftbox.jpg` + CSS 딥버건디 방사형 비네트 레이어(`#4A0E1C`)
-  3. **공고 3 (`case3` `#103341` 광화문 주5일 자율영업·동의콜, `case6·case9`) — `THEME_C_NAVY` (로열 네이비 `#0E2342` × 플랫 실버골드 `#F2D280` × 스틸블루 `#1E4D8C` × 아이스화이트 `#F4F8FD`)**
-     - **서체 · 스타일**: 슬림 모던 지오메트릭 고딕 `HanSantteutDotum-Bold` / `-Regular`, 좌측 솔리드 에디토리얼 액센트 바(`border-left: 5~7px`) + 중간 라운드(`10px~12px`)
-     - `p0` (여성 모델 전용): `concept_c_model.jpg` (딥로열네이비·골드 보케 태블릿 여성 모델 + 상단 SVG 화이트 눈꽃/실버 스타)
-     - `p1·p2·p4·p5`: `concept_c_light_frame.jpg` (아이스화이트 + 프로스트 솔가지·눈꽃·네이비 오너먼트)
-     - `p3`: `detail_p3_giftbox.jpg` + CSS 딥로열네이비 방사형 비네트(`#0E2342`) + SVG 실버/골드 눈꽃 포인트
+- **`#103339` 합격 기준 통일 × 100% 여성 모델 (`p0` 무잘림) × UI `linear-gradient` 0% 플랫 솔리드**:
+  - 대표님 검수 확정(`#103339` 합격)에 따라 궁서/명조(`HANBatang`) 및 `HanSantteutDotum`·어두운 네이비·버건디를 전면 제거하고, 전 3개 공고를 **깔끔한 `NotoSansKR-VF`(`900`/`700`/`500`) · `18px` 라운드 카드 · 둥근 필 배지 · 플랫 솔리드 에메랄드 톤**으로 통일한다:
+  1. **공고 1 (`case1` `#103339` 프로신입·1,600만 + 텔레몬 `#20003`, `case4·case7`) — `THEME_A_EMERALD` (포레스트 에메랄드 `#0D3B2E` × 플랫 골드 `#E6C26B` × 크림슨 `#A82435` × 웜크림 `#FDFBF5`) [합격본 무수정 보존]**
+     - `p0` (여성 모델 전용): `detail_p4_santa_model.jpg`
+     - `p1·p5`: `detail_p1_frame.jpg` · `p2·p4`: `detail_p4_wreath.jpg` · `p3`: `detail_p3_giftbox.jpg`
+  2. **공고 2 (`case2` `#103340` 경력 6,000%·매월 50%·미체결DB, `case5·case8`) — `THEME_B_PINE` (딥 파인 에메랄드 `#0F3D34` × 플랫 골드 `#E6C26B` × 크림슨 `#9E2234` × 웜크림 `#FDFBF5`)**
+     - `p0` (여성 모델 전용 · 상단 우측 무잘림 `top 14~52%` 수납): `case2_emerald_model.jpg` (딥 파인 에메랄드 배경 · 아이보리 니트 & 크림 블레이저 여성 모델)
+     - `p1·p5`: `detail_p1_frame.jpg` · `p2·p4`: `detail_p4_wreath.jpg` · `p3`: `detail_p3_giftbox.jpg`
+  3. **공고 3 (`case3` `#103341` 광화문 주5일 자율영업·동의콜, `case6·case9`) — `THEME_C_EVERGREEN` (딥 에버그린 `#113B38` × 플랫 골드 `#E6C26B` × 크림슨 `#A82435` × 웜크림 `#FAF9F4`)**
+     - `p0` (여성 모델 전용 · 상단 우측 무잘림 `top 14~52%` 수납): `case3_emerald_model.jpg` (딥 에버그린 눈송이 배경 · 화이트 목폴라 & 베이지 코트 여성 모델)
+     - `p1·p5`: `concept_c_light_frame.jpg` · `p2`: `detail_p4_wreath.jpg` · `p4`: `detail_p1_frame.jpg` · `p3`: `detail_p3_giftbox.jpg`
 - **UI `linear-gradient` 전면 제거 (`0건`) 원칙**:
-  - 모든 버튼·CTA 바·교육비 바·하단 요약 바·배지·헤더 박스·`.gold-text`/`gold-text-mega`·`.num-pop`에서 `linear-gradient` 및 `-webkit-background-clip: text`를 **완전 제거(`0건`)** 하고 선명한 플랫 단색(솔리드) 컬러 + `1.5px~2px` 테두리 + 다층 드롭섀도로 조판한다 *(배경 사진 경계 블렌딩용 `.scrim` opacity 페이드 및 `.p3-tint` 비네트만 예외)*.
+  - 모든 버튼·CTA 바·교육비 바·하단 요약 바·배지·헤더 박스·`.gold-text`/`gold-text-mega`·`.num-pop`에서 `linear-gradient` 및 `-webkit-background-clip: text`를 **완전 제거(`0건`)** 하고 선명한 플랫 단색(솔리드) 컬러 + `1.5px~2px` 테두리 + 다층 드롭섀도로 조판한다 *(배경 사진 경계 블렌딩용 `.scrim` opacity 페이드만 예외)*.
 - **홍보 포스터 대형 타이포그래피 위계**:
   - `p0` 좌상단 히어로 핵심 숫자/후킹 문구: **`76px ~ 96px`** 플랫 샴페인 골드 + 다층 드롭섀도 (`최대 1,600만` / `월 150만원!` / `총 6,000%!` / `10:00~17:30`)
   - `p3` 중앙 빅넘버 디스플레이: **`100px ~ 120px`** 초대형
   - `p1·p2·p4·p5` 상단 헤드라인 **`48px ~ 62px`** + 카드 내 핵심 금액 **`36px ~ 48px` Bold**
-- **AI 가짜 오피스 사진 영구 금지 (`0건`) & 여성 인물 `p0` 전용**: `detail_p5_office.jpg`, `detail_p2_consultants.jpg`, `main_case3.jpg` 영구 삭제 유지. 상세 `p1~p5`에는 인물 모델 배치 금지(`0건`), 전 케이스 `p0` 100% 여성 모델 통일.
+- **AI 가짜 오피스 사진 영구 금지 (`0건`) & 여성 인물 `p0` 전용 무잘림**: `detail_p5_office.jpg`, `detail_p2_consultants.jpg`, `main_case3.jpg` 영구 삭제 유지. 상세 `p1~p5` 인물 `0건`, 전 케이스 `p0` 100% 여성 모델 통일 및 교육비 바 위로 얼굴·턱·목·어깨 1px도 겹침/잘림 금지.
 - **하단 여백·밀도 · 필수UI 원칙**: 전 24종 동일한 `1200px` 여백 `0%` Flex/Grid, 테마 통일 플랫 골드 CTA 바 + `NotoSansKR-VF` 고딕 `22px+ Bold` 3줄 필수고지, 소형 KPI 박스 1글자 래핑 `0건` 유지.
-- **렌더 엔진**: Chrome Headless(`--headless=new --force-device-scale-factor=2 --window-size=896,1200`) + `NotoSansKR-VF.ttf` / `HANBatangB.ttf` / `HanSantteutDotum-Bold.ttf` → `1792×2400` 2× PNG 후 Pillow Lanczos 리샘플링으로 `896×1200` JPEG(quality `94`) 생성.
+- **렌더 엔진**: Chrome Headless(`--headless=new --force-device-scale-factor=2 --window-size=896,1200`) + `NotoSansKR-VF.ttf` → `1792×2400` 2× PNG 후 Pillow Lanczos 리샘플링으로 `896×1200` JPEG(quality `94`) 생성.
 
 ---
 
@@ -73,7 +69,7 @@
 1. **자동 정적·컴플라이언스 Gate (`verify_lina_compliance.py` `EXIT 0`)**
    - 금지어·오기재(`GS홈쇼핑`, `등원`, `5시반`, `환경/혜택`, `월150만보장`, 실명/카톡ID) **0건**
    - 가짜 오피스/시설 사진(`detail_p5_office.jpg`, `detail_p2_consultants.jpg`, `main_case3.jpg`) `assets_v5/`·렌더링 **0건**, 전 케이스 `p0` 여성 모델 전용(`p1~p5` 인물 `0건`) 확인
-   - UI 컴포넌트 CSS `linear-gradient` & `-webkit-background-clip: text` **0건**(`ui_gradient_hits = 0`) · 3색 3서체 차별화(`theme_diff_violations = 0`) 확인
+   - UI 컴포넌트 CSS `linear-gradient` & `-webkit-background-clip: text` **0건**(`ui_gradient_hits = 0`) · `#103339` 기준 단일 서체(`NotoSansKR-VF`)·`18px` 라운드 통일(`theme_diff_violations = 0`) 확인
    - 개별 블록 단위 미조건 교육비 `0건`, 미조건 150만 `0건`, `위촉담당자` CTA 불일치 `0건`
    - 24종 JPEG 실규격 `896×1200` 일치, `campaigns_manifest.json` `54슬롯` SHA-256 100% 일치
    - `designs/design_url_cache.json` 초기화 및 신규 업로드 URL 매핑 확인

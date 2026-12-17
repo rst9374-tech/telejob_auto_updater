@@ -193,12 +193,11 @@ def main() -> int:
         if asset_name in forbidden_fake_assets:
             removed_asset_hits += 1
             errors.append(f"[Poster 가짜 오피스 에셋 사용] {fname}: {asset_name}")
-        p0_models = ("detail_p4_santa_model.jpg", "concept_b_model.jpg", "concept_c_model.jpg")
+        p0_models = ("detail_p4_santa_model.jpg", "case2_emerald_model.jpg", "case3_emerald_model.jpg")
         detail_frames = (
             "detail_p1_frame.jpg",
             "detail_p4_wreath.jpg",
             "detail_p3_giftbox.jpg",
-            "concept_b_cream_frame.jpg",
             "concept_c_light_frame.jpg",
         )
         if fname.endswith("_p0.jpg"):
@@ -290,36 +289,39 @@ def main() -> int:
             if ("-webkit-background-clip" in sline) or ("-webkit-text-fill-color" in sline):
                 ui_gradient_hits += 1
                 errors.append(f"[Poster CSS background-clip/text-fill 금지] {fname}: {sline[:80]}")
+            if any(bad_f in sline for bad_f in ("HANBatang", "Batang", "HanDotum", "HanSantteutDotum", "Gungseo", "궁서")):
+                theme_diff_violations += 1
+                errors.append(f"[Poster 금지 서체(궁서/명조/돋움) 사용] {fname}: {sline[:80]}")
             is_photo_fade = sline.startswith(".scrim") or sline.startswith(".p3-tint")
             if ("linear-gradient" in sline) and (not is_photo_fade):
                 ui_gradient_hits += 1
                 errors.append(f"[Poster UI CSS linear-gradient 금지] {fname}: {sline[:80]}")
 
-    # 3색 3서체 차별화 & 100% 여성 모델 원칙 검증
-    theme_font_checks = [
-        ("THEME_A_EMERALD", "NotoKR", "18px", r"NotoSansKR-VF\.ttf"),
-        ("THEME_B_BURGUNDY", "HANBatangDisplay", "6px", r"HANBatangB\.ttf"),
-        ("THEME_C_NAVY", "HanDotumDisplay", "12px", r"HanSantteutDotum-Bold\.ttf"),
-    ]
+    # #103339 합격 기준 NotoSansKR-VF 단일 서체 · 18px 라운드 · 100% 여성 모델 통일 원칙 검증
     sample_html = _render_html_document(specs["case1_p0.jpg"])
-    for tid, ffamily, exp_radius, font_re in theme_font_checks:
+    font_fpath = r"C:\Windows\Fonts\NotoSansKR-VF.ttf"
+    if not os.path.exists(font_fpath):
+        theme_diff_violations += 1
+        errors.append(f"[Windows Fonts 폰트 파일 부재] {font_fpath}")
+    if "NotoSansKR-VF.ttf" not in sample_html:
+        theme_diff_violations += 1
+        errors.append("[CSS @font-face 누락] NotoSansKR-VF.ttf")
+
+    for tid in ("THEME_A_EMERALD", "THEME_B_PINE", "THEME_C_EVERGREEN"):
         th = THEMES.get(tid, {})
+        if not th:
+            theme_diff_violations += 1
+            errors.append(f"[Theme 정의 누락] {tid}")
+            continue
         if th.get("model_gender") != "female":
             model_scope_violations += 1
             errors.append(f"[Theme 여성 모델 전용 위반] {tid}: model_gender={th.get('model_gender')!r}")
-        if ffamily not in str(th.get("font_display", "")):
+        if ("NotoKR" not in str(th.get("font_display", ""))) or int(th.get("display_weight", 0)) != 900:
             theme_diff_violations += 1
-            errors.append(f"[Theme 서체 차별화 누락] {tid}: font_display={th.get('font_display')!r}")
-        if str(th.get("radius_card", "")) != exp_radius:
+            errors.append(f"[Theme NotoSansKR 900 통일 위반] {tid}: font={th.get('font_display')!r} w={th.get('display_weight')!r}")
+        if str(th.get("radius_card", "")) != "18px" or str(th.get("radius_pill", "")) != "999px":
             theme_diff_violations += 1
-            errors.append(f"[Theme 카드 라운드 차별화 누락] {tid}: radius_card={th.get('radius_card')!r}")
-        if not re.search(font_re, sample_html):
-            theme_diff_violations += 1
-            errors.append(f"[CSS @font-face 누락] {tid}: {font_re}")
-        font_fpath = os.path.join(r"C:\Windows\Fonts", font_re.replace("\\.", "."))
-        if not os.path.exists(font_fpath):
-            theme_diff_violations += 1
-            errors.append(f"[Windows Fonts 폰트 파일 부재] {font_fpath}")
+            errors.append(f"[Theme 카드/필 라운드(#103339 통일) 위반] {tid}: card={th.get('radius_card')!r} pill={th.get('radius_pill')!r}")
 
     if FOOTER_FONT_PX < FOOTER_MIN_PX:
         errors.append(f"[Poster 폰트 크기 미달] {FOOTER_FONT_PX}px < {FOOTER_MIN_PX}px")

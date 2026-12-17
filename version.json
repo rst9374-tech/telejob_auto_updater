@@ -1,5 +1,5 @@
 {
-  "version": "3.6.10",
-  "released_at": "2026-12-17 14:00:00",
-  "notes": "100% 여성 모델 통일(컨셉 B 신규 여성 모델 교체) · UI CSS linear-gradient/background-clip 0건 플랫 솔리드 · 3색 3서체 차별화(A=NotoSansKR-VF 900 / B=HANBatangB 명조 세리프 / C=HanSantteutDotum-Bold) · Gate 2 검수 대기"
+  "version": "3.6.11",
+  "released_at": "2026-12-17 14:20:00",
+  "notes": "#103339 합격 기준 통일(NotoSansKR-VF 900 · 18px 라운드 · 플랫 솔리드 에메랄드 3톤 #0D3B2E/#0F3D34/#113B38) · 궁서/돋움/버건디/네이비 전면 제거 · 여성 모델 p0 무잘림 배치"
 }
