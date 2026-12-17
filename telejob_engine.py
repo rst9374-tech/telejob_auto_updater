@@ -1253,11 +1253,11 @@ class TelemonClient:
             ("recruit_count_unknown", str(overrides.get("recruit_count_unknown", "1"))),
             ("salary_type", overrides.get("salary_type", "월급")),
             ("salary_negotiable", str(overrides.get("salary_negotiable", "1"))),
-            ("work_pattern", overrides.get("work_pattern", "주 5일")),
+            ("work_pattern", overrides.get("work_pattern", "협의 가능")),
             ("work_time_type", overrides.get("work_time_type", "시간 협의")),
-            ("work_start_time", overrides.get("work_start_time", "10:00")),
-            ("work_end_time", overrides.get("work_end_time", "17:30")),
-            ("time_negotiable_input", overrides.get("time_negotiable_input", "10:00~17:30 중심 자율 영업")),
+            ("work_start_time", overrides.get("work_start_time", "")),
+            ("work_end_time", overrides.get("work_end_time", "")),
+            ("time_negotiable_input", overrides.get("time_negotiable_input", "시간 협의")),
             ("recruit_period_type", overrides.get("recruit_period_type", "상시 채용")),
             ("company_name", overrides.get("company_name", "라이나원(직영) 광화문 IMC센터")),
             ("address_main", overrides.get("address_main", "서울 종로구 삼봉로 48")),
@@ -1280,7 +1280,7 @@ class TelemonClient:
             fields.append(("duty[]", d))
         for et in overrides.get("employment_type", ["appoint"]):
             fields.append(("employment_type[]", et))
-        for wd in overrides.get("work_days", ["mon", "tue", "wed", "thu", "fri"]):
+        for wd in overrides.get("work_days", []):
             fields.append(("work_days[]", wd))
         for am in overrides.get("apply_method", ["온라인 지원", "문자 지원", "전화 지원"]):
             fields.append(("apply_methodp[]", am))
