@@ -27,6 +27,8 @@ from generate_compliant_posters import (
     FOOTER_FONT_PX,
     FOOTER_MIN_PX,
     MANDATORY_FOOTER_LINES,
+    THEMES,
+    _render_html_document,
     build_poster_specs,
 )
 
@@ -154,6 +156,8 @@ def main() -> int:
     dim_fail_count = 0
     removed_asset_hits = 0
     model_scope_violations = 0
+    ui_gradient_hits = 0
+    theme_diff_violations = 0
 
     forbidden_fake_assets = ("detail_p5_office.jpg", "detail_p2_consultants.jpg", "main_case3.jpg")
     assets_dir = os.path.join(BASE_DIR, "assets_v5")
@@ -274,6 +278,48 @@ def main() -> int:
                 if im.size != (CANVAS_W, CANVAS_H) or im.format != "JPEG":
                     dim_fail_count += 1
                     errors.append(f"[Poster 규격 불일치] {fname}: {im.size} {im.format}")
+
+        # HTML/CSS 정적 실측: UI linear-gradient 0건 · -webkit-background-clip: text 0건 (사진 페이드 .scrim / .p3-tint 제외)
+        html_doc = _render_html_document(spec)
+        style_m = re.search(r"<style>(.*?)</style>", html_doc, re.S)
+        style_txt = style_m.group(1) if style_m else ""
+        for raw_line in style_txt.splitlines():
+            sline = raw_line.strip()
+            if not sline or sline.startswith("/*"):
+                continue
+            if ("-webkit-background-clip" in sline) or ("-webkit-text-fill-color" in sline):
+                ui_gradient_hits += 1
+                errors.append(f"[Poster CSS background-clip/text-fill 금지] {fname}: {sline[:80]}")
+            is_photo_fade = sline.startswith(".scrim") or sline.startswith(".p3-tint")
+            if ("linear-gradient" in sline) and (not is_photo_fade):
+                ui_gradient_hits += 1
+                errors.append(f"[Poster UI CSS linear-gradient 금지] {fname}: {sline[:80]}")
+
+    # 3색 3서체 차별화 & 100% 여성 모델 원칙 검증
+    theme_font_checks = [
+        ("THEME_A_EMERALD", "NotoKR", "18px", r"NotoSansKR-VF\.ttf"),
+        ("THEME_B_BURGUNDY", "HANBatangDisplay", "6px", r"HANBatangB\.ttf"),
+        ("THEME_C_NAVY", "HanDotumDisplay", "12px", r"HanSantteutDotum-Bold\.ttf"),
+    ]
+    sample_html = _render_html_document(specs["case1_p0.jpg"])
+    for tid, ffamily, exp_radius, font_re in theme_font_checks:
+        th = THEMES.get(tid, {})
+        if th.get("model_gender") != "female":
+            model_scope_violations += 1
+            errors.append(f"[Theme 여성 모델 전용 위반] {tid}: model_gender={th.get('model_gender')!r}")
+        if ffamily not in str(th.get("font_display", "")):
+            theme_diff_violations += 1
+            errors.append(f"[Theme 서체 차별화 누락] {tid}: font_display={th.get('font_display')!r}")
+        if str(th.get("radius_card", "")) != exp_radius:
+            theme_diff_violations += 1
+            errors.append(f"[Theme 카드 라운드 차별화 누락] {tid}: radius_card={th.get('radius_card')!r}")
+        if not re.search(font_re, sample_html):
+            theme_diff_violations += 1
+            errors.append(f"[CSS @font-face 누락] {tid}: {font_re}")
+        font_fpath = os.path.join(r"C:\Windows\Fonts", font_re.replace("\\.", "."))
+        if not os.path.exists(font_fpath):
+            theme_diff_violations += 1
+            errors.append(f"[Windows Fonts 폰트 파일 부재] {font_fpath}")
 
     if FOOTER_FONT_PX < FOOTER_MIN_PX:
         errors.append(f"[Poster 폰트 크기 미달] {FOOTER_FONT_PX}px < {FOOTER_MIN_PX}px")
@@ -424,6 +470,8 @@ def main() -> int:
         "dim_fail_count": dim_fail_count,
         "removed_asset_hits": removed_asset_hits,
         "model_scope_violations": model_scope_violations,
+        "ui_gradient_hits": ui_gradient_hits,
+        "theme_diff_violations": theme_diff_violations,
         "sha_mismatch": sha_mismatch,
         "manifest_violations": manifest_violations,
         "engine_violations": engine_violations,

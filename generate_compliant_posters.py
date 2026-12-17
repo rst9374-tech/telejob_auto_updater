@@ -50,31 +50,50 @@ MANDATORY_FOOTER_LINES = [
 THEMES: Dict[str, Dict[str, Any]] = {
     "THEME_A_EMERALD": {
         "label": "에메랄드 · 프로신입",
-        "name": "크리스마스 포레스트 에메랄드 × 샴페인 골드",
+        "name": "크리스마스 포레스트 에메랄드 × 샴페인 골드 (정통 임팩트 볼드)",
+        "model_gender": "female",
         "dark": "#07231B",
         "mid": "#0D3B2E",
         "mid_light": "#124B3B",
-        "glass": "rgba(7, 35, 27, 0.85)",
-        "footer_bg": "rgba(6, 26, 20, 0.95)",
-        "badge_bg": "rgba(13, 59, 46, 0.92)",
+        "glass": "rgba(7, 35, 27, 0.88)",
+        "footer_bg": "rgba(6, 26, 20, 0.96)",
+        "badge_bg": "rgba(13, 59, 46, 0.94)",
         "gold_bright": "#E6C26B",
+        "gold_display": "#F5D276",
         "gold_deep": "#C99B3B",
-        "gold_grad": "linear-gradient(180deg, #FFF7D6 0%, #E6C26B 48%, #C99B3B 100%)",
-        "gold_border": "rgba(212, 175, 55, 0.50)",
-        "gold_border_strong": "rgba(230, 194, 107, 0.80)",
+        "gold_border": "rgba(212, 175, 55, 0.55)",
+        "gold_border_strong": "rgba(230, 194, 107, 0.84)",
         "ivory": "#FDFBF5",
         "ivory_text": "#FFFDF7",
-        "card_light": "rgba(253, 251, 245, 0.96)",
+        "card_light": "rgba(253, 251, 245, 0.97)",
         "scrim_light_top": "253, 251, 245",
-        "scrim_light_bot": "248, 243, 233",
+        "scrim_light_bot": "253, 251, 245",
         "scrim_dark_rgb": "7, 35, 27",
         "scrim_deep_rgb": "5, 20, 16",
         "body_text": "#1c2b25",
         "sub_text": "#384d45",
         "accent": "#B8293D",
-        "accent_bg": "linear-gradient(90deg, rgba(184,41,61,0.96) 0%, rgba(136,24,42,0.96) 100%)",
-        "cta_bg": "linear-gradient(90deg, #E6C26B 0%, #FFE6A6 50%, #C99B3B 100%)",
+        "accent_bg": "#A82435",
+        "cta_bg": "#E6C26B",
+        "cta_border": "#FFF2C6",
         "cta_fg": "#07231B",
+        "num_pop_bg": "rgba(230, 194, 107, 0.28)",
+        "font_display": "'NotoKR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif",
+        "font_body": "'NotoKR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif",
+        "display_weight": 900,
+        "display_tracking": "-0.04em",
+        "sub_tracking": "-0.015em",
+        "radius_banner": "20px",
+        "radius_card": "18px",
+        "radius_pill": "999px",
+        "radius_badge": "12px",
+        "radius_cta": "14px",
+        "radius_footer": "12px",
+        "light_head_extra": "",
+        "dark_head_extra": "",
+        "light_card_extra": "",
+        "qa_card_extra": "border-left: 7px solid #0D3B2E;",
+        "dark_card_extra": "",
         "assets": {
             "p0": "detail_p4_santa_model.jpg",
             "p1": "detail_p1_frame.jpg",
@@ -90,31 +109,50 @@ THEMES: Dict[str, Dict[str, Any]] = {
     },
     "THEME_B_BURGUNDY": {
         "label": "버건디 · 경력 6000%",
-        "name": "럭셔리 크리스마스 버건디·와인 × 샴페인 골드",
+        "name": "럭셔리 크리스마스 버건디·와인 × 샴페인 골드 (VIP 명조 세리프)",
+        "model_gender": "female",
         "dark": "#2F0610",
         "mid": "#4A0E1C",
         "mid_light": "#641528",
-        "glass": "rgba(47, 6, 16, 0.86)",
+        "glass": "rgba(47, 6, 16, 0.89)",
         "footer_bg": "rgba(38, 4, 12, 0.96)",
-        "badge_bg": "rgba(74, 14, 28, 0.92)",
+        "badge_bg": "rgba(74, 14, 28, 0.94)",
         "gold_bright": "#F0CA7A",
+        "gold_display": "#F7D77E",
         "gold_deep": "#C8943A",
-        "gold_grad": "linear-gradient(180deg, #FFF7DB 0%, #F0CA7A 48%, #C8943A 100%)",
-        "gold_border": "rgba(240, 202, 122, 0.50)",
-        "gold_border_strong": "rgba(240, 202, 122, 0.82)",
+        "gold_border": "rgba(240, 202, 122, 0.56)",
+        "gold_border_strong": "rgba(240, 202, 122, 0.86)",
         "ivory": "#FDF8F5",
         "ivory_text": "#FFFDF9",
-        "card_light": "rgba(253, 248, 245, 0.96)",
+        "card_light": "rgba(253, 248, 245, 0.97)",
         "scrim_light_top": "253, 248, 245",
-        "scrim_light_bot": "247, 238, 233",
+        "scrim_light_bot": "253, 248, 245",
         "scrim_dark_rgb": "47, 6, 16",
         "scrim_deep_rgb": "32, 3, 10",
         "body_text": "#2d171c",
         "sub_text": "#59333b",
         "accent": "#9E1F32",
-        "accent_bg": "linear-gradient(90deg, rgba(158,31,50,0.96) 0%, rgba(112,18,34,0.96) 100%)",
-        "cta_bg": "linear-gradient(90deg, #F0CA7A 0%, #FFEBC2 50%, #D29E44 100%)",
+        "accent_bg": "#9E1F32",
+        "cta_bg": "#F0CA7A",
+        "cta_border": "#FFF0C8",
         "cta_fg": "#2F0610",
+        "num_pop_bg": "rgba(240, 202, 122, 0.28)",
+        "font_display": "'HANBatangDisplay', 'Batang', serif",
+        "font_body": "'NotoKR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif",
+        "display_weight": 700,
+        "display_tracking": "-0.045em",
+        "sub_tracking": "-0.015em",
+        "radius_banner": "8px",
+        "radius_card": "6px",
+        "radius_pill": "4px",
+        "radius_badge": "4px",
+        "radius_cta": "6px",
+        "radius_footer": "6px",
+        "light_head_extra": "outline: 1.5px solid rgba(200, 148, 58, 0.55); outline-offset: -6px;",
+        "dark_head_extra": "outline: 1.5px solid rgba(240, 202, 122, 0.52); outline-offset: -6px;",
+        "light_card_extra": "outline: 1px solid rgba(200, 148, 58, 0.44); outline-offset: -5px;",
+        "qa_card_extra": "border-left: 5px solid #C8943A; outline: 1px solid rgba(200, 148, 58, 0.44); outline-offset: -5px;",
+        "dark_card_extra": "outline: 1px solid rgba(240, 202, 122, 0.40); outline-offset: -5px;",
         "assets": {
             "p0": "concept_b_model.jpg",
             "p1": "concept_b_cream_frame.jpg",
@@ -130,31 +168,50 @@ THEMES: Dict[str, Dict[str, Any]] = {
     },
     "THEME_C_NAVY": {
         "label": "로열네이비 · 주5일 자율",
-        "name": "윈터 화이트 · 로열 네이비 크리스마스 × 실버·샴페인 골드",
+        "name": "윈터 화이트 · 로열 네이비 크리스마스 × 실버·샴페인 골드 (산뜻돋움 에디토리얼)",
+        "model_gender": "female",
         "dark": "#08172E",
         "mid": "#0E2342",
         "mid_light": "#163561",
-        "glass": "rgba(8, 23, 46, 0.86)",
+        "glass": "rgba(8, 23, 46, 0.89)",
         "footer_bg": "rgba(6, 17, 36, 0.96)",
-        "badge_bg": "rgba(14, 35, 66, 0.92)",
+        "badge_bg": "rgba(14, 35, 66, 0.94)",
         "gold_bright": "#F2D280",
+        "gold_display": "#F7DA88",
         "gold_deep": "#C8A858",
-        "gold_grad": "linear-gradient(180deg, #FFFBE8 0%, #F2D280 48%, #C4A45A 100%)",
-        "gold_border": "rgba(242, 210, 128, 0.50)",
-        "gold_border_strong": "rgba(242, 210, 128, 0.82)",
+        "gold_border": "rgba(242, 210, 128, 0.56)",
+        "gold_border_strong": "rgba(242, 210, 128, 0.86)",
         "ivory": "#F4F8FD",
         "ivory_text": "#FFFFFF",
-        "card_light": "rgba(244, 248, 253, 0.96)",
+        "card_light": "rgba(244, 248, 253, 0.97)",
         "scrim_light_top": "244, 248, 253",
-        "scrim_light_bot": "234, 241, 250",
+        "scrim_light_bot": "244, 248, 253",
         "scrim_dark_rgb": "8, 23, 46",
         "scrim_deep_rgb": "5, 15, 32",
         "body_text": "#142338",
         "sub_text": "#354b6b",
         "accent": "#1E4D8C",
-        "accent_bg": "linear-gradient(90deg, rgba(30,77,140,0.96) 0%, rgba(19,52,98,0.96) 100%)",
-        "cta_bg": "linear-gradient(90deg, #F2D280 0%, #FFF2CC 50%, #C8A858 100%)",
+        "accent_bg": "#1E4D8C",
+        "cta_bg": "#F2D280",
+        "cta_border": "#FFF6DA",
         "cta_fg": "#08172E",
+        "num_pop_bg": "rgba(242, 210, 128, 0.28)",
+        "font_display": "'HanDotumDisplay', 'NotoKR', 'Malgun Gothic', sans-serif",
+        "font_body": "'HanDotumDisplay', 'NotoKR', 'Malgun Gothic', sans-serif",
+        "display_weight": 800,
+        "display_tracking": "-0.02em",
+        "sub_tracking": "0.005em",
+        "radius_banner": "12px",
+        "radius_card": "12px",
+        "radius_pill": "8px",
+        "radius_badge": "8px",
+        "radius_cta": "10px",
+        "radius_footer": "10px",
+        "light_head_extra": "border-left: 7px solid #1E4D8C;",
+        "dark_head_extra": "border-left: 7px solid #F2D280;",
+        "light_card_extra": "border-left: 6px solid #1E4D8C;",
+        "qa_card_extra": "border-left: 7px solid #1E4D8C;",
+        "dark_card_extra": "border-left: 5px solid #F2D280;",
         "assets": {
             "p0": "concept_c_model.jpg",
             "p1": "concept_c_light_frame.jpg",
@@ -827,10 +884,32 @@ def _base_css(theme: Dict[str, Any]) -> str:
     return f"""
 @font-face {{
   font-family: 'NotoKR';
-  src: local('Noto Sans KR'),
-       url('file:///C:/Windows/Fonts/NotoSansKR-VF.ttf') format('truetype'),
-       local('Malgun Gothic');
+  src: url('file:///C:/Windows/Fonts/NotoSansKR-VF.ttf') format('truetype');
   font-weight: 100 900;
+  font-style: normal;
+}}
+@font-face {{
+  font-family: 'HANBatangDisplay';
+  src: url('file:///C:/Windows/Fonts/HANBatang.ttf') format('truetype');
+  font-weight: 100 500;
+  font-style: normal;
+}}
+@font-face {{
+  font-family: 'HANBatangDisplay';
+  src: url('file:///C:/Windows/Fonts/HANBatangB.ttf') format('truetype');
+  font-weight: 600 900;
+  font-style: normal;
+}}
+@font-face {{
+  font-family: 'HanDotumDisplay';
+  src: url('file:///C:/Windows/Fonts/HanSantteutDotum-Regular.ttf') format('truetype');
+  font-weight: 100 500;
+  font-style: normal;
+}}
+@font-face {{
+  font-family: 'HanDotumDisplay';
+  src: url('file:///C:/Windows/Fonts/HanSantteutDotum-Bold.ttf') format('truetype');
+  font-weight: 600 900;
   font-style: normal;
 }}
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
@@ -838,7 +917,7 @@ html, body {{
   width: 896px;
   height: 1200px;
   overflow: hidden;
-  font-family: 'NotoKR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  font-family: {theme['font_body']};
   -webkit-font-smoothing: antialiased;
   word-break: keep-all;
 }}
@@ -884,7 +963,7 @@ html, body {{
   align-items: center;
   gap: 8px;
   padding: 8px 18px;
-  border-radius: 999px;
+  border-radius: {theme['radius_pill']};
   background: {theme['badge_bg']};
   border: 1.5px solid {theme['gold_border_strong']};
   color: {theme['gold_bright']};
@@ -896,7 +975,7 @@ html, body {{
 }}
 .notice-pill {{
   padding: 8px 16px;
-  border-radius: 999px;
+  border-radius: {theme['radius_pill']};
   background: {theme['footer_bg']};
   border: 1.5px solid {theme['gold_border_strong']};
   color: {theme['gold_bright']};
@@ -907,9 +986,9 @@ html, body {{
 .edu-strip {{
   width: 100%;
   padding: 9px 16px;
-  border-radius: 12px;
+  border-radius: {theme['radius_badge']};
   background: {theme['accent_bg']};
-  border: 1.5px solid {theme['gold_border_strong']};
+  border: 1.5px solid {theme['gold_bright']};
   color: {theme['ivory_text']};
   text-align: center;
   font-size: 17.5px;
@@ -920,8 +999,9 @@ html, body {{
 .cta-bar {{
   width: 100%;
   height: 52px;
-  border-radius: 14px;
+  border-radius: {theme['radius_cta']};
   background: {theme['cta_bg']};
+  border: 2px solid {theme['cta_border']};
   color: {theme['cta_fg']};
   display: flex;
   align-items: center;
@@ -936,10 +1016,11 @@ html, body {{
 .legal-footer {{
   width: 100%;
   padding: 11px 18px;
-  border-radius: 12px;
+  border-radius: {theme['radius_footer']};
   background: {theme['footer_bg']};
   border: 1.5px solid {theme['gold_border_strong']};
   color: {theme['ivory_text']};
+  font-family: 'NotoKR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
   font-size: 22px;
   font-weight: 700;
   line-height: 1.30;
@@ -955,24 +1036,23 @@ html, body {{
   margin-top: auto;
 }}
 .gold-text {{
-  background: {theme['gold_grad']};
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 3px 0 rgba(0,0,0,0.68)) drop-shadow(0 8px 20px rgba(0,0,0,0.82));
+  color: {theme['gold_display']};
+  text-shadow: 0 3px 0 rgba(0,0,0,0.72), 0 8px 18px rgba(0,0,0,0.84);
 }}
 .gold-text-mega {{
-  background: {theme['gold_grad']};
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 4px 0 rgba(0,0,0,0.78)) drop-shadow(0 12px 26px rgba(0,0,0,0.92));
+  color: {theme['gold_display']};
+  text-shadow: 0 4px 0 rgba(0,0,0,0.80), 0 12px 24px rgba(0,0,0,0.92);
 }}
 .num-pop {{
+  font-family: {theme['font_display']};
   font-weight: 900;
-  font-size: 1.12em;
-  letter-spacing: -0.04em;
+  font-size: 1.09em;
+  letter-spacing: {theme['display_tracking']};
   color: {theme['dark']};
-  background: linear-gradient(180deg, transparent 62%, rgba(230,194,107,0.38) 62%);
-  padding: 0 2px;
+  background: {theme['num_pop_bg']};
+  border-bottom: 2px solid {theme['gold_deep']};
+  border-radius: 3px;
+  padding: 0 1px;
 }}
 .winter-decor {{
   position: absolute;
@@ -1070,24 +1150,24 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
         .bg-photo {{ object-position: {theme['model_obj_pos']}; }}
         .scrim {{ background: linear-gradient(90deg, rgba({theme['scrim_dark_rgb']},0.90) 0%, rgba({theme['scrim_dark_rgb']},0.44) 46%, rgba({theme['scrim_dark_rgb']},0.0) 68%), linear-gradient(180deg, rgba({theme['scrim_dark_rgb']},0.34) 0%, rgba({theme['scrim_dark_rgb']},0.0) 40%, rgba({theme['scrim_deep_rgb']},0.91) 60%, rgba({theme['scrim_deep_rgb']},0.98) 100%); }}
         .santa-hero {{ max-width: 470px; margin-top: 12px; }}
-        .kicker {{ display:inline-block; padding:6px 14px; border-radius:8px; background:{theme['accent']}; border:1px solid {theme['gold_bright']}; color:{theme['ivory_text']}; font-size:17.5px; font-weight:800; margin-bottom:8px; box-shadow:0 6px 16px rgba(0,0,0,0.34); }}
-        .hero-eyebrow {{ font-size:34px; font-weight:900; line-height:1.12; letter-spacing:-0.04em; color:{theme['ivory_text']}; text-shadow:0 3px 0 rgba(0,0,0,0.58), 0 8px 22px rgba(0,0,0,0.85); }}
-        .hero-mega {{ display:block; font-size:{mega_px}px; font-weight:900; line-height:1.02; letter-spacing:-0.04em; margin-top:2px; white-space:nowrap; }}
-        .sub-copy {{ margin-top:9px; font-size:16.5px; font-weight:600; color:rgba(255,253,247,0.94); line-height:1.36; max-width:342px; text-shadow:0 2px 10px rgba(0,0,0,0.82); }}
+        .kicker {{ display:inline-block; padding:6px 14px; border-radius:{theme['radius_pill']}; background:{theme['accent']}; border:1.5px solid {theme['gold_bright']}; color:{theme['ivory_text']}; font-size:17.5px; font-weight:800; margin-bottom:8px; box-shadow:0 6px 16px rgba(0,0,0,0.34); }}
+        .hero-eyebrow {{ font-family:{theme['font_display']}; font-size:34px; font-weight:{theme['display_weight']}; line-height:1.12; letter-spacing:{theme['display_tracking']}; color:{theme['ivory_text']}; text-shadow:0 3px 0 rgba(0,0,0,0.58), 0 8px 22px rgba(0,0,0,0.85); }}
+        .hero-mega {{ display:block; font-family:{theme['font_display']}; font-size:{mega_px}px; font-weight:{theme['display_weight']}; line-height:1.02; letter-spacing:{theme['display_tracking']}; margin-top:2px; white-space:nowrap; }}
+        .sub-copy {{ margin-top:9px; font-size:16.5px; font-weight:600; letter-spacing:{theme['sub_tracking']}; color:rgba(255,253,247,0.94); line-height:1.36; max-width:384px; text-shadow:0 2px 10px rgba(0,0,0,0.82); }}
         .sk-row {{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; max-width:320px; }}
-        .sk-pill {{ background:{theme['glass']}; border:1.5px solid {theme['gold_border_strong']}; border-radius:14px; padding:8px 6px; backdrop-filter:blur(12px); text-align:center; box-shadow:0 8px 20px rgba(0,0,0,0.38); }}
+        .sk-pill {{ background:{theme['glass']}; border:1.5px solid {theme['gold_border_strong']}; border-radius:{theme['radius_card']}; padding:8px 6px; backdrop-filter:blur(12px); text-align:center; box-shadow:0 8px 20px rgba(0,0,0,0.38); {theme['dark_card_extra']} }}
         .sk-l {{ display:block; font-size:12px; font-weight:700; letter-spacing:-0.45px; color:{theme['ivory_text']}; margin-bottom:2px; white-space:nowrap; }}
-        .sk-v {{ font-size:21.5px; font-weight:900; letter-spacing:-0.8px; white-space:nowrap; }}
+        .sk-v {{ font-family:{theme['font_display']}; font-size:21px; font-weight:{theme['display_weight']}; letter-spacing:{theme['display_tracking']}; white-space:nowrap; }}
         .santa-mid {{ margin-top:auto; margin-bottom:10px; display:flex; flex-direction:column; gap:10px; }}
         .santa-grid {{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }}
-        .santa-card {{ background:{theme['glass']}; border:1.5px solid {theme['gold_border']}; border-radius:16px; padding:13px 15px; backdrop-filter:blur(16px); color:{theme['ivory_text']}; box-shadow:0 10px 26px rgba(0,0,0,0.40); }}
+        .santa-card {{ background:{theme['glass']}; border:1.5px solid {theme['gold_border']}; border-radius:{theme['radius_card']}; padding:13px 15px; backdrop-filter:blur(16px); color:{theme['ivory_text']}; box-shadow:0 10px 26px rgba(0,0,0,0.40); {theme['dark_card_extra']} }}
         .sc-top {{ display:flex; align-items:center; gap:7px; margin-bottom:5px; }}
-        .sc-num {{ padding:2px 8px; border-radius:7px; background:{theme['gold_bright']}; color:{theme['dark']}; font-size:14px; font-weight:900; flex-shrink:0; }}
+        .sc-num {{ padding:2px 8px; border-radius:{theme['radius_pill']}; background:{theme['gold_bright']}; color:{theme['dark']}; font-size:14px; font-weight:900; flex-shrink:0; }}
         .sc-ico {{ width:19px; height:19px; color:{theme['gold_bright']}; flex-shrink:0; }}
         .sc-ico svg {{ width:18px; height:18px; }}
-        .sc-top strong {{ font-size:17.5px; font-weight:900; color:{theme['gold_bright']}; letter-spacing:-0.3px; }}
+        .sc-top strong {{ font-family:{theme['font_display']}; font-size:17.5px; font-weight:{theme['display_weight']}; color:{theme['gold_bright']}; letter-spacing:{theme['display_tracking']}; }}
         .santa-card p {{ font-size:16px; font-weight:500; color:rgba(255,253,247,0.96); line-height:1.34; }}
-        .santa-hl {{ background:linear-gradient(90deg, {theme['mid']}, {theme['accent']}); border:1.5px solid {theme['gold_border_strong']}; color:{theme['ivory_text']}; padding:9px 16px; border-radius:12px; text-align:center; font-size:17.5px; font-weight:800; }}
+        .santa-hl {{ background:{theme['mid']}; border:1.5px solid {theme['gold_bright']}; color:{theme['ivory_text']}; padding:9px 16px; border-radius:{theme['radius_badge']}; text-align:center; font-size:17.5px; font-weight:800; }}
         """
         body = f"""
         <div class="poster">
@@ -1131,22 +1211,22 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
         hl_box = spec.get("highlight_box", "")
         extra_css = f"""
         .scrim {{ background: linear-gradient(180deg, rgba({theme['scrim_light_top']},0.0) 0%, rgba({theme['scrim_light_top']},0.0) 25%, rgba({theme['scrim_light_top']},0.92) 38%, rgba({theme['scrim_light_bot']},0.98) 100%); }}
-        .p1-head {{ text-align:center; width:100%; margin: {theme['head_top_margin']}px auto 4px; padding: 10px 18px; border-radius: 18px; background: rgba({theme['scrim_light_top']}, 0.90); border: 1.5px solid {theme['gold_border_strong']}; box-shadow: 0 6px 20px rgba(0,0,0,0.08); }}
+        .p1-head {{ text-align:center; width:100%; margin: {theme['head_top_margin']}px auto 4px; padding: 10px 18px; border-radius: {theme['radius_banner']}; background: rgba({theme['scrim_light_top']}, 0.94); border: 1.8px solid {theme['gold_border_strong']}; box-shadow: 0 6px 20px rgba(0,0,0,0.08); {theme['light_head_extra']} }}
         .p1-kicker {{ font-size:18px; font-weight:800; color:{theme['accent']}; margin-bottom:4px; }}
-        .p1-title {{ font-size:48px; font-weight:900; line-height:1.12; letter-spacing:-0.04em; color:{theme['dark']}; }}
-        .p1-sub {{ margin-top:4px; font-size:16.5px; font-weight:600; color:{theme['sub_text']}; }}
+        .p1-title {{ font-family:{theme['font_display']}; font-size:48px; font-weight:{theme['display_weight']}; line-height:1.12; letter-spacing:{theme['display_tracking']}; color:{theme['dark']}; }}
+        .p1-sub {{ margin-top:4px; font-size:16.5px; font-weight:600; letter-spacing:{theme['sub_tracking']}; color:{theme['sub_text']}; }}
         .tl-wrap {{ display:flex; flex-direction:column; gap:8px; flex:1; justify-content:space-between; margin: 6px 0; }}
         .tl-row {{ display:flex; align-items:stretch; gap:12px; flex:1; }}
         .tl-rail {{ width:42px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; }}
-        .tl-rail::before {{ content:""; position:absolute; top:-8px; bottom:-8px; width:3px; background:linear-gradient(180deg, {theme['mid']}, {theme['gold_bright']}); opacity:0.45; }}
+        .tl-rail::before {{ content:""; position:absolute; top:-8px; bottom:-8px; width:3px; background:{theme['gold_deep']}; opacity:0.55; }}
         .tl-dot {{ position:relative; z-index:1; width:40px; height:40px; border-radius:50%; background:{theme['mid']}; color:{theme['gold_bright']}; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,0.22); border:2px solid {theme['gold_bright']}; }}
         .tl-dot svg {{ width:20px; height:20px; }}
-        .tl-card {{ flex:1; background:{theme['card_light']}; border:1.8px solid {theme['gold_border_strong']}; border-radius:18px; padding:9px 16px; display:flex; align-items:center; gap:14px; box-shadow:0 6px 18px rgba(0,0,0,0.08); }}
-        .tl-pill {{ min-width:144px; padding:8px 10px; border-radius:11px; background:{theme['mid']}; border:1.5px solid {theme['gold_border']}; color:{theme['gold_bright']}; font-size:15.5px; font-weight:800; text-align:center; flex-shrink:0; }}
+        .tl-card {{ flex:1; background:{theme['card_light']}; border:1.8px solid {theme['gold_border_strong']}; border-radius:{theme['radius_card']}; padding:9px 16px; display:flex; align-items:center; gap:14px; box-shadow:0 6px 18px rgba(0,0,0,0.08); {theme['light_card_extra']} }}
+        .tl-pill {{ min-width:144px; padding:8px 10px; border-radius:{theme['radius_pill']}; background:{theme['mid']}; border:1.5px solid {theme['gold_bright']}; color:{theme['gold_bright']}; font-size:15.5px; font-weight:800; text-align:center; flex-shrink:0; }}
         .tl-content {{ flex:1; }}
-        .tl-big {{ font-size:38px; font-weight:900; letter-spacing:-0.04em; line-height:1.05; color:{theme['dark']}; }}
+        .tl-big {{ font-family:{theme['font_display']}; font-size:38px; font-weight:{theme['display_weight']}; letter-spacing:{theme['display_tracking']}; line-height:1.05; color:{theme['dark']}; }}
         .tl-txt {{ font-size:16.5px; font-weight:600; color:{theme['body_text']}; margin-top:3px; line-height:1.30; }}
-        .hl-strip {{ background:linear-gradient(90deg, {theme['dark']}, {theme['mid']}); border:1.5px solid {theme['gold_border_strong']}; color:{theme['gold_bright']}; padding:10px 18px; border-radius:12px; text-align:center; font-size:18px; font-weight:800; margin-bottom:9px; }}
+        .hl-strip {{ background:{theme['mid']}; border:1.5px solid {theme['gold_bright']}; color:{theme['gold_bright']}; padding:10px 18px; border-radius:{theme['radius_badge']}; text-align:center; font-size:18px; font-weight:800; margin-bottom:9px; }}
         """
         body = f"""
         <div class="poster">
@@ -1188,35 +1268,38 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
           margin-top: {theme['head_top_margin']}px;
           width: 100%;
           padding: 13px 20px;
-          border-radius: 20px;
-          background: linear-gradient(135deg, {theme['dark']} 0%, {theme['mid']} 58%, {theme['mid_light']} 100%);
+          border-radius: {theme['radius_banner']};
+          background: {theme['mid']};
           border: 2px solid {theme['gold_bright']};
           box-shadow: 0 10px 26px rgba(0,0,0,0.22);
           text-align: center;
           flex-shrink: 0;
+          {theme['dark_head_extra']}
         }}
         .p2-kicker {{
           display: inline-block;
           padding: 4px 14px;
-          border-radius: 999px;
+          border-radius: {theme['radius_pill']};
           background: {theme['accent']};
-          border: 1px solid {theme['gold_bright']};
+          border: 1.5px solid {theme['gold_bright']};
           color: {theme['ivory_text']};
           font-size: 16px;
           font-weight: 800;
           margin-bottom: 5px;
         }}
         .p2-theme-banner h1 {{
+          font-family: {theme['font_display']};
           font-size: 48px;
-          font-weight: 900;
+          font-weight: {theme['display_weight']};
           line-height: 1.12;
-          letter-spacing: -0.04em;
+          letter-spacing: {theme['display_tracking']};
           color: {theme['ivory_text']};
         }}
         .p2-theme-banner h1 .hl {{ display: block; color: {theme['gold_bright']}; }}
         .p2-theme-banner p {{
           font-size: 16px;
           font-weight: 600;
+          letter-spacing: {theme['sub_tracking']};
           color: rgba(255,253,247,0.92);
           margin-top: 5px;
         }}
@@ -1237,29 +1320,29 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
           gap: 14px;
           background: {theme['card_light']};
           border: 1.8px solid {theme['gold_border_strong']};
-          border-left: 7px solid {theme['mid']};
-          border-radius: 18px;
+          border-radius: {theme['radius_card']};
           padding: 12px 18px;
           box-shadow: 0 7px 18px rgba(0,0,0,0.09);
+          {theme['qa_card_extra']}
         }}
         .qa-main {{ flex: 1; }}
         .qa-q {{ display: flex; align-items: center; gap: 9px; margin-bottom: 6px; }}
-        .qb {{ padding: 3px 11px; border-radius: 9px; background: {theme['accent']}; border: 1px solid {theme['gold_bright']}; color: {theme['ivory_text']}; font-size: 16.5px; font-weight: 900; flex-shrink: 0; }}
-        .qa-q strong {{ font-size: 19.5px; font-weight: 900; color: {theme['dark']}; letter-spacing: -0.03em; line-height: 1.22; }}
+        .qb {{ padding: 3px 11px; border-radius: {theme['radius_pill']}; background: {theme['accent']}; border: 1.5px solid {theme['gold_bright']}; color: {theme['ivory_text']}; font-size: 16.5px; font-weight: 900; flex-shrink: 0; }}
+        .qa-q strong {{ font-family: {theme['font_display']}; font-size: 19.5px; font-weight: {theme['display_weight']}; color: {theme['dark']}; letter-spacing: {theme['display_tracking']}; line-height: 1.22; }}
         .qa-a {{ display: flex; align-items: flex-start; gap: 9px; padding-left: 2px; }}
         .ab {{ width: 25px; height: 25px; border-radius: 50%; background: {theme['mid']}; border: 1.5px solid {theme['gold_bright']}; color: {theme['gold_bright']}; font-size: 14.5px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }}
         .qa-a p {{ font-size: 16.5px; font-weight: 600; color: {theme['body_text']}; line-height: 1.35; }}
-        .qa-stat {{ font-size: 36px; font-weight: 900; letter-spacing: -0.04em; color: {theme['dark']}; white-space: nowrap; flex-shrink: 0; padding-left: 14px; border-left: 2px solid {theme['gold_border_strong']}; }}
+        .qa-stat {{ font-family: {theme['font_display']}; font-size: 36px; font-weight: {theme['display_weight']}; letter-spacing: {theme['display_tracking']}; color: {theme['dark']}; white-space: nowrap; flex-shrink: 0; padding-left: 14px; border-left: 2px solid {theme['gold_border_strong']}; }}
         .check-bar {{
           display: flex;
           align-items: center;
           justify-content: center;
           gap: 8px;
           background: {theme['mid']};
-          border: 1.5px solid {theme['gold_border_strong']};
+          border: 1.5px solid {theme['gold_bright']};
           color: {theme['gold_bright']};
           padding: 9px 18px;
-          border-radius: 12px;
+          border-radius: {theme['radius_badge']};
           font-size: 17.5px;
           font-weight: 800;
           margin-bottom: 8px;
@@ -1313,25 +1396,26 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
         .layer {{ z-index: 3; }}
         .p3-head {{ text-align:center; margin-top: 40px; padding: 0 14px; }}
         .p3-kicker {{ font-size:19.5px; font-weight:800; color:{theme['gold_bright']}; margin-bottom:4px; text-shadow:0 2px 10px rgba(0,0,0,0.72); }}
-        .p3-title {{ font-size:40px; font-weight:900; line-height:1.13; letter-spacing:-0.04em; color:{theme['ivory_text']}; text-shadow:0 4px 18px rgba(0,0,0,0.78); }}
+        .p3-title {{ font-family:{theme['font_display']}; font-size:40px; font-weight:{theme['display_weight']}; line-height:1.13; letter-spacing:{theme['display_tracking']}; color:{theme['ivory_text']}; text-shadow:0 4px 18px rgba(0,0,0,0.78); }}
         .p3-title span {{ display:block; }}
-        .p3-sub {{ font-size:16.5px; font-weight:600; color:rgba(255,253,247,0.94); margin-top:5px; }}
+        .p3-sub {{ font-size:16.5px; font-weight:600; letter-spacing:{theme['sub_tracking']}; color:rgba(255,253,247,0.94); margin-top:5px; }}
         .bn-hero-stage {{
           margin: 12px 12px 0;
           padding: 14px 20px 16px;
-          border-radius: 22px;
+          border-radius: {theme['radius_banner']};
           background: {theme['glass']};
           border: 2px solid {theme['gold_bright']};
           text-align: center;
           backdrop-filter: blur(14px);
           box-shadow: 0 14px 32px rgba(0,0,0,0.46);
+          {theme['dark_head_extra']}
         }}
         .bn-tag {{
           display: inline-block;
           padding: 4px 16px;
-          border-radius: 999px;
+          border-radius: {theme['radius_pill']};
           background: {theme['accent']};
-          border: 1px solid {theme['gold_bright']};
+          border: 1.5px solid {theme['gold_bright']};
           color: {theme['ivory_text']};
           font-size: 16.5px;
           font-weight: 800;
@@ -1339,8 +1423,9 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
         }}
         .bn-mega {{
           display: block;
-          font-weight: 900;
-          letter-spacing: -0.04em;
+          font-family: {theme['font_display']};
+          font-weight: {theme['display_weight']};
+          letter-spacing: {theme['display_tracking']};
           line-height: 1.02;
           white-space: nowrap;
         }}
@@ -1352,14 +1437,14 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
           color: {theme['ivory_text']};
           letter-spacing: -0.3px;
         }}
-        .ticket-strip {{ margin:11px 12px 0; padding:10px 16px; border-radius:12px; background:{theme['accent_bg']}; border:1.5px dashed {theme['gold_bright']}; color:{theme['ivory_text']}; text-align:center; font-size:17.5px; font-weight:800; box-shadow:0 6px 18px rgba(0,0,0,0.28); }}
+        .ticket-strip {{ margin:11px 12px 0; padding:10px 16px; border-radius:{theme['radius_badge']}; background:{theme['accent_bg']}; border:1.5px solid {theme['gold_bright']}; color:{theme['ivory_text']}; text-align:center; font-size:17.5px; font-weight:800; box-shadow:0 6px 18px rgba(0,0,0,0.28); }}
         .bento-grid {{ display:grid; grid-template-columns:1fr 1fr; gap:11px; margin:11px 12px 10px; }}
-        .bento-card {{ background:{theme['glass']}; border:1.5px solid {theme['gold_border_strong']}; border-radius:18px; padding:13px 16px; backdrop-filter:blur(16px); color:{theme['ivory_text']}; box-shadow:0 10px 26px rgba(0,0,0,0.40); }}
+        .bento-card {{ background:{theme['glass']}; border:1.5px solid {theme['gold_border_strong']}; border-radius:{theme['radius_card']}; padding:13px 16px; backdrop-filter:blur(16px); color:{theme['ivory_text']}; box-shadow:0 10px 26px rgba(0,0,0,0.40); {theme['dark_card_extra']} }}
         .bc-top {{ display:flex; align-items:center; gap:8px; margin-bottom:2px; }}
         .bc-ico {{ width:22px; height:22px; color:{theme['gold_bright']}; }}
         .bc-ico svg {{ width:20px; height:20px; }}
         .bc-top span {{ font-size:16.5px; font-weight:800; color:{theme['gold_bright']}; }}
-        .bc-big {{ font-size:40px; font-weight:900; letter-spacing:-0.04em; line-height:1.08; margin:2px 0; white-space:nowrap; }}
+        .bc-big {{ font-family:{theme['font_display']}; font-size:40px; font-weight:{theme['display_weight']}; letter-spacing:{theme['display_tracking']}; line-height:1.08; margin:2px 0; white-space:nowrap; }}
         .bc-sub {{ font-size:15.5px; font-weight:600; color:rgba(255,253,247,0.94); margin-top:2px; line-height:1.30; }}
         """
         body = f"""
@@ -1401,20 +1486,20 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
         hl_box = spec.get("highlight_box", "")
         extra_css = f"""
         .scrim {{ background: linear-gradient(180deg, rgba({theme['scrim_light_top']},0.0) 0%, rgba({theme['scrim_light_top']},0.0) 24%, rgba({theme['scrim_light_top']},0.92) 36%, rgba({theme['scrim_light_bot']},0.98) 100%); }}
-        .p4-head {{ text-align:center; width:100%; margin: {theme['head_top_margin']}px auto 4px; padding: 10px 16px; border-radius:18px; background: rgba({theme['scrim_light_top']},0.90); border:1.5px solid {theme['gold_border_strong']}; box-shadow:0 6px 20px rgba(0,0,0,0.08); }}
+        .p4-head {{ text-align:center; width:100%; margin: {theme['head_top_margin']}px auto 4px; padding: 10px 16px; border-radius:{theme['radius_banner']}; background: rgba({theme['scrim_light_top']},0.94); border:1.8px solid {theme['gold_border_strong']}; box-shadow:0 6px 20px rgba(0,0,0,0.08); {theme['light_head_extra']} }}
         .p4-kicker {{ font-size:18px; font-weight:800; color:{theme['accent']}; margin-bottom:4px; }}
-        .p4-title {{ font-size:48px; font-weight:900; line-height:1.12; letter-spacing:-0.04em; color:{theme['dark']}; }}
-        .p4-sub {{ font-size:16.5px; font-weight:600; color:{theme['sub_text']}; margin-top:4px; }}
+        .p4-title {{ font-family:{theme['font_display']}; font-size:48px; font-weight:{theme['display_weight']}; line-height:1.12; letter-spacing:{theme['display_tracking']}; color:{theme['dark']}; }}
+        .p4-sub {{ font-size:16.5px; font-weight:600; letter-spacing:{theme['sub_tracking']}; color:{theme['sub_text']}; margin-top:4px; }}
         .num-wrap {{ display:flex; flex-direction:column; gap:8px; flex:1; justify-content:space-between; margin:6px 0; }}
-        .num-card {{ flex:1; background:{theme['card_light']}; border:1.8px solid {theme['gold_border_strong']}; border-radius:18px; padding:9px 16px; display:flex; align-items:center; gap:12px; box-shadow:0 6px 18px rgba(0,0,0,0.08); }}
-        .nc-badge {{ width:44px; height:44px; border-radius:12px; background:{theme['mid']}; border:1.5px solid {theme['gold_bright']}; color:{theme['gold_bright']}; font-size:20px; font-weight:900; display:flex; align-items:center; justify-content:center; flex-shrink:0; }}
+        .num-card {{ flex:1; background:{theme['card_light']}; border:1.8px solid {theme['gold_border_strong']}; border-radius:{theme['radius_card']}; padding:9px 16px; display:flex; align-items:center; gap:12px; box-shadow:0 6px 18px rgba(0,0,0,0.08); {theme['light_card_extra']} }}
+        .nc-badge {{ width:44px; height:44px; border-radius:{theme['radius_pill']}; background:{theme['mid']}; border:1.5px solid {theme['gold_bright']}; color:{theme['gold_bright']}; font-family:{theme['font_display']}; font-size:20px; font-weight:900; display:flex; align-items:center; justify-content:center; flex-shrink:0; }}
         .nc-ico {{ width:25px; height:25px; color:{theme['mid']}; flex-shrink:0; }}
         .nc-ico svg {{ width:24px; height:24px; }}
         .nc-body {{ flex:1; }}
-        .nc-body > strong {{ display:block; font-size:19.5px; font-weight:900; color:{theme['dark']}; margin-bottom:2px; letter-spacing:-0.03em; }}
+        .nc-body > strong {{ display:block; font-family:{theme['font_display']}; font-size:19.5px; font-weight:{theme['display_weight']}; color:{theme['dark']}; margin-bottom:2px; letter-spacing:{theme['display_tracking']}; }}
         .nc-body p {{ font-size:16px; font-weight:600; color:{theme['body_text']}; line-height:1.30; }}
-        .nc-big {{ font-size:38px; font-weight:900; letter-spacing:-0.04em; color:{theme['dark']}; white-space:nowrap; flex-shrink:0; padding-left:12px; border-left:2px solid {theme['gold_border_strong']}; }}
-        .metric-strip {{ background:{theme['mid']}; border:1.5px solid {theme['gold_border_strong']}; color:{theme['gold_bright']}; padding:9px 18px; border-radius:12px; text-align:center; font-size:17.5px; font-weight:800; letter-spacing:-0.3px; margin-bottom:8px; }}
+        .nc-big {{ font-family:{theme['font_display']}; font-size:38px; font-weight:{theme['display_weight']}; letter-spacing:{theme['display_tracking']}; color:{theme['dark']}; white-space:nowrap; flex-shrink:0; padding-left:12px; border-left:2px solid {theme['gold_border_strong']}; }}
+        .metric-strip {{ background:{theme['mid']}; border:1.5px solid {theme['gold_bright']}; color:{theme['gold_bright']}; padding:9px 18px; border-radius:{theme['radius_badge']}; text-align:center; font-size:17.5px; font-weight:800; letter-spacing:-0.3px; margin-bottom:8px; }}
         """
         body = f"""
         <div class="poster">
@@ -1457,21 +1542,22 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
           margin-top: {theme['head_top_margin']}px;
           width: 100%;
           padding: 13px 20px;
-          border-radius: 20px;
-          background: linear-gradient(135deg, {theme['dark']} 0%, {theme['mid']} 60%, {theme['mid_light']} 100%);
+          border-radius: {theme['radius_banner']};
+          background: {theme['mid']};
           border: 2px solid {theme['gold_bright']};
           box-shadow: 0 10px 26px rgba(0,0,0,0.22);
           text-align: center;
           flex-shrink: 0;
+          {theme['dark_head_extra']}
         }}
         .p5-chip {{
           display: inline-flex;
           align-items: center;
           gap: 6px;
           padding: 4px 14px;
-          border-radius: 999px;
+          border-radius: {theme['radius_pill']};
           background: {theme['accent']};
-          border: 1px solid {theme['gold_bright']};
+          border: 1.5px solid {theme['gold_bright']};
           color: {theme['ivory_text']};
           font-size: 16px;
           font-weight: 800;
@@ -1479,16 +1565,18 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
         }}
         .p5-chip svg {{ width: 15px; height: 15px; }}
         .p5-theme-head h1 {{
+          font-family: {theme['font_display']};
           font-size: 48px;
-          font-weight: 900;
+          font-weight: {theme['display_weight']};
           line-height: 1.12;
-          letter-spacing: -0.04em;
+          letter-spacing: {theme['display_tracking']};
           color: {theme['ivory_text']};
         }}
         .p5-theme-head h1 .hl {{ display: block; color: {theme['gold_bright']}; }}
         .p5-theme-head p {{
           font-size: 16px;
           font-weight: 600;
+          letter-spacing: {theme['sub_tracking']};
           color: rgba(255,253,247,0.92);
           margin-top: 5px;
         }}
@@ -1504,17 +1592,18 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
           flex: 1;
           background: {theme['card_light']};
           border: 1.8px solid {theme['gold_border_strong']};
-          border-radius: 18px;
+          border-radius: {theme['radius_card']};
           padding: 13px 18px;
           display: flex;
           align-items: center;
           gap: 15px;
           box-shadow: 0 7px 18px rgba(0,0,0,0.09);
+          {theme['light_card_extra']}
         }}
         .ic-box {{
           width: 62px;
           height: 62px;
-          border-radius: 16px;
+          border-radius: {theme['radius_badge']};
           color: {theme['gold_bright']};
           display: flex;
           align-items: center;
@@ -1524,19 +1613,19 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
         }}
         .ic-box svg {{ width: 32px; height: 32px; }}
         .ic-body {{ flex: 1; }}
-        .ic-body > strong {{ display: block; font-size: 21.5px; font-weight: 900; letter-spacing: -0.03em; color: {theme['dark']}; margin-bottom: 4px; }}
+        .ic-body > strong {{ display: block; font-family: {theme['font_display']}; font-size: 21.5px; font-weight: {theme['display_weight']}; letter-spacing: {theme['display_tracking']}; color: {theme['dark']}; margin-bottom: 4px; }}
         .ic-body p {{ font-size: 16.5px; font-weight: 600; color: {theme['body_text']}; line-height: 1.34; }}
-        .ic-stat {{ font-size: 36px; font-weight: 900; letter-spacing: -0.04em; color: {theme['dark']}; white-space: nowrap; flex-shrink: 0; padding-left: 14px; border-left: 2px solid {theme['gold_border_strong']}; }}
+        .ic-stat {{ font-family: {theme['font_display']}; font-size: 36px; font-weight: {theme['display_weight']}; letter-spacing: {theme['display_tracking']}; color: {theme['dark']}; white-space: nowrap; flex-shrink: 0; padding-left: 14px; border-left: 2px solid {theme['gold_border_strong']}; }}
         .loc-bar {{
           display: flex;
           align-items: center;
           justify-content: center;
           gap: 8px;
           background: {theme['mid']};
-          border: 1.5px solid {theme['gold_border_strong']};
+          border: 1.5px solid {theme['gold_bright']};
           color: {theme['gold_bright']};
           padding: 9px 18px;
-          border-radius: 12px;
+          border-radius: {theme['radius_badge']};
           font-size: 17.5px;
           font-weight: 800;
           letter-spacing: -0.3px;
@@ -1649,7 +1738,7 @@ def sync_manifest(manifest: Dict[str, Any], notice_no: str, sha_map: Dict[str, s
 
     clean_notice = str(notice_no or "").strip()
     updated = {
-        "manifest_version": "2027-01-v6-3theme-christmas-promo",
+        "manifest_version": "2027-01-v7-3theme-v3610-solid",
         "notice_number": clean_notice,
         "announcement_no": clean_notice,
         "season_label": (
@@ -1761,7 +1850,7 @@ def sync_manifest(manifest: Dict[str, Any], notice_no: str, sha_map: Dict[str, s
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="라이나원 3색 크리스마스 홍보 포스터 24종(HTML5+CSS3) 생성기")
+    parser = argparse.ArgumentParser(description="라이나원 3색 3서체 플랫 솔리드 크리스마스 홍보 포스터 24종(HTML5+CSS3) 생성기")
     parser.add_argument("--notice-no", nargs="?", const="", default="", help="우상단 단일 공고번호 (기본값 '' = 미표기)")
     parser.add_argument("--no-manifest-sync", action="store_true", help="campaigns_manifest.json 갱신 생략")
     parser.add_argument("--out-dir", default="", help="출력 디렉터리 재정의 (테스트 프리뷰용)")
