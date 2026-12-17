@@ -17,6 +17,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+from string import Template
 from typing import Any, Dict, List, Optional
 
 from PIL import Image
@@ -49,6 +50,7 @@ MANDATORY_FOOTER_LINES = [
 # 3대 공고 크리스마스 컨셉 컬러·에셋 매트릭스 (공고별 컨셉 차별화 · 공고 내부 100% 통일)
 THEMES: Dict[str, Dict[str, Any]] = {
     "THEME_A_EMERALD": {
+        "design_system": "emerald_dark",
         "label": "에메랄드 · 프로신입",
         "name": "크리스마스 포레스트 에메랄드 × 샴페인 골드 (정통 임팩트 볼드)",
         "model_gender": "female",
@@ -107,129 +109,125 @@ THEMES: Dict[str, Dict[str, Any]] = {
         "head_top_margin": 144,
         "model_obj_pos": "72% top",
     },
-    "THEME_B_PINE": {
-        "label": "파인에메랄드 · 경력 6000%",
-        "name": "딥 파인 에메랄드 × 샴페인 골드 (NotoSansKR 통일)",
+    "THEME_B_MAGAZINE": {
+        "design_system": "magazine_voucher_table",
+        "label": "웜아이보리 매거진 · 경력 6000%",
+        "name": "밝은 웜 아이보리 매거진 × 딥 포레스트 그린 × 바우처·비교표 (아웃라인 원형 아이콘)",
         "model_gender": "female",
-        "dark": "#08241E",
-        "mid": "#0F3D34",
-        "mid_light": "#144E43",
-        "glass": "rgba(8, 36, 30, 0.88)",
-        "footer_bg": "rgba(6, 27, 22, 0.96)",
-        "badge_bg": "rgba(15, 61, 52, 0.94)",
-        "gold_bright": "#E6C26B",
-        "gold_display": "#F5D276",
-        "gold_deep": "#C99B3B",
-        "gold_border": "rgba(212, 175, 55, 0.55)",
-        "gold_border_strong": "rgba(230, 194, 107, 0.84)",
-        "ivory": "#FDFBF5",
-        "ivory_text": "#FFFDF7",
-        "card_light": "rgba(253, 251, 245, 0.97)",
-        "scrim_light_top": "253, 251, 245",
-        "scrim_light_bot": "253, 251, 245",
-        "scrim_dark_rgb": "8, 36, 30",
-        "scrim_deep_rgb": "5, 22, 18",
-        "body_text": "#1c2b25",
-        "sub_text": "#384d45",
-        "accent": "#9E2234",
-        "accent_bg": "#9E2234",
-        "cta_bg": "#E6C26B",
-        "cta_border": "#FFF2C6",
-        "cta_fg": "#08241E",
-        "num_pop_bg": "rgba(230, 194, 107, 0.28)",
-        "font_display": "'NotoKR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif",
-        "font_body": "'NotoKR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif",
-        "display_weight": 900,
-        "display_tracking": "-0.04em",
-        "sub_tracking": "-0.015em",
-        "radius_banner": "20px",
-        "radius_card": "18px",
-        "radius_pill": "999px",
-        "radius_badge": "12px",
-        "radius_cta": "14px",
-        "radius_footer": "12px",
-        "light_head_extra": "",
-        "dark_head_extra": "",
-        "light_card_extra": "",
-        "qa_card_extra": "border-left: 7px solid #0F3D34;",
-        "dark_card_extra": "",
-        "assets": {
-            "p0": "case2_emerald_model.jpg",
-            "p1": "detail_p1_frame.jpg",
-            "p2": "detail_p4_wreath.jpg",
-            "p3": "detail_p3_giftbox.jpg",
-            "p4": "detail_p4_wreath.jpg",
-            "p5": "detail_p1_frame.jpg",
-        },
-        "p3_vignette": "",
-        "snow_decor": False,
-        "head_top_margin": 144,
-        "model_obj_pos": "center top",
-        "p0_scrim_fade_start": 46,
-        "p0_card_pad": "11px 14px",
-        "p0_mid_gap": 8,
-    },
-    "THEME_C_EVERGREEN": {
-        "label": "에버그린 · 주5일 자율",
-        "name": "딥 에버그린 × 샴페인 골드 (NotoSansKR 통일)",
-        "model_gender": "female",
-        "dark": "#092321",
-        "mid": "#113B38",
-        "mid_light": "#174D49",
-        "glass": "rgba(9, 35, 33, 0.88)",
-        "footer_bg": "rgba(7, 26, 24, 0.96)",
-        "badge_bg": "rgba(17, 59, 56, 0.94)",
-        "gold_bright": "#E6C26B",
-        "gold_display": "#F5D276",
-        "gold_deep": "#C99B3B",
-        "gold_border": "rgba(212, 175, 55, 0.55)",
-        "gold_border_strong": "rgba(230, 194, 107, 0.84)",
-        "ivory": "#FAF9F4",
-        "ivory_text": "#FFFDF7",
-        "card_light": "rgba(250, 249, 244, 0.97)",
-        "scrim_light_top": "250, 249, 244",
-        "scrim_light_bot": "250, 249, 244",
-        "scrim_dark_rgb": "9, 35, 33",
-        "scrim_deep_rgb": "6, 22, 20",
-        "body_text": "#1c2b29",
-        "sub_text": "#384d49",
+        "dark": "#0E2D22",
+        "mid": "#134E3A",
+        "mid_light": "#1B634B",
+        "glass": "rgba(255, 255, 255, 0.96)",
+        "footer_bg": "#0E2D22",
+        "badge_bg": "#FFFFFF",
+        "gold_bright": "#134E3A",
+        "gold_display": "#134E3A",
+        "gold_deep": "#0E2D22",
+        "gold_border": "rgba(19, 78, 58, 0.35)",
+        "gold_border_strong": "#134E3A",
+        "ivory": "#FAF7F0",
+        "ivory_text": "#FFFFFF",
+        "card_light": "#FFFFFF",
+        "scrim_light_top": "250, 247, 240",
+        "scrim_light_bot": "250, 247, 240",
+        "scrim_dark_rgb": "19, 78, 58",
+        "scrim_deep_rgb": "14, 45, 34",
+        "body_text": "#263830",
+        "sub_text": "#4A6358",
         "accent": "#A82435",
         "accent_bg": "#A82435",
-        "cta_bg": "#E6C26B",
-        "cta_border": "#FFF2C6",
-        "cta_fg": "#092321",
-        "num_pop_bg": "rgba(230, 194, 107, 0.28)",
+        "cta_bg": "#134E3A",
+        "cta_border": "#134E3A",
+        "cta_fg": "#FFFFFF",
+        "num_pop_bg": "rgba(19, 78, 58, 0.12)",
         "font_display": "'NotoKR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif",
         "font_body": "'NotoKR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif",
         "display_weight": 900,
         "display_tracking": "-0.04em",
         "sub_tracking": "-0.015em",
-        "radius_banner": "20px",
-        "radius_card": "18px",
+        "radius_banner": "14px",
+        "radius_card": "12px",
         "radius_pill": "999px",
-        "radius_badge": "12px",
-        "radius_cta": "14px",
+        "radius_badge": "10px",
+        "radius_cta": "12px",
         "radius_footer": "12px",
         "light_head_extra": "",
         "dark_head_extra": "",
         "light_card_extra": "",
-        "qa_card_extra": "border-left: 7px solid #113B38;",
+        "qa_card_extra": "",
         "dark_card_extra": "",
         "assets": {
-            "p0": "case3_emerald_model.jpg",
-            "p1": "concept_c_light_frame.jpg",
+            "p0": "case2_bob_light_model.jpg",
+            "p1": "detail_p1_frame.jpg",
             "p2": "detail_p4_wreath.jpg",
-            "p3": "detail_p3_giftbox.jpg",
+            "p3": "detail_p4_wreath.jpg",
             "p4": "detail_p1_frame.jpg",
-            "p5": "concept_c_light_frame.jpg",
+            "p5": "detail_p4_wreath.jpg",
         },
         "p3_vignette": "",
         "snow_decor": False,
-        "head_top_margin": 144,
-        "model_obj_pos": "center top",
-        "p0_scrim_fade_start": 46,
-        "p0_card_pad": "11px 14px",
-        "p0_mid_gap": 8,
+        "head_top_margin": 138,
+        "model_obj_pos": "left top",
+    },
+    "THEME_C_HOLIDAY": {
+        "design_system": "holiday_red_cardnews",
+        "label": "홀리데이 레드×순백 · 주5일 자율",
+        "name": "홀리데이 딥 레드 × 순백 카드뉴스 × 포레스트 그린 (56px 채움형 빅원형 아이콘)",
+        "model_gender": "female",
+        "dark": "#181B20",
+        "mid": "#9B1B30",
+        "mid_light": "#14533C",
+        "glass": "#FFFFFF",
+        "footer_bg": "#181B20",
+        "badge_bg": "#14533C",
+        "gold_bright": "#FFFFFF",
+        "gold_display": "#FFFFFF",
+        "gold_deep": "#14533C",
+        "gold_border": "#E2E6EA",
+        "gold_border_strong": "#9B1B30",
+        "ivory": "#F6F7F8",
+        "ivory_text": "#FFFFFF",
+        "card_light": "#FFFFFF",
+        "scrim_light_top": "246, 247, 248",
+        "scrim_light_bot": "246, 247, 248",
+        "scrim_dark_rgb": "155, 27, 48",
+        "scrim_deep_rgb": "24, 27, 32",
+        "body_text": "#2D333B",
+        "sub_text": "#4E5661",
+        "accent": "#9B1B30",
+        "accent_bg": "#14533C",
+        "cta_bg": "#9B1B30",
+        "cta_border": "#9B1B30",
+        "cta_fg": "#FFFFFF",
+        "num_pop_bg": "rgba(155, 27, 48, 0.11)",
+        "font_display": "'NotoKR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif",
+        "font_body": "'NotoKR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif",
+        "display_weight": 900,
+        "display_tracking": "-0.035em",
+        "sub_tracking": "-0.015em",
+        "radius_banner": "22px",
+        "radius_card": "20px",
+        "radius_pill": "999px",
+        "radius_badge": "14px",
+        "radius_cta": "16px",
+        "radius_footer": "16px",
+        "light_head_extra": "",
+        "dark_head_extra": "",
+        "light_card_extra": "",
+        "qa_card_extra": "",
+        "dark_card_extra": "",
+        "assets": {
+            "p0": "case3_holiday_wavy_model.jpg",
+            "p1": "concept_b_cream_frame.jpg",
+            "p2": "concept_c_light_frame.jpg",
+            "p3": "concept_b_cream_frame.jpg",
+            "p4": "concept_c_light_frame.jpg",
+            "p5": "concept_b_cream_frame.jpg",
+        },
+        "p3_vignette": "",
+        "snow_decor": False,
+        "head_top_margin": 134,
+        "model_obj_pos": "right top",
     },
 }
 
@@ -239,12 +237,12 @@ CASE_THEME_PREFIX = {
     "case1_": "THEME_A_EMERALD",
     "case4_": "THEME_A_EMERALD",
     "case7_": "THEME_A_EMERALD",
-    "case2_": "THEME_B_PINE",
-    "case5_": "THEME_B_PINE",
-    "case8_": "THEME_B_PINE",
-    "case3_": "THEME_C_EVERGREEN",
-    "case6_": "THEME_C_EVERGREEN",
-    "case9_": "THEME_C_EVERGREEN",
+    "case2_": "THEME_B_MAGAZINE",
+    "case5_": "THEME_B_MAGAZINE",
+    "case8_": "THEME_B_MAGAZINE",
+    "case3_": "THEME_C_HOLIDAY",
+    "case6_": "THEME_C_HOLIDAY",
+    "case9_": "THEME_C_HOLIDAY",
 }
 
 
@@ -271,6 +269,38 @@ SVGS = {
     "check": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="8.5 12.5 11 15 15.8 9.5"/></svg>',
     "gift": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>',
     "pin": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+}
+
+# 공고 2 전용(#103340 매거진): 아웃라인 1.8px 섬세 선형 SVG 아이콘 세트
+SVGS_OUTLINE = {
+    "spark": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.1 8.6 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.6 12 2"/></svg>',
+    "clock": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M12 14v3l2 1"/></svg>',
+    "shield": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9.5 12.2l1.8 1.8 3.6-3.8"/></svg>',
+    "award": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="5.5"/><polyline points="8.5 13.5 7 22 12 19.5 17 22 15.5 13.5"/></svg>',
+    "book": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5a2 2 0 0 1 2-2h7v18H4a2 2 0 0 1-2-2z"/><path d="M22 5a2 2 0 0 0-2-2h-7v18h7a2 2 0 0 0 2-2z"/></svg>',
+    "building": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><rect x="9.5" y="13" width="5" height="8"/></svg>',
+    "headset": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2" y="13" width="4" height="6" rx="2"/><rect x="18" y="13" width="4" height="6" rx="2"/><path d="M18 19c0 1.8-2.2 3-5 3h-1"/></svg>',
+    "users": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14.8c2.6.4 4.5 2 4.5 4.7"/></svg>',
+    "phone": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="10" y1="18.5" x2="14" y2="18.5"/></svg>',
+    "check": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15.5 16.5 9.5"/></svg>',
+    "gift": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="4" rx="1"/><rect x="5" y="13" width="14" height="8" rx="1"/><line x1="12" y1="9" x2="12" y2="21"/><path d="M12 9H8.2a2.2 2.2 0 1 1 0-4.4C10.8 4.6 12 9 12 9z"/><path d="M12 9h3.8a2.2 2.2 0 1 0 0-4.4C13.2 4.6 12 9 12 9z"/></svg>',
+    "pin": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-7.2 7-12.5a7 7 0 1 0-14 0C5 14.8 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+}
+
+# 공고 3 전용(#103341 홀리데이 레드×순백 카드뉴스): 56px 채움형 빅원형 내 굵은 솔리드 아이콘
+SVGS_FILLED_BIG = {
+    "spark": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5l2.8 6.4 6.7.8-4.9 4.7 1.3 6.8L12 17l-5.9 3.2 1.3-6.8-4.9-4.7 6.7-.8L12 1.5z"/></svg>',
+    "clock": '<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 4.5a1 1 0 1 1 2 0V12l3.8 2.2a1 1 0 1 1-1 1.73l-4.3-2.5A1 1 0 0 1 11 12.6V6.5z"/></svg>',
+    "shield": '<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2l8 3v6.5c0 5.3-3.5 9.8-8 11.5-4.5-1.7-8-6.2-8-11.5V5l8-3zm3.8 7.3a1 1 0 0 0-1.4-1.4L11 11.3 9.6 9.9a1 1 0 0 0-1.4 1.4l2.1 2.1a1 1 0 0 0 1.4 0l4.1-4.1z"/></svg>',
+    "award": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM7.6 15.6L6 22l6-2.4L18 22l-1.6-6.4a8.2 8.2 0 0 1-8.8 0z"/></svg>',
+    "book": '<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M5 2a2 2 0 0 0-2 2v15.5A2.5 2.5 0 0 0 5.5 22H19a1 1 0 0 0 1-1V4a2 2 0 0 0-2-2H5zm3 4h8a1 1 0 1 1 0 2H8a1 1 0 0 1 0-2zm0 4h8a1 1 0 1 1 0 2H8a1 1 0 0 1 0-2zM5.5 18H18v2H5.5a.5.5 0 0 1 0-1z"/></svg>',
+    "building": '<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M4 3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v19h-6v-4h-4v4H4V3zm4 3v2h2V6H8zm6 0v2h2V6h-2zm-6 4v2h2v-2H8zm6 0v2h2v-2h-2zm-6 4v2h2v-2H8zm6 0v2h2v-2h-2z"/></svg>',
+    "headset": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0-9 9v6a3 3 0 0 0 3 3h2v-7H5v-2a7 7 0 0 1 14 0v2h-3v7h2a3 3 0 0 0 3-3v-6a9 9 0 0 0-9-9z"/></svg>',
+    "users": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7-1a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3.3 3.1-6 7-6s7 2.7 7 6v1H2v-1zm15.5-5.6c2.6.5 4.5 2.4 4.5 4.8V21h-4v-1c0-2-.7-3.9-2-5.3.5-.1 1-.3 1.5-.3z"/></svg>',
+    "phone": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 2.2a2 2 0 0 1 2.4 1.3l.9 2.7a2 2 0 0 1-.5 2L8 9.6a14 14 0 0 0 6.4 6.4l1.4-1.4a2 2 0 0 1 2-.5l2.7.9a2 2 0 0 1 1.3 2.4l-.6 2.6a2 2 0 0 1-2.1 1.5C10.2 21 3 13.8 2.5 4.9a2 2 0 0 1 1.5-2.1l2.6-.6z"/></svg>',
+    "check": '<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.7 7.7a1 1 0 0 0-1.4-1.4L10.5 13l-1.8-1.8a1 1 0 1 0-1.4 1.4l2.5 2.5a1 1 0 0 0 1.4 0l5.5-5.4z"/></svg>',
+    "gift": '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 3A3 3 0 0 0 5.7 7H3v5h8V3.5C10.2 3.2 9.3 3 8.5 3zm7 0c-.8 0-1.7.2-2.5.5V12h8V7h-2.7A3 3 0 0 0 15.5 3zM4 14v7a1 1 0 0 0 1 1h6v-8H4zm9 0v8h6a1 1 0 0 0 1-1v-7h-7z"/></svg>',
+    "pin": '<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2a7.5 7.5 0 0 0-7.5 7.5c0 5.4 7.5 12.5 7.5 12.5s7.5-7.1 7.5-12.5A7.5 7.5 0 0 0 12 2zm0 10a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>',
 }
 
 
@@ -313,8 +343,8 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
     """
     24개 고유 포스터 JPEG(case1~9_p0 + case1~3_p1~p5)에 대한 3색 크리스마스 홍보 포스터 명세 생성.
     - THEME_A_EMERALD (#103339·텔레몬 #20003·case4·case7): 포레스트 에메랄드 × 샴페인 골드 (합격 기준본)
-    - THEME_B_PINE (#103340·case5·case8): 딥 파인 에메랄드 × 샴페인 골드
-    - THEME_C_EVERGREEN (#103341·case6·case9): 딥 에버그린 × 샴페인 골드
+    - THEME_B_MAGAZINE (#103340·case5·case8): 밝은 웜아이보리 매거진 × 딥 포레스트 그린 × 바우처·표(Table) · 아웃라인 원형 아이콘
+    - THEME_C_HOLIDAY (#103341·case6·case9): 홀리데이 딥 레드 × 순백 카드뉴스 × 16:9 중앙 포토카드 × 56px 채움형 빅원형 아이콘
     - 사람 모델: p0(첫 페이지 9종) 전용 / 상세 p1~p5 모델 0% · AI 가짜 오피스 사진 0%
     """
     contact = manifest.get("contact") or {}
@@ -359,7 +389,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case2_p0.jpg"] = {
         "file": "case2_p0.jpg",
-        "theme": "THEME_B_PINE",
+        "theme": "THEME_B_MAGAZINE",
         "template": "p0_promo_model",
         "asset": _theme_asset("case2_p0.jpg", "p0"),
         "badge_left": "라이나생명 OB채널 · 27년 1월 경력 위촉",
@@ -385,7 +415,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case3_p0.jpg"] = {
         "file": "case3_p0.jpg",
-        "theme": "THEME_C_EVERGREEN",
+        "theme": "THEME_C_HOLIDAY",
         "template": "p0_promo_model",
         "asset": _theme_asset("case3_p0.jpg", "p0"),
         "badge_left": "라이나원(직영) IMC센터 · 주 5일 자율",
@@ -437,7 +467,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case5_p0.jpg"] = {
         "file": "case5_p0.jpg",
-        "theme": "THEME_B_PINE",
+        "theme": "THEME_B_MAGAZINE",
         "template": "p0_promo_model",
         "asset": _theme_asset("case5_p0.jpg", "p0"),
         "badge_left": "라이나생명 OB채널 · 27년 1월 VIP 경력",
@@ -463,7 +493,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case6_p0.jpg"] = {
         "file": "case6_p0.jpg",
-        "theme": "THEME_C_EVERGREEN",
+        "theme": "THEME_C_HOLIDAY",
         "template": "p0_promo_model",
         "asset": _theme_asset("case6_p0.jpg", "p0"),
         "badge_left": "라이나원(직영) 광화문 · 주 5일 자율 영업",
@@ -515,7 +545,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case8_p0.jpg"] = {
         "file": "case8_p0.jpg",
-        "theme": "THEME_B_PINE",
+        "theme": "THEME_B_MAGAZINE",
         "template": "p0_promo_model",
         "asset": _theme_asset("case8_p0.jpg", "p0"),
         "badge_left": "27년 1월 위촉 특별 프로모션",
@@ -541,7 +571,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case9_p0.jpg"] = {
         "file": "case9_p0.jpg",
-        "theme": "THEME_C_EVERGREEN",
+        "theme": "THEME_C_HOLIDAY",
         "template": "p0_promo_model",
         "asset": _theme_asset("case9_p0.jpg", "p0"),
         "badge_left": "라이나원(직영) IMC센터 · DB 전액 지원",
@@ -671,10 +701,10 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
         "cta": cta_staff,
     }
 
-    # ── 그룹 2 상세 p1~p5 (THEME_B_PINE · 인물 0% · 대형 홍보 타이포 · 통일 라운드 프레임) ──────
+    # ── 그룹 2 상세 p1~p5 (THEME_B_MAGAZINE · 밝은 웜아이보리 매거진 · 바우처/표 · 아웃라인 원형 아이콘) ─
     specs["case2_p1.jpg"] = {
         "file": "case2_p1.jpg",
-        "theme": "THEME_B_PINE",
+        "theme": "THEME_B_MAGAZINE",
         "template": "p1_timeline",
         "asset": _theme_asset("case2_p1.jpg", "p1"),
         "badge_left": "라이나생명 OB채널 · 27년 1월 경력 위촉",
@@ -695,7 +725,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case2_p2.jpg"] = {
         "file": "case2_p2.jpg",
-        "theme": "THEME_B_PINE",
+        "theme": "THEME_B_MAGAZINE",
         "template": "p2_qna_frame",
         "asset": _theme_asset("case2_p2.jpg", "p2"),
         "badge_left": "라이나ONE · 경력 위촉 Q&A 팩트체크",
@@ -715,7 +745,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case2_p3.jpg"] = {
         "file": "case2_p3.jpg",
-        "theme": "THEME_B_PINE",
+        "theme": "THEME_B_MAGAZINE",
         "template": "p3_dark_bignum",
         "asset": _theme_asset("case2_p3.jpg", "p3"),
         "badge_left": "라이나ONE · 27년 1월 경력 특별 시책",
@@ -738,7 +768,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case2_p4.jpg"] = {
         "file": "case2_p4.jpg",
-        "theme": "THEME_B_PINE",
+        "theme": "THEME_B_MAGAZINE",
         "template": "p4_summary_frame",
         "asset": _theme_asset("case2_p4.jpg", "p4"),
         "badge_left": "라이나생명 · 27년 1월 경력 위촉 요약",
@@ -759,7 +789,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case2_p5.jpg"] = {
         "file": "case2_p5.jpg",
-        "theme": "THEME_B_PINE",
+        "theme": "THEME_B_MAGAZINE",
         "template": "p5_infra_frame",
         "asset": _theme_asset("case2_p5.jpg", "p5"),
         "badge_left": "광화문 라이나타워 7층 · 라이나ONE IMC센터",
@@ -777,10 +807,10 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
         "cta": cta_staff,
     }
 
-    # ── 그룹 3 상세 p1~p5 (THEME_C_EVERGREEN · 인물 0% · 대형 홍보 타이포 · 통일 라운드 프레임) ─
+    # ── 그룹 3 상세 p1~p5 (THEME_C_HOLIDAY · 홀리데이 레드×순백 카드뉴스 · 56px 채움형 빅원형 아이콘) ─
     specs["case3_p1.jpg"] = {
         "file": "case3_p1.jpg",
-        "theme": "THEME_C_EVERGREEN",
+        "theme": "THEME_C_HOLIDAY",
         "template": "p1_timeline",
         "asset": _theme_asset("case3_p1.jpg", "p1"),
         "badge_left": "27년 1월 라이나ONE 주 5일 자율 위촉",
@@ -801,7 +831,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case3_p2.jpg"] = {
         "file": "case3_p2.jpg",
-        "theme": "THEME_C_EVERGREEN",
+        "theme": "THEME_C_HOLIDAY",
         "template": "p2_qna_frame",
         "asset": _theme_asset("case3_p2.jpg", "p2"),
         "badge_left": "라이나ONE · 여유로운 자율 영업 Q&A",
@@ -821,7 +851,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case3_p3.jpg"] = {
         "file": "case3_p3.jpg",
-        "theme": "THEME_C_EVERGREEN",
+        "theme": "THEME_C_HOLIDAY",
         "template": "p3_dark_bignum",
         "asset": _theme_asset("case3_p3.jpg", "p3"),
         "badge_left": "이런 분께 딱 맞는 라이나ONE 위촉",
@@ -844,7 +874,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case3_p4.jpg"] = {
         "file": "case3_p4.jpg",
-        "theme": "THEME_C_EVERGREEN",
+        "theme": "THEME_C_HOLIDAY",
         "template": "p4_summary_frame",
         "asset": _theme_asset("case3_p4.jpg", "p4"),
         "badge_left": "27년 1월 라이나생명 리쿠르팅 요약",
@@ -865,7 +895,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case3_p5.jpg"] = {
         "file": "case3_p5.jpg",
-        "theme": "THEME_C_EVERGREEN",
+        "theme": "THEME_C_HOLIDAY",
         "template": "p5_infra_frame",
         "asset": _theme_asset("case3_p5.jpg", "p5"),
         "badge_left": "광화문 라이나타워 7층 · 라이나ONE IMC센터",
@@ -1087,22 +1117,703 @@ def _topbar_html(spec: Dict[str, Any], justify: str = "space-between") -> str:
     </div>"""
 
 
-def _bottom_dock_html(spec: Dict[str, Any]) -> str:
+def _bottom_dock_html(spec: Dict[str, Any], phone_svg: Optional[str] = None) -> str:
     lines_html = "".join(f"<p>{_esc(line)}</p>" for line in MANDATORY_FOOTER_LINES)
+    p_svg = phone_svg or SVGS['phone']
     return f"""
     <div class="bottom-dock">
       <div class="cta-bar">
-        {SVGS['phone']}
+        {p_svg}
         <span>{_esc(spec['cta'])}</span>
       </div>
       <div class="legal-footer">{lines_html}</div>
     </div>"""
 
 
+def _magazine_common_css(theme: Dict[str, Any]) -> str:
+    return Template("""
+@font-face {
+  font-family: 'NotoKR';
+  src: url('file:///C:/Windows/Fonts/NotoSansKR-VF.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 896px;
+  height: 1200px;
+  overflow: hidden;
+  background: #FAF7F0;
+  color: #0E2D22;
+  font-family: 'NotoKR', 'Malgun Gothic', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+.poster { position: relative; width: 896px; height: 1200px; overflow: hidden; background: #FAF7F0; display: flex; flex-direction: column; }
+.bg-photo { position: absolute; inset: 0; width: 896px; height: 1200px; object-fit: cover; object-position: center top; z-index: 0; }
+.scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(250,247,240,0.0) 0%, rgba(250,247,240,0.0) 20%, rgba(250,247,240,0.92) 33%, #FAF7F0 45%); }
+.layer { position: relative; z-index: 2; width: 100%; height: 100%; padding: 20px 28px 15px; display: flex; flex-direction: column; justify-content: space-between; }
+.mag-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 2px solid #134E3A; padding-bottom: 9px; }
+.mag-issue { display: inline-flex; align-items: center; gap: 7px; font-size: 16.5px; font-weight: 800; color: #134E3A; background: #FFFFFF; border: 1.5px solid #134E3A; border-radius: 999px; padding: 5px 15px; }
+.mag-issue svg { width: 16px; height: 16px; color: #134E3A; }
+.mag-notice { font-size: 15.5px; font-weight: 700; color: #134E3A; background: #FFFFFF; border: 1.5px solid #134E3A; border-radius: 999px; padding: 5px 14px; }
+.mag-voucher-strip { display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 2px dashed #A82435; border-radius: 12px; padding: 8px 14px; color: #0E2D22; font-size: 17px; font-weight: 800; }
+.mag-stub { background: #A82435; color: #FFFFFF; font-size: 13.5px; font-weight: 900; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.03em; flex-shrink: 0; }
+.mag-circle-ico { width: 42px; height: 42px; border-radius: 50%; border: 2px solid #134E3A; background: transparent; color: #134E3A; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.mag-circle-ico svg { width: 21px; height: 21px; }
+.num-pop { font-weight: 900; color: #134E3A; background: rgba(19,78,58,0.11); border-bottom: 2px solid #134E3A; border-radius: 3px; padding: 0 2px; }
+.bottom-dock { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+.cta-bar { width: 100%; height: 50px; border-radius: 12px; background: #134E3A; border: 2px solid #134E3A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 23px; font-weight: 900; letter-spacing: -0.3px; }
+.cta-bar svg { width: 22px; height: 22px; color: #FFFFFF; flex-shrink: 0; }
+.legal-footer { width: 100%; padding: 10px 16px; border-radius: 12px; background: #0E2D22; border: 1.5px solid #2C6E58; color: #FFFFFF; font-family: 'NotoKR', 'Malgun Gothic', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.28; letter-spacing: -0.55px; }
+.legal-footer p + p { margin-top: 2px; }
+""").substitute()
+
+
+def _render_magazine_html(spec: Dict[str, Any], theme: Dict[str, Any]) -> str:
+    tpl = spec["template"]
+    asset_uri = _asset_uri(spec["asset"])
+    css = _magazine_common_css(theme)
+    notice_val = str(spec.get("notice_no", "") or "").strip()
+    notice_html = f'<div class="mag-notice">공고번호 : {_esc(notice_val)}</div>' if notice_val else '<div class="mag-issue" style="border-style:dashed; background:rgba(255,255,255,0.94);">LINA ONE · 2027.01</div>'
+    top_html = f"""
+    <div class="mag-top">
+      <div class="mag-issue">{SVGS_OUTLINE['award']}<span>{_esc(spec['badge_left'])}</span></div>
+      {notice_html}
+    </div>"""
+    dock_html = _bottom_dock_html(spec, phone_svg=SVGS_OUTLINE['phone'])
+
+    if tpl == "p0_promo_model":
+        mega_px = min(72, int(spec.get("mega_px", 72)))
+        kpis = spec.get("kpi_badges", [])
+        vouchers_html = "".join(
+            f'<div class="mk-box"><span class="mk-l">{_esc(k["label"])}</span><strong class="mk-v">{_esc(k["value"])}</strong></div>'
+            for k in kpis[:2]
+        )
+        col3_html = "".join(
+            f"""<div class="mc-card">
+              <div class="mc-head">
+                <div class="mag-circle-ico">{SVGS_OUTLINE.get(c.get('icon','check'), SVGS_OUTLINE['check'])}</div>
+                <span class="mc-no">NO.{_esc(c['pill'])}</span>
+              </div>
+              <strong class="mc-title">{_esc(c['badge'])}</strong>
+              <div class="mc-rule"></div>
+              <p class="mc-txt">{_pop_numbers_html(c['text'])}</p>
+            </div>"""
+            for c in spec["cards"][:3]
+        )
+        c4 = spec["cards"][3] if len(spec["cards"]) > 3 else None
+        c4_html = (
+            f"""<div class="mc4-row">
+              <div class="mag-circle-ico" style="width:36px; height:36px;">{SVGS_OUTLINE.get(c4.get('icon','gift'), SVGS_OUTLINE['gift'])}</div>
+              <div class="mc4-tag">{_esc(c4['pill'])} · {_esc(c4['badge'])}</div>
+              <p>{_pop_numbers_html(c4['text'])}</p>
+            </div>"""
+            if c4
+            else ""
+        )
+        hl_box = spec.get("highlight_box", "")
+        extra_css = f"""
+        .bg-p0-photo {{ position: absolute; inset: 0; width: 896px; height: 1200px; object-fit: cover; object-position: left top; z-index: 0; }}
+        .hero-right-wrap {{ display: flex; justify-content: flex-end; margin-top: 72px; }}
+        .right-editorial {{ width: 486px; display: flex; flex-direction: column; justify-content: center; background: rgba(255,255,255,0.95); border: 2px solid #134E3A; border-radius: 20px; padding: 15px 16px; box-shadow: 0 8px 22px rgba(19,78,58,0.08); }}
+        .mag-kicker {{ display: inline-block; align-self: flex-start; background: #A82435; color: #FFFFFF; font-size: 15.5px; font-weight: 800; padding: 5px 14px; border-radius: 999px; margin-bottom: 8px; }}
+        .mag-eyebrow {{ font-size: 27px; font-weight: 900; line-height: 1.15; letter-spacing: -0.04em; color: #0E2D22; }}
+        .mag-mega {{ display: block; font-size: {mega_px}px; font-weight: 900; line-height: 1.02; letter-spacing: -0.045em; color: #134E3A; margin-top: 3px; white-space: nowrap; }}
+        .mag-sub {{ margin-top: 8px; font-size: 14.2px; font-weight: 600; color: #364B41; line-height: 1.36; }}
+        .mk-row {{ display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }}
+        .mk-box {{ background: #FAF7F0; border: 2px dashed #134E3A; border-radius: 12px; padding: 7px 8px; text-align: center; }}
+        .mk-l {{ display: block; font-size: 12px; font-weight: 700; color: #4A6358; margin-bottom: 2px; white-space: nowrap; }}
+        .mk-v {{ font-size: 20px; font-weight: 900; color: #134E3A; letter-spacing: -0.03em; white-space: nowrap; }}
+        .mc-mid {{ display: flex; flex-direction: column; gap: 10px; margin-top: auto; margin-bottom: 10px; }}
+        .mc-grid3 {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }}
+        .mc-card {{ background: #FFFFFF; border: 1.8px solid #134E3A; border-top: 5px solid #134E3A; border-radius: 14px; padding: 14px 13px; display: flex; flex-direction: column; }}
+        .mc-head {{ display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }}
+        .mc-no {{ font-size: 13px; font-weight: 900; color: #A82435; border: 1.5px dashed #A82435; border-radius: 999px; padding: 2px 8px; }}
+        .mc-title {{ font-size: 16px; font-weight: 900; color: #0E2D22; letter-spacing: -0.03em; line-height: 1.24; }}
+        .mc-rule {{ border-top: 1.5px dashed #C7D4CD; margin: 6px 0; }}
+        .mc-txt {{ font-size: 14px; font-weight: 600; color: #263830; line-height: 1.36; }}
+        .mc4-row {{ display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 2px dashed #134E3A; border-radius: 12px; padding: 7px 13px; }}
+        .mc4-tag {{ font-size: 14.5px; font-weight: 900; color: #134E3A; white-space: nowrap; flex-shrink: 0; }}
+        .mc4-row p {{ font-size: 14px; font-weight: 600; color: #263830; line-height: 1.32; }}
+        .mag-hl-line {{ background: #EFEAE0; border: 1.5px solid #134E3A; color: #0E2D22; border-radius: 10px; padding: 7px 14px; text-align: center; font-size: 15.5px; font-weight: 800; }}
+        """
+        body = f"""
+        <div class="poster">
+          <img class="bg-p0-photo" src="{_esc(asset_uri)}" alt="">
+          <div class="layer">
+            {top_html}
+            <div class="hero-right-wrap">
+              <div class="right-editorial">
+                <div class="mag-kicker">{_esc(spec['kicker'])}</div>
+                <h1><span class="mag-eyebrow">{_esc(spec['hero_lines'][0])}</span><span class="mag-mega">{_esc(spec['hero_lines'][1])}</span></h1>
+                <p class="mag-sub">{_esc(spec['sub_line'])}</p>
+                <div class="mk-row">{vouchers_html}</div>
+              </div>
+            </div>
+            <div class="mc-mid">
+              <div class="mag-voucher-strip"><span class="mag-stub">COUPON</span><span>{_esc(spec['banner_strip'])}</span></div>
+              <div class="mc-grid3">{col3_html}</div>
+              {c4_html}
+              {f'<div class="mag-hl-line">{_esc(hl_box)}</div>' if hl_box else ''}
+            </div>
+            {dock_html}
+          </div>
+        </div>"""
+
+    elif tpl in ("p1_timeline", "p4_summary_frame"):
+        rows_html = ""
+        for idx, c in enumerate(spec["cards"][:4], 1):
+            ico_svg = SVGS_OUTLINE.get(c.get("icon", "check"), SVGS_OUTLINE["check"])
+            sub_lbl = c.get("pill") or f"0{idx}"
+            big_v = c.get("big") or c.get("badge")
+            detail_v = c.get("text") or ""
+            title_cell = f"{sub_lbl}" if tpl == "p1_timeline" else f"{sub_lbl}. {c['badge']}"
+            rows_html += f"""
+            <tr>
+              <td class="td-step">
+                <div class="td-step-wrap">
+                  <div class="mag-circle-ico">{ico_svg}</div>
+                  <div><strong>{_esc(title_cell)}</strong></div>
+                </div>
+              </td>
+              <td class="td-val">{_esc(big_v)}</td>
+              <td class="td-desc">{_pop_numbers_html(detail_v)}</td>
+            </tr>"""
+        hl_box = spec.get("highlight_box", "")
+        col1_hdr = "단계 구분" if tpl == "p1_timeline" else "항목 구분"
+        extra_css = f"""
+        .mag-head-card {{ margin-top: {theme['head_top_margin']}px; background: #FFFFFF; border: 2px solid #134E3A; border-top: 6px solid #134E3A; border-radius: 14px; padding: 12px 20px; text-align: center; }}
+        .mag-h-tag {{ display: inline-block; background: #A82435; color: #FFFFFF; font-size: 15.5px; font-weight: 800; padding: 4px 14px; border-radius: 999px; margin-bottom: 5px; }}
+        .mag-h-title {{ font-size: 44px; font-weight: 900; line-height: 1.12; letter-spacing: -0.04em; color: #0E2D22; }}
+        .mag-h-sub {{ font-size: 16px; font-weight: 600; color: #4A6358; margin-top: 4px; }}
+        .mag-table-wrap {{ flex: 1; display: flex; align-items: stretch; margin: 9px 0; background: #FFFFFF; border: 2px solid #134E3A; border-radius: 14px; overflow: hidden; }}
+        .mag-tbl {{ width: 100%; height: 100%; border-collapse: collapse; table-layout: fixed; }}
+        .mag-tbl thead th {{ background: #134E3A; color: #FFFFFF; font-size: 16.5px; font-weight: 900; padding: 11px 14px; text-align: left; border-right: 1px solid #2C6E58; }}
+        .mag-tbl thead th:last-child {{ border-right: none; }}
+        .mag-tbl tbody tr {{ border-top: 1.5px dashed #B5C8BE; }}
+        .mag-tbl tbody tr:nth-child(even) {{ background: #FAF7F0; }}
+        .td-step {{ width: 225px; padding: 10px 14px; vertical-align: middle; border-right: 1.5px solid #DCE5E0; }}
+        .td-step-wrap {{ display: flex; align-items: center; gap: 10px; }}
+        .td-step strong {{ font-size: 17px; font-weight: 900; color: #0E2D22; line-height: 1.24; letter-spacing: -0.03em; }}
+        .td-val {{ width: 175px; padding: 10px 12px; vertical-align: middle; text-align: center; font-size: 27px; font-weight: 900; color: #134E3A; letter-spacing: -0.04em; border-right: 1.5px solid #DCE5E0; white-space: nowrap; }}
+        .td-desc {{ padding: 10px 16px; vertical-align: middle; font-size: 16px; font-weight: 600; color: #263830; line-height: 1.36; }}
+        .mag-hl-bar {{ background: #FFFFFF; border: 2px dashed #134E3A; color: #134E3A; border-radius: 12px; padding: 9px 16px; text-align: center; font-size: 17.5px; font-weight: 800; margin-bottom: 8px; }}
+        """
+        body = f"""
+        <div class="poster">
+          <img class="bg-photo" src="{_esc(asset_uri)}" alt="">
+          <div class="scrim"></div>
+          <div class="layer">
+            {top_html}
+            <div class="mag-head-card">
+              <div class="mag-h-tag">{_esc(spec['kicker'])}</div>
+              <h1 class="mag-h-title">{_esc(spec['hero_lines'][0])}<br>{_esc(spec['hero_lines'][1])}</h1>
+              <p class="mag-h-sub">{_esc(spec['sub_line'])}</p>
+            </div>
+            <div class="mag-voucher-strip" style="margin-top:8px;"><span class="mag-stub">GUIDE</span><span>{_esc(spec['banner_strip'])}</span></div>
+            <div class="mag-table-wrap">
+              <table class="mag-tbl">
+                <thead><tr><th style="width:225px;">{col1_hdr}</th><th style="width:175px; text-align:center;">핵심 혜택</th><th>세부 지급 · 운영 기준</th></tr></thead>
+                <tbody>{rows_html}</tbody>
+              </table>
+            </div>
+            {f'<div class="mag-hl-bar">{_esc(hl_box)}</div>' if hl_box else ''}
+            {dock_html}
+          </div>
+        </div>"""
+
+    elif tpl == "p2_qna_frame":
+        qa_html = ""
+        for idx, c in enumerate(spec["cards"][:3], 1):
+            q_txt = str(c["badge"]).lstrip("Q123. ").strip()
+            a_txt = str(c["text"]).lstrip("A. ").strip()
+            rstat = str(c.get("big", "") or "").strip()
+            qa_html += f"""
+            <div class="mv-qa-card">
+              <div class="mv-left">
+                <div class="mv-q-row">
+                  <div class="mag-circle-ico" style="width:38px; height:38px; font-weight:900; font-size:15px;">Q{idx}</div>
+                  <strong>{_esc(q_txt)}</strong>
+                </div>
+                <div class="mv-a-row">
+                  <div class="mag-circle-ico" style="width:30px; height:30px; border-color:#A82435; color:#A82435; font-weight:900; font-size:14px;">A</div>
+                  <p>{_pop_numbers_html(a_txt)}</p>
+                </div>
+              </div>
+              <div class="mv-stub">
+                <span>FACT 0{idx}</span>
+                <strong>{_esc(rstat)}</strong>
+              </div>
+            </div>"""
+        hl_box = spec.get("highlight_box", "")
+        extra_css = f"""
+        .mag-head-card {{ margin-top: {theme['head_top_margin']}px; background: #FFFFFF; border: 2px solid #134E3A; border-top: 6px solid #134E3A; border-radius: 14px; padding: 12px 20px; text-align: center; }}
+        .mag-h-tag {{ display: inline-block; background: #A82435; color: #FFFFFF; font-size: 15.5px; font-weight: 800; padding: 4px 14px; border-radius: 999px; margin-bottom: 5px; }}
+        .mag-h-title {{ font-size: 44px; font-weight: 900; line-height: 1.12; letter-spacing: -0.04em; color: #0E2D22; }}
+        .mag-h-sub {{ font-size: 16px; font-weight: 600; color: #4A6358; margin-top: 4px; }}
+        .mv-wrap {{ display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: space-between; margin: 9px 0; }}
+        .mv-qa-card {{ flex: 1; display: flex; align-items: stretch; background: #FFFFFF; border: 2px solid #134E3A; border-radius: 14px; overflow: hidden; }}
+        .mv-left {{ flex: 1; padding: 12px 16px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }}
+        .mv-q-row {{ display: flex; align-items: center; gap: 10px; }}
+        .mv-q-row strong {{ font-size: 19px; font-weight: 900; color: #0E2D22; letter-spacing: -0.03em; line-height: 1.24; }}
+        .mv-a-row {{ display: flex; align-items: flex-start; gap: 10px; padding-left: 4px; }}
+        .mv-a-row p {{ font-size: 16px; font-weight: 600; color: #263830; line-height: 1.36; }}
+        .mv-stub {{ width: 198px; border-left: 2px dashed #134E3A; background: #FAF7F0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; text-align: center; flex-shrink: 0; }}
+        .mv-stub span {{ font-size: 12.5px; font-weight: 800; color: #A82435; letter-spacing: 0.04em; margin-bottom: 4px; }}
+        .mv-stub strong {{ font-size: 28px; font-weight: 900; color: #134E3A; letter-spacing: -0.04em; white-space: nowrap; }}
+        .mag-hl-bar {{ background: #FFFFFF; border: 2px dashed #134E3A; color: #134E3A; border-radius: 12px; padding: 9px 16px; text-align: center; font-size: 17px; font-weight: 800; margin-bottom: 8px; }}
+        """
+        body = f"""
+        <div class="poster">
+          <img class="bg-photo" src="{_esc(asset_uri)}" alt="">
+          <div class="scrim"></div>
+          <div class="layer">
+            {top_html}
+            <div class="mag-head-card">
+              <div class="mag-h-tag">{_esc(spec['kicker'])}</div>
+              <h1 class="mag-h-title">{_esc(spec['hero_lines'][0])}<br>{_esc(spec['hero_lines'][1])}</h1>
+              <p class="mag-h-sub">{_esc(spec['sub_line'])}</p>
+            </div>
+            <div class="mag-voucher-strip" style="margin-top:8px;"><span class="mag-stub">FACT CHECK</span><span>{_esc(spec['banner_strip'])}</span></div>
+            <div class="mv-wrap">{qa_html}</div>
+            {f'<div class="mag-hl-bar">{_esc(hl_box)}</div>' if hl_box else ''}
+            {dock_html}
+          </div>
+        </div>"""
+
+    elif tpl == "p3_dark_bignum":
+        bns = spec.get("big_numbers", [])
+        bn_html = ""
+        for b in bns[:1]:
+            bn_px = min(98, int(b.get("px", 98)))
+            bn_tag = str(b.get("tag", "") or "").strip()
+            bn_html += f"""
+            <div class="mag-coupon-hero">
+              <div class="mc-top-lbl">VOUCHER · {_esc(bn_tag)}</div>
+              <strong class="mc-mega-green" style="font-size:{bn_px}px;">{_esc(b['num'])}</strong>
+              <span class="mc-mega-sub">{_esc(b['sub'])}</span>
+            </div>"""
+        cards = spec["cards"][:4]
+        def _cell_html(c: Dict[str, Any]) -> str:
+            ico = SVGS_OUTLINE.get(c.get("icon", "award"), SVGS_OUTLINE["award"])
+            return f"""
+            <td class="p3-td">
+              <div class="p3-cell-top">
+                <div class="mag-circle-ico">{ico}</div>
+                <span>{_esc(c['badge'])}</span>
+              </div>
+              <div class="p3-cell-big">{_esc(c['big'])}</div>
+              <p class="p3-cell-sub">{_pop_numbers_html(c['sub'])}</p>
+            </td>"""
+        t_rows = f"<tr>{_cell_html(cards[0])}{_cell_html(cards[1])}</tr><tr>{_cell_html(cards[2])}{_cell_html(cards[3])}</tr>"
+        extra_css = f"""
+        .mag-head-card {{ margin-top: {theme['head_top_margin']}px; background: #FFFFFF; border: 2px solid #134E3A; border-top: 6px solid #134E3A; border-radius: 14px; padding: 11px 18px; text-align: center; }}
+        .mag-h-tag {{ display: inline-block; background: #A82435; color: #FFFFFF; font-size: 15px; font-weight: 800; padding: 4px 14px; border-radius: 999px; margin-bottom: 4px; }}
+        .mag-h-title {{ font-size: 38px; font-weight: 900; line-height: 1.12; letter-spacing: -0.04em; color: #0E2D22; }}
+        .mag-h-sub {{ font-size: 15.5px; font-weight: 600; color: #4A6358; margin-top: 3px; }}
+        .mag-coupon-hero {{ margin: 9px 0; background: #FFFFFF; border: 2.5px dashed #134E3A; border-radius: 16px; padding: 14px 20px; text-align: center; }}
+        .mc-top-lbl {{ display: inline-block; background: #A82435; color: #FFFFFF; font-size: 15px; font-weight: 800; padding: 4px 14px; border-radius: 999px; margin-bottom: 4px; }}
+        .mc-mega-green {{ display: block; font-weight: 900; letter-spacing: -0.045em; line-height: 1.02; color: #134E3A; white-space: nowrap; }}
+        .mc-mega-sub {{ display: block; margin-top: 6px; font-size: 17px; font-weight: 800; color: #0E2D22; }}
+        .p3-tbl-box {{ flex: 1; display: flex; margin: 9px 0; background: #FFFFFF; border: 2px solid #134E3A; border-radius: 14px; overflow: hidden; }}
+        .p3-tbl {{ width: 100%; height: 100%; border-collapse: collapse; table-layout: fixed; }}
+        .p3-td {{ width: 50%; padding: 12px 16px; vertical-align: middle; border: 1px dashed #B5C8BE; }}
+        .p3-cell-top {{ display: flex; align-items: center; gap: 9px; margin-bottom: 4px; }}
+        .p3-cell-top span {{ font-size: 16px; font-weight: 800; color: #4A6358; }}
+        .p3-cell-big {{ font-size: 36px; font-weight: 900; letter-spacing: -0.04em; color: #134E3A; line-height: 1.08; white-space: nowrap; }}
+        .p3-cell-sub {{ font-size: 15px; font-weight: 600; color: #263830; margin-top: 3px; line-height: 1.32; }}
+        """
+        body = f"""
+        <div class="poster">
+          <img class="bg-photo" src="{_esc(asset_uri)}" alt="">
+          <div class="scrim"></div>
+          <div class="layer">
+            {top_html}
+            <div class="mag-head-card">
+              <div class="mag-h-tag">{_esc(spec['kicker'])}</div>
+              <h1 class="mag-h-title">{_esc(spec['hero_lines'][0])} · {_esc(spec['hero_lines'][1])}</h1>
+              <p class="mag-h-sub">{_esc(spec['sub_line'])}</p>
+            </div>
+            {bn_html}
+            <div class="mag-voucher-strip"><span class="mag-stub">BENEFIT</span><span>{_esc(spec['banner_strip'])}</span></div>
+            <div class="p3-tbl-box"><table class="p3-tbl"><tbody>{t_rows}</tbody></table></div>
+            {dock_html}
+          </div>
+        </div>"""
+
+    elif tpl == "p5_infra_frame":
+        cols_html = ""
+        for idx, c in enumerate(spec["cards"][:3], 1):
+            ico = SVGS_OUTLINE.get(c.get("icon", "building"), SVGS_OUTLINE["building"])
+            stat_txt = str(c.get("big", "") or "").strip()
+            cols_html += f"""
+            <div class="p5-col-card">
+              <div class="p5-col-top">
+                <span class="p5-col-no">PART 0{idx}</span>
+                <div class="mag-circle-ico" style="width:52px; height:52px;">{ico}</div>
+              </div>
+              <strong class="p5-col-title">{_esc(c['badge'])}</strong>
+              {f'<div class="p5-col-stat">{_esc(stat_txt)}</div>' if stat_txt else ''}
+              <div class="p5-col-dash"></div>
+              <p class="p5-col-txt">{_pop_numbers_html(c['text'])}</p>
+            </div>"""
+        loc_bar = spec.get("location_bar", "") or spec.get("sub_line", "")
+        extra_css = f"""
+        .mag-head-card {{ margin-top: {theme['head_top_margin']}px; background: #FFFFFF; border: 2px solid #134E3A; border-top: 6px solid #134E3A; border-radius: 14px; padding: 12px 20px; text-align: center; }}
+        .mag-h-tag {{ display: inline-block; background: #A82435; color: #FFFFFF; font-size: 15.5px; font-weight: 800; padding: 4px 14px; border-radius: 999px; margin-bottom: 5px; }}
+        .mag-h-title {{ font-size: 44px; font-weight: 900; line-height: 1.12; letter-spacing: -0.04em; color: #0E2D22; }}
+        .mag-h-sub {{ font-size: 15.5px; font-weight: 600; color: #4A6358; margin-top: 4px; }}
+        .p5-grid3 {{ flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 10px 0; }}
+        .p5-col-card {{ background: #FFFFFF; border: 2px solid #134E3A; border-top: 6px solid #134E3A; border-radius: 14px; padding: 16px 14px; display: flex; flex-direction: column; align-items: center; text-align: center; }}
+        .p5-col-top {{ display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 10px; }}
+        .p5-col-no {{ font-size: 12.5px; font-weight: 900; color: #A82435; border: 1.5px dashed #A82435; border-radius: 999px; padding: 2px 10px; }}
+        .p5-col-title {{ font-size: 19px; font-weight: 900; color: #0E2D22; letter-spacing: -0.03em; line-height: 1.25; }}
+        .p5-col-stat {{ margin-top: 8px; background: #FAF7F0; border: 1.5px solid #134E3A; color: #134E3A; font-size: 24px; font-weight: 900; padding: 5px 14px; border-radius: 999px; white-space: nowrap; }}
+        .p5-col-dash {{ width: 100%; border-top: 1.5px dashed #C7D4CD; margin: 12px 0; }}
+        .p5-col-txt {{ font-size: 15.5px; font-weight: 600; color: #263830; line-height: 1.42; }}
+        .mag-loc-voucher {{ display: flex; align-items: center; justify-content: center; gap: 8px; background: #FFFFFF; border: 2px dashed #134E3A; color: #0E2D22; border-radius: 12px; padding: 9px 16px; font-size: 16.5px; font-weight: 800; margin-bottom: 8px; }}
+        .mag-loc-voucher svg {{ width: 19px; height: 19px; color: #A82435; flex-shrink: 0; }}
+        """
+        body = f"""
+        <div class="poster">
+          <img class="bg-photo" src="{_esc(asset_uri)}" alt="">
+          <div class="scrim"></div>
+          <div class="layer">
+            {top_html}
+            <div class="mag-head-card">
+              <div class="mag-h-tag">{_esc(spec['kicker'])}</div>
+              <h1 class="mag-h-title">{_esc(spec['hero_lines'][0])}<br>{_esc(spec['hero_lines'][1])}</h1>
+              <p class="mag-h-sub">{_esc(spec['sub_line'])}</p>
+            </div>
+            <div class="mag-voucher-strip" style="margin-top:8px;"><span class="mag-stub">SUPPORT</span><span>{_esc(spec['banner_strip'])}</span></div>
+            <div class="p5-grid3">{cols_html}</div>
+            {f'<div class="mag-loc-voucher">{SVGS_OUTLINE["pin"]}<span>{_esc(loc_bar)}</span></div>' if loc_bar else ''}
+            {dock_html}
+          </div>
+        </div>"""
+    else:
+        raise ValueError(f"알 수 없는 매거진 템플릿: {tpl}")
+
+    return f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+{css}
+{extra_css}
+</style>
+</head>
+<body>
+{body}
+</body>
+</html>"""
+
+
+def _holiday_common_css(theme: Dict[str, Any]) -> str:
+    return Template("""
+@font-face {
+  font-family: 'NotoKR';
+  src: url('file:///C:/Windows/Fonts/NotoSansKR-VF.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 896px;
+  height: 1200px;
+  overflow: hidden;
+  background: #F6F7F8;
+  color: #181B20;
+  font-family: 'NotoKR', 'Malgun Gothic', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+.poster { position: relative; width: 896px; height: 1200px; overflow: hidden; background: #F6F7F8; display: flex; flex-direction: column; }
+.bg-photo { position: absolute; inset: 0; width: 896px; height: 1200px; object-fit: cover; object-position: center top; z-index: 0; }
+.scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(246,247,248,0.0) 0%, rgba(246,247,248,0.0) 19%, rgba(246,247,248,0.92) 32%, #F6F7F8 44%); }
+.layer { position: relative; z-index: 2; width: 100%; height: 100%; padding: 18px 26px 14px; display: flex; flex-direction: column; justify-content: space-between; }
+.hd-top { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.hd-badge-green { display: inline-flex; align-items: center; gap: 7px; background: #14533C; color: #FFFFFF; border-radius: 999px; padding: 7px 18px; font-size: 16.5px; font-weight: 800; }
+.hd-badge-green svg { width: 16px; height: 16px; color: #FFFFFF; }
+.hd-notice { background: #FFFFFF; border: 1.5px solid #9B1B30; color: #9B1B30; border-radius: 999px; padding: 6px 14px; font-size: 15.5px; font-weight: 800; }
+.hd-edu-bar { background: #14533C; color: #FFFFFF; border-radius: 14px; padding: 9px 16px; text-align: center; font-size: 17px; font-weight: 800; }
+.hd-big-ico { width: 56px; height: 56px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #FFFFFF; flex-shrink: 0; }
+.hd-big-ico svg { width: 28px; height: 28px; color: #FFFFFF; }
+.hd-num-sticker { width: 32px; height: 32px; border-radius: 50%; background: #14533C; color: #FFFFFF; font-size: 13.5px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.num-pop { font-weight: 900; color: #9B1B30; background: rgba(155,27,48,0.10); border-radius: 4px; padding: 0 2px; }
+.bottom-dock { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+.cta-bar { width: 100%; height: 50px; border-radius: 16px; background: #9B1B30; border: 2px solid #9B1B30; color: #FFFFFF; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 23px; font-weight: 900; letter-spacing: -0.3px; }
+.cta-bar svg { width: 22px; height: 22px; color: #FFFFFF; flex-shrink: 0; }
+.legal-footer { width: 100%; padding: 10px 16px; border-radius: 16px; background: #181B20; border: 1.5px solid #9B1B30; color: #FFFFFF; font-family: 'NotoKR', 'Malgun Gothic', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.28; letter-spacing: -0.55px; }
+.legal-footer p + p { margin-top: 2px; }
+""").substitute()
+
+
+def _render_holiday_html(spec: Dict[str, Any], theme: Dict[str, Any]) -> str:
+    tpl = spec["template"]
+    asset_uri = _asset_uri(spec["asset"])
+    css = _holiday_common_css(theme)
+    notice_val = str(spec.get("notice_no", "") or "").strip()
+    notice_html = f'<div class="hd-notice">공고번호 : {_esc(notice_val)}</div>' if notice_val else ""
+    eff_j = "space-between" if notice_val else "center"
+    top_html = f"""
+    <div class="hd-top" style="justify-content:{eff_j};">
+      <div class="hd-badge-green">{SVGS_FILLED_BIG['spark']}<span>{_esc(spec['badge_left'])}</span></div>
+      {notice_html}
+    </div>"""
+    dock_html = _bottom_dock_html(spec, phone_svg=SVGS_FILLED_BIG['phone'])
+
+    if tpl == "p0_promo_model":
+        mega_px = min(74, int(spec.get("mega_px", 74)))
+        kpis = spec.get("kpi_badges", [])
+        kpi_line = "  |  ".join(f"{k['label']}: {k['value']}" for k in kpis[:2])
+        c4 = spec["cards"][3] if len(spec["cards"]) > 3 else None
+        chk_items = [
+            f"{c4['badge']} — {c4['text']}" if c4 else "",
+            kpi_line,
+            spec.get("highlight_box", ""),
+        ]
+        chk_html = "".join(
+            f'<div class="hd-chk-row"><span class="hd-chk-dot">{SVGS_FILLED_BIG["check"]}</span><span class="hd-chk-txt">{_pop_numbers_html(txt)}</span></div>'
+            for txt in chk_items if txt
+        )
+        cards3_html = ""
+        for idx, c in enumerate(spec["cards"][:3], 1):
+            ico_bg = "#9B1B30" if idx % 2 == 1 else "#14533C"
+            stk_bg = "#14533C" if idx % 2 == 1 else "#9B1B30"
+            ico = SVGS_FILLED_BIG.get(c.get("icon", "check"), SVGS_FILLED_BIG["check"])
+            cards3_html += f"""
+            <div class="hd-col3-card">
+              <div class="hd-num-sticker" style="position:absolute; top:10px; left:10px; background:{stk_bg};">0{idx}</div>
+              <div class="hd-big-ico" style="background:{ico_bg}; margin-bottom:7px;">{ico}</div>
+              <strong class="hd-c3-title">{_esc(c['badge'])}</strong>
+              <p class="hd-c3-txt">{_pop_numbers_html(c['text'])}</p>
+            </div>"""
+        extra_css = f"""
+        .hd-p0-layer {{ position: relative; z-index: 2; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }}
+        .hd-red-top {{ background: #9B1B30; color: #FFFFFF; padding: 14px 26px 16px; border-radius: 0 0 26px 26px; text-align: center; }}
+        .hd-r-pill {{ display: inline-block; background: #14533C; color: #FFFFFF; font-size: 15.5px; font-weight: 800; padding: 4px 15px; border-radius: 999px; margin: 7px 0 4px; }}
+        .hd-r-eye {{ display: block; font-size: 27px; font-weight: 900; line-height: 1.15; letter-spacing: -0.03em; color: #FFFFFF; }}
+        .hd-r-mega {{ display: block; font-size: {mega_px}px; font-weight: 900; line-height: 1.02; letter-spacing: -0.04em; color: #FFFFFF; white-space: nowrap; }}
+        .hd-r-sub {{ font-size: 15px; font-weight: 600; color: #F9E5E8; margin-top: 4px; }}
+        .hd-p0-body {{ flex: 1; padding: 10px 26px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 9px; }}
+        .hd-center-card {{ background: #FFFFFF; border-radius: 22px; border: 2px solid #E2E6EA; padding: 12px 14px; box-shadow: 0 8px 22px rgba(0,0,0,0.06); display: flex; flex-direction: column; gap: 9px; }}
+        .hd-photo-16x9 {{ position: relative; width: 534px; height: 300px; margin: 0 auto; border-radius: 16px; overflow: hidden; border: 2px solid #9B1B30; background: #FAF0ED; flex-shrink: 0; }}
+        .hd-photo-16x9 img {{ width: 100%; height: 100%; object-fit: cover; object-position: {theme['model_obj_pos']}; display: block; }}
+        .hd-photo-cap {{ position: absolute; left: 16px; top: 50%; transform: translateY(-50%); max-width: 214px; display: flex; flex-direction: column; gap: 6px; }}
+        .hd-photo-pill {{ display: inline-block; align-self: flex-start; background: #9B1B30; color: #FFFFFF; font-size: 13px; font-weight: 900; padding: 4px 11px; border-radius: 999px; }}
+        .hd-photo-txt {{ font-size: 19px; font-weight: 900; line-height: 1.2; letter-spacing: -0.03em; color: #181B20; }}
+        .hd-photo-sub {{ font-size: 12.2px; font-weight: 800; color: #14533C; letter-spacing: -0.04em; white-space: nowrap; }}
+        .hd-chk-list {{ display: flex; flex-direction: column; gap: 5px; border-top: 1.5px solid #ECEFF2; padding-top: 8px; }}
+        .hd-chk-row {{ display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 700; color: #181B20; line-height: 1.3; }}
+        .hd-chk-dot {{ width: 20px; height: 20px; color: #14533C; flex-shrink: 0; display: inline-flex; }}
+        .hd-chk-dot svg {{ width: 20px; height: 20px; }}
+        .hd-grid3 {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; flex: 1; }}
+        .hd-col3-card {{ position: relative; background: #FFFFFF; border: 1.8px solid #E2E6EA; border-radius: 20px; padding: 14px 11px 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 6px 16px rgba(0,0,0,0.04); }}
+        .hd-c3-title {{ font-size: 16.5px; font-weight: 900; color: #181B20; margin-bottom: 5px; letter-spacing: -0.03em; }}
+        .hd-c3-txt {{ font-size: 13.8px; font-weight: 600; color: #3A4048; line-height: 1.34; }}
+        """
+        b_pill = _esc(kpis[0]["label"]) if kpis else _esc(spec["kicker"])
+        b_val = _esc(kpis[0]["value"]) if kpis else _esc(spec["hero_lines"][1])
+        b_sub = _esc(f"{kpis[1]['label']} · {kpis[1]['value']}") if len(kpis) > 1 else ""
+        body = f"""
+        <div class="poster">
+          <div class="hd-p0-layer">
+            <div class="hd-red-top">
+              {top_html}
+              <div class="hd-r-pill">{_esc(spec['kicker'])}</div>
+              <h1><span class="hd-r-eye">{_esc(spec['hero_lines'][0])}</span><span class="hd-r-mega">{_esc(spec['hero_lines'][1])}</span></h1>
+              <p class="hd-r-sub">{_esc(spec['sub_line'])}</p>
+            </div>
+            <div class="hd-p0-body">
+              <div class="hd-center-card">
+                <div class="hd-photo-16x9">
+                  <img src="{_esc(asset_uri)}" alt="">
+                  <div class="hd-photo-cap">
+                    <span class="hd-photo-pill">{b_pill}</span>
+                    <strong class="hd-photo-txt">{b_val}</strong>
+                    {f'<span class="hd-photo-sub">{b_sub}</span>' if b_sub else ''}
+                  </div>
+                </div>
+                <div class="hd-chk-list">{chk_html}</div>
+              </div>
+              <div class="hd-edu-bar">{_esc(spec['banner_strip'])}</div>
+              <div class="hd-grid3">{cards3_html}</div>
+              {dock_html}
+            </div>
+          </div>
+        </div>"""
+
+    elif tpl in ("p1_timeline", "p2_qna_frame", "p3_dark_bignum", "p4_summary_frame", "p5_infra_frame"):
+        hl_box = spec.get("highlight_box", "") or spec.get("location_bar", "")
+        header_html = f"""
+        <div class="hd-title-card">
+          <div class="hd-t-pill">{_esc(spec['kicker'])}</div>
+          <h1 class="hd-t-h1">{_esc(spec['hero_lines'][0])}<br>{_esc(spec['hero_lines'][1])}</h1>
+          <p class="hd-t-sub">{_esc(spec['sub_line'])}</p>
+        </div>"""
+
+        if tpl == "p1_timeline":
+            steps_html = ""
+            for idx, c in enumerate(spec["cards"][:4], 1):
+                ico_bg = "#9B1B30" if idx % 2 == 1 else "#14533C"
+                ico = SVGS_FILLED_BIG.get(c.get("icon", "clock"), SVGS_FILLED_BIG["clock"])
+                steps_html += f"""
+                <div class="hd-step-card">
+                  <div class="hd-num-sticker">0{idx}</div>
+                  <div class="hd-big-ico" style="background:{ico_bg};">{ico}</div>
+                  <div class="hd-step-mid">
+                    <span class="hd-step-tag">{_esc(c['pill'])}</span>
+                    <div class="hd-step-big">{_esc(c['big'])}</div>
+                    <p class="hd-step-txt">{_pop_numbers_html(c['text'])}</p>
+                  </div>
+                </div>"""
+            main_block = f'<div class="hd-step-wrap">{steps_html}</div>'
+        elif tpl == "p2_qna_frame":
+            qa_html = ""
+            for idx, c in enumerate(spec["cards"][:3], 1):
+                q_txt = str(c["badge"]).lstrip("Q123. ").strip()
+                a_txt = str(c["text"]).lstrip("A. ").strip()
+                rstat = str(c.get("big", "") or "").strip()
+                qa_html += f"""
+                <div class="hd-qa-card">
+                  <div class="hd-big-ico" style="background:#9B1B30; font-size:21px; font-weight:900;">Q{idx}</div>
+                  <div class="hd-qa-mid">
+                    <div class="hd-qa-q">{_esc(q_txt)}</div>
+                    <div class="hd-qa-a"><span class="hd-a-dot">{SVGS_FILLED_BIG['check']}</span><p>{_pop_numbers_html(a_txt)}</p></div>
+                  </div>
+                  <div class="hd-qa-pill">{_esc(rstat)}</div>
+                </div>"""
+            main_block = f'<div class="hd-qa-wrap">{qa_html}</div>'
+        elif tpl == "p3_dark_bignum":
+            b = spec.get("big_numbers", [{}])[0]
+            bn_px = min(98, int(b.get("px", 98)))
+            bento = ""
+            for idx, c in enumerate(spec["cards"][:4], 1):
+                ico_bg = "#9B1B30" if idx % 2 == 1 else "#14533C"
+                ico = SVGS_FILLED_BIG.get(c.get("icon", "award"), SVGS_FILLED_BIG["award"])
+                bento += f"""
+                <div class="hd-bento-card">
+                  <div class="hd-num-sticker" style="position:absolute; top:11px; left:11px;">0{idx}</div>
+                  <div class="hd-big-ico" style="background:{ico_bg}; margin-bottom:5px;">{ico}</div>
+                  <span class="hd-bc-lbl">{_esc(c['badge'])}</span>
+                  <strong class="hd-bc-big">{_esc(c['big'])}</strong>
+                  <p class="hd-bc-sub">{_pop_numbers_html(c['sub'])}</p>
+                </div>"""
+            header_html = f"""
+            <div class="hd-p3-hero">
+              <div class="hd-t-pill" style="background:#14533C;">{_esc(spec['kicker'])} · {_esc(b.get('tag',''))}</div>
+              <div style="font-size:26px; font-weight:800; color:#F9E5E8; margin-top:2px;">{_esc(spec['hero_lines'][0])} · {_esc(spec['hero_lines'][1])}</div>
+              <strong class="hd-p3-mega" style="font-size:{bn_px}px;">{_esc(b.get('num',''))}</strong>
+              <p class="hd-p3-sub">{_esc(b.get('sub',''))}</p>
+            </div>"""
+            main_block = f'<div class="hd-grid2x2">{bento}</div>'
+        elif tpl == "p4_summary_frame":
+            grid = ""
+            for idx, c in enumerate(spec["cards"][:4], 1):
+                ico_bg = "#9B1B30" if idx % 2 == 1 else "#14533C"
+                ico = SVGS_FILLED_BIG.get(c.get("icon", "check"), SVGS_FILLED_BIG["check"])
+                grid += f"""
+                <div class="hd-bento-card">
+                  <div class="hd-num-sticker" style="position:absolute; top:11px; left:11px;">0{idx}</div>
+                  <div class="hd-big-ico" style="background:{ico_bg}; margin-bottom:5px;">{ico}</div>
+                  <span class="hd-bc-lbl">{_esc(c['badge'])}</span>
+                  <strong class="hd-bc-big">{_esc(c.get('big',''))}</strong>
+                  <p class="hd-bc-sub">{_pop_numbers_html(c['text'])}</p>
+                </div>"""
+            main_block = f'<div class="hd-grid2x2">{grid}</div>'
+        else:  # p5_infra_frame
+            cols = ""
+            for idx, c in enumerate(spec["cards"][:3], 1):
+                ico_bg = "#9B1B30" if idx % 2 == 1 else "#14533C"
+                ico = SVGS_FILLED_BIG.get(c.get("icon", "building"), SVGS_FILLED_BIG["building"])
+                cols += f"""
+                <div class="hd-col3-tall">
+                  <div class="hd-num-sticker" style="position:absolute; top:12px; left:12px;">0{idx}</div>
+                  <div class="hd-big-ico" style="background:{ico_bg}; margin:10px 0 8px;">{ico}</div>
+                  <strong class="hd-p5-t">{_esc(c['badge'])}</strong>
+                  <div class="hd-p5-pill">{_esc(c.get('big',''))}</div>
+                  <p class="hd-p5-txt">{_pop_numbers_html(c['text'])}</p>
+                </div>"""
+            main_block = f'<div class="hd-p5-grid3">{cols}</div>'
+
+        extra_css = f"""
+        .hd-title-card {{ margin-top: {theme['head_top_margin']}px; background: #9B1B30; color: #FFFFFF; border-radius: 22px; padding: 13px 20px; text-align: center; box-shadow: 0 8px 22px rgba(155,27,48,0.18); }}
+        .hd-t-pill {{ display: inline-block; background: #14533C; color: #FFFFFF; font-size: 15px; font-weight: 800; padding: 4px 15px; border-radius: 999px; margin-bottom: 5px; }}
+        .hd-t-h1 {{ font-size: 44px; font-weight: 900; line-height: 1.12; letter-spacing: -0.04em; color: #FFFFFF; }}
+        .hd-t-sub {{ font-size: 15.5px; font-weight: 600; color: #F9E5E8; margin-top: 4px; }}
+        .hd-p3-hero {{ margin-top: {theme['head_top_margin']}px; background: #9B1B30; color: #FFFFFF; border-radius: 24px; padding: 16px 20px; text-align: center; box-shadow: 0 10px 26px rgba(155,27,48,0.22); }}
+        .hd-p3-mega {{ display: block; font-weight: 900; line-height: 1.02; letter-spacing: -0.04em; color: #FFFFFF; margin: 4px 0; white-space: nowrap; }}
+        .hd-p3-sub {{ font-size: 16.5px; font-weight: 700; color: #FFFFFF; }}
+        .hd-step-wrap {{ display: flex; flex-direction: column; gap: 8px; flex: 1; justify-content: space-between; margin: 9px 0; }}
+        .hd-step-card {{ flex: 1; background: #FFFFFF; border: 1.8px solid #E2E6EA; border-radius: 18px; padding: 10px 16px; display: flex; align-items: center; gap: 14px; box-shadow: 0 5px 14px rgba(0,0,0,0.04); }}
+        .hd-step-mid {{ flex: 1; }}
+        .hd-step-tag {{ display: inline-block; background: #EAF3EF; color: #14533C; font-size: 13.5px; font-weight: 900; padding: 2px 10px; border-radius: 999px; margin-bottom: 2px; }}
+        .hd-step-big {{ font-size: 32px; font-weight: 900; color: #9B1B30; letter-spacing: -0.04em; line-height: 1.06; }}
+        .hd-step-txt {{ font-size: 15.5px; font-weight: 600; color: #2D333B; margin-top: 2px; }}
+        .hd-qa-wrap {{ display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: space-between; margin: 9px 0; }}
+        .hd-qa-card {{ flex: 1; background: #FFFFFF; border: 1.8px solid #E2E6EA; border-radius: 20px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; box-shadow: 0 5px 14px rgba(0,0,0,0.04); }}
+        .hd-qa-mid {{ flex: 1; }}
+        .hd-qa-q {{ font-size: 19px; font-weight: 900; color: #181B20; letter-spacing: -0.03em; margin-bottom: 6px; }}
+        .hd-qa-a {{ display: flex; align-items: flex-start; gap: 8px; }}
+        .hd-a-dot {{ width: 22px; height: 22px; color: #14533C; flex-shrink: 0; margin-top: 2px; }}
+        .hd-a-dot svg {{ width: 22px; height: 22px; }}
+        .hd-qa-a p {{ font-size: 16px; font-weight: 600; color: #2D333B; line-height: 1.35; }}
+        .hd-qa-pill {{ background: #9B1B30; color: #FFFFFF; border-radius: 999px; padding: 10px 18px; font-size: 24px; font-weight: 900; white-space: nowrap; flex-shrink: 0; }}
+        .hd-grid2x2 {{ flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin: 9px 0; }}
+        .hd-bento-card {{ position: relative; background: #FFFFFF; border: 1.8px solid #E2E6EA; border-radius: 20px; padding: 14px 14px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 6px 16px rgba(0,0,0,0.04); }}
+        .hd-bc-lbl {{ font-size: 16px; font-weight: 800; color: #4E5661; margin-bottom: 2px; }}
+        .hd-bc-big {{ font-size: 36px; font-weight: 900; color: #9B1B30; letter-spacing: -0.04em; line-height: 1.08; white-space: nowrap; }}
+        .hd-bc-sub {{ font-size: 15px; font-weight: 600; color: #2D333B; line-height: 1.34; margin-top: 4px; }}
+        .hd-p5-grid3 {{ flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin: 9px 0; }}
+        .hd-col3-tall {{ position: relative; background: #FFFFFF; border: 1.8px solid #E2E6EA; border-radius: 20px; padding: 18px 13px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 6px 16px rgba(0,0,0,0.04); }}
+        .hd-p5-t {{ font-size: 19px; font-weight: 900; color: #181B20; letter-spacing: -0.03em; margin-bottom: 8px; }}
+        .hd-p5-pill {{ background: #9B1B30; color: #FFFFFF; border-radius: 999px; padding: 5px 15px; font-size: 23px; font-weight: 900; margin-bottom: 10px; white-space: nowrap; }}
+        .hd-p5-txt {{ font-size: 15.5px; font-weight: 600; color: #2D333B; line-height: 1.42; }}
+        .hd-chk-footer {{ display: flex; align-items: center; justify-content: center; gap: 8px; background: #FFFFFF; border: 2px solid #14533C; color: #14533C; border-radius: 14px; padding: 8px 16px; font-size: 16.5px; font-weight: 800; margin-bottom: 8px; }}
+        .hd-chk-footer svg {{ width: 20px; height: 20px; color: #14533C; flex-shrink: 0; }}
+        """
+        body = f"""
+        <div class="poster">
+          <img class="bg-photo" src="{_esc(asset_uri)}" alt="">
+          <div class="scrim"></div>
+          <div class="layer">
+            {top_html}
+            {header_html}
+            <div class="hd-edu-bar" style="margin-top:8px;">{_esc(spec['banner_strip'])}</div>
+            {main_block}
+            {f'<div class="hd-chk-footer">{SVGS_FILLED_BIG["check"]}<span>{_esc(hl_box)}</span></div>' if hl_box else ''}
+            {dock_html}
+          </div>
+        </div>"""
+    else:
+        raise ValueError(f"알 수 없는 홀리데이 템플릿: {tpl}")
+
+    return f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+{css}
+{extra_css}
+</style>
+</head>
+<body>
+{body}
+</body>
+</html>"""
+
+
 def _render_html_document(spec: Dict[str, Any]) -> str:
     tpl = spec["template"]
     theme_id = spec.get("theme") or _theme_id_for_file(spec["file"])
     theme = THEMES[theme_id]
+    ds = theme.get("design_system", "emerald_dark")
+    if ds == "magazine_voucher_table":
+        return _render_magazine_html(spec, theme)
+    if ds == "holiday_red_cardnews":
+        return _render_holiday_html(spec, theme)
     asset_uri = _asset_uri(spec["asset"])
     css = _base_css(theme)
 
@@ -1723,7 +2434,7 @@ def sync_manifest(manifest: Dict[str, Any], notice_no: str, sha_map: Dict[str, s
 
     clean_notice = str(notice_no or "").strip()
     updated = {
-        "manifest_version": "2027-01-v8-3emerald-unified-v3611",
+        "manifest_version": "2027-01-v9-3distinct-v3612",
         "notice_number": clean_notice,
         "announcement_no": clean_notice,
         "season_label": (
@@ -1835,7 +2546,7 @@ def sync_manifest(manifest: Dict[str, Any], notice_no: str, sha_map: Dict[str, s
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="라이나원 에메랄드 3톤 통합 플랫 솔리드 크리스마스 홍보 포스터 24종(HTML5+CSS3) 생성기")
+    parser = argparse.ArgumentParser(description="라이나원 3채널 완전 차별화 플랫 솔리드 크리스마스 포스터 24종(HTML5+CSS3) 생성기")
     parser.add_argument("--notice-no", nargs="?", const="", default="", help="우상단 단일 공고번호 (기본값 '' = 미표기)")
     parser.add_argument("--no-manifest-sync", action="store_true", help="campaigns_manifest.json 갱신 생략")
     parser.add_argument("--out-dir", default="", help="출력 디렉터리 재정의 (테스트 프리뷰용)")

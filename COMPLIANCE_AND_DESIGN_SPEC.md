@@ -1,7 +1,7 @@
 # COMPLIANCE_AND_DESIGN_SPEC — 라이나원(직영) 리쿠르팅 포스터 심의 · 디자인 · 시각검수 1-SOT 표준
 
 > **적용 대상**: `C:\Users\김성규\Desktop\HASTE-DATA\05_텔레잡\` (24종 포스터 · `campaigns_manifest.json` · `telejob_engine.py` · 텔레잡/텔레몬/보험영업잡 전 플랫폼)  
-> **기준 버전**: `v3.6.11` (`2027-01-v8-3emerald-unified-v3611` · 100% 여성 모델 · UI `linear-gradient` 0건 플랫 솔리드 · `#103339` 합격본 기준 에메랄드 3톤 + `NotoSansKR-VF 900` + 18px 라운드 통일 · `p0` 상단 우측 무잘림) · **해상도 규격**: `896×1200px` JPEG (Headless Chrome `2×` HiDPI `1792×2400` 렌더링 후 Lanczos 다운샘플링)  
+> **기준 버전**: `v3.6.12` (`2027-01-v9-3distinct-v3612` · 100% 여성 모델 · UI `linear-gradient` 0건 플랫 솔리드 · `NotoSansKR-VF 900` 단일 서체 · 3채널 판형/명도/아이콘 100% 분리: `#103339` 에메랄드 무수정 / `#103340` 웜아이보리 매거진·표 / `#103341` 홀리데이 레드×순백 카드뉴스) · **해상도 규격**: `896×1200px` JPEG (Headless Chrome `2×` HiDPI `1792×2400` 렌더링 후 Lanczos 다운샘플링)  
 > **보안 원칙 (`[Lock 17]`)**: 계정 ID, 비밀번호, 쿠키, 토큰, 개인 실명, 전화번호, 카카오톡 ID 등 PII/인증정보 일체 문서·채팅·로그 비노출 (포스터 렌더링 시 연락처는 로컬 보안 설정/매니페스트 런타임 값만 주입)
 
 ---
@@ -39,19 +39,20 @@
 
 ---
 
-## 3. HTML5+CSS3 에메랄드 3톤 통합 · 플랫 솔리드 크리스마스 홍보 포스터 시스템 (`v3.6.11` · `Spec #54 §4.7`)
+## 3. HTML5+CSS3 3채널 완전 차별화 포스터 시스템 (`v3.6.12` · `Spec #54 §4.7`)
 
-- **`#103339` 합격 기준 통일 × 100% 여성 모델 (`p0` 무잘림) × UI `linear-gradient` 0% 플랫 솔리드**:
-  - 대표님 검수 확정(`#103339` 합격)에 따라 궁서/명조(`HANBatang`) 및 `HanSantteutDotum`·어두운 네이비·버건디를 전면 제거하고, 전 3개 공고를 **깔끔한 `NotoSansKR-VF`(`900`/`700`/`500`) · `18px` 라운드 카드 · 둥근 필 배지 · 플랫 솔리드 에메랄드 톤**으로 통일한다:
-  1. **공고 1 (`case1` `#103339` 프로신입·1,600만 + 텔레몬 `#20003`, `case4·case7`) — `THEME_A_EMERALD` (포레스트 에메랄드 `#0D3B2E` × 플랫 골드 `#E6C26B` × 크림슨 `#A82435` × 웜크림 `#FDFBF5`) [합격본 무수정 보존]**
-     - `p0` (여성 모델 전용): `detail_p4_santa_model.jpg`
-     - `p1·p5`: `detail_p1_frame.jpg` · `p2·p4`: `detail_p4_wreath.jpg` · `p3`: `detail_p3_giftbox.jpg`
-  2. **공고 2 (`case2` `#103340` 경력 6,000%·매월 50%·미체결DB, `case5·case8`) — `THEME_B_PINE` (딥 파인 에메랄드 `#0F3D34` × 플랫 골드 `#E6C26B` × 크림슨 `#9E2234` × 웜크림 `#FDFBF5`)**
-     - `p0` (여성 모델 전용 · 상단 우측 무잘림 `top 14~52%` 수납): `case2_emerald_model.jpg` (딥 파인 에메랄드 배경 · 아이보리 니트 & 크림 블레이저 여성 모델)
-     - `p1·p5`: `detail_p1_frame.jpg` · `p2·p4`: `detail_p4_wreath.jpg` · `p3`: `detail_p3_giftbox.jpg`
-  3. **공고 3 (`case3` `#103341` 광화문 주5일 자율영업·동의콜, `case6·case9`) — `THEME_C_EVERGREEN` (딥 에버그린 `#113B38` × 플랫 골드 `#E6C26B` × 크림슨 `#A82435` × 웜크림 `#FAF9F4`)**
-     - `p0` (여성 모델 전용 · 상단 우측 무잘림 `top 14~52%` 수납): `case3_emerald_model.jpg` (딥 에버그린 눈송이 배경 · 화이트 목폴라 & 베이지 코트 여성 모델)
-     - `p1·p5`: `concept_c_light_frame.jpg` · `p2`: `detail_p4_wreath.jpg` · `p4`: `detail_p1_frame.jpg` · `p3`: `detail_p3_giftbox.jpg`
+- **3대 공고 완전 이원·삼원 차별화 ("완전히 다른 3사람이 만든 공고") × 100% 여성 모델 × `NotoSansKR-VF` 단일 서체 × UI `linear-gradient` 0% 플랫 솔리드**:
+  1. **공고 1 (`case1` `#103339` 프로신입·1,600만 + 텔레몬 `#20003`, `case4·case7`) — `THEME_A_EMERALD` [합격본 1바이트 무수정 보존]**
+     - 딥 포레스트 에메랄드 `#0D3B2E` × 플랫 골드 `#E6C26B` × 우측 산타 여성 모델(`detail_p4_santa_model.jpg`) × 2×2 글래스 카드 × `2.1px` 스트로크 사각 아이콘.
+     - `p1~p5`: `detail_p1_frame.jpg`, `detail_p4_wreath.jpg`, `detail_p3_giftbox.jpg` (딥그린 빅넘버 포함).
+  2. **공고 2 (`case2` `#103340` 경력 6,000%·매월 50%·미체결DB, `case5·case8`) — `THEME_B_MAGAZINE` (`BRIGHT_MAGAZINE`)**
+     - **명도 반전 · 판형**: 밝은 웜 아이보리(`#FAF7F0`) 바탕 + 딥 포레스트 그린(`#134E3A`) + 크림슨(`#A82435`) 솔리드 + `1.8px` 선형 **속 빈 아웃라인 원형 아이콘** + 점선(`dashed`) 바우처·비교 `<table>` 격자표 + 3컬럼 세로 카드 + **딥 포레스트 그린(`#134E3A`) 솔리드 CTA(흰 글씨)**!
+     - `p0` (**좌측 모델 × 우측 대형 딥그린 수치**): `case2_bob_light_model.jpg` (단발머리 여성 모델 좌측 무잘림)
+     - `p1~p5`: `detail_p1_frame.jpg` / `detail_p4_wreath.jpg` 기반 밝은 웜아이보리 톤 (어두운 `p3` 없음 — `p3`도 점선 대형 쿠폰 + 2×2 `<table>` 비교표).
+  3. **공고 3 (`case3` `#103341` 광화문 주5일 자율영업·동의콜, `case6·case9`) — `THEME_C_HOLIDAY` (`HOLIDAY_CARDNEWS`)**
+     - **스타벅스/핀테크풍 홀리데이 카드뉴스**: 상단 크리스마스 딥 레드(`#9B1B30`) 블록 + 순백(`#FFFFFF`) 카드뉴스 + 포레스트 그린(`#14533C`) 포인트 + **`56px` 채움형 솔리드 원형 빅아이콘** + 동그란 넘버링 스티커(`01~04`) + **딥 레드(`#9B1B30`) 솔리드 CTA(흰 글씨)**!
+     - `p0` (**상단 레드 블록 × 중앙 순백 라운드 카드 내 16:9 배너 모델 × 하단 3열 빅아이콘 카드**): `case3_holiday_wavy_model.jpg`
+     - `p1~p5`: `concept_b_cream_frame.jpg` / `concept_c_light_frame.jpg` 상단 프레임 + 순백 중앙정렬 카드뉴스(스텝·체크리스트·2×2·3열 빅아이콘 그리드).
 - **UI `linear-gradient` 전면 제거 (`0건`) 원칙**:
   - 모든 버튼·CTA 바·교육비 바·하단 요약 바·배지·헤더 박스·`.gold-text`/`gold-text-mega`·`.num-pop`에서 `linear-gradient` 및 `-webkit-background-clip: text`를 **완전 제거(`0건`)** 하고 선명한 플랫 단색(솔리드) 컬러 + `1.5px~2px` 테두리 + 다층 드롭섀도로 조판한다 *(배경 사진 경계 블렌딩용 `.scrim` opacity 페이드만 예외)*.
 - **홍보 포스터 대형 타이포그래피 위계**:
@@ -69,7 +70,7 @@
 1. **자동 정적·컴플라이언스 Gate (`verify_lina_compliance.py` `EXIT 0`)**
    - 금지어·오기재(`GS홈쇼핑`, `등원`, `5시반`, `환경/혜택`, `월150만보장`, 실명/카톡ID) **0건**
    - 가짜 오피스/시설 사진(`detail_p5_office.jpg`, `detail_p2_consultants.jpg`, `main_case3.jpg`) `assets_v5/`·렌더링 **0건**, 전 케이스 `p0` 여성 모델 전용(`p1~p5` 인물 `0건`) 확인
-   - UI 컴포넌트 CSS `linear-gradient` & `-webkit-background-clip: text` **0건**(`ui_gradient_hits = 0`) · `#103339` 기준 단일 서체(`NotoSansKR-VF`)·`18px` 라운드 통일(`theme_diff_violations = 0`) 확인
+   - UI 컴포넌트 CSS `linear-gradient` & `-webkit-background-clip: text` **0건**(`ui_gradient_hits = 0`) · 3채널 판형/명도/아이콘 분리 + `NotoSansKR-VF 900` 단일 서체 검증(`theme_diff_violations = 0`) 확인
    - 개별 블록 단위 미조건 교육비 `0건`, 미조건 150만 `0건`, `위촉담당자` CTA 불일치 `0건`
    - 24종 JPEG 실규격 `896×1200` 일치, `campaigns_manifest.json` `54슬롯` SHA-256 100% 일치
    - `designs/design_url_cache.json` 초기화 및 신규 업로드 URL 매핑 확인

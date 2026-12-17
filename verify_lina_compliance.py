@@ -193,11 +193,12 @@ def main() -> int:
         if asset_name in forbidden_fake_assets:
             removed_asset_hits += 1
             errors.append(f"[Poster 가짜 오피스 에셋 사용] {fname}: {asset_name}")
-        p0_models = ("detail_p4_santa_model.jpg", "case2_emerald_model.jpg", "case3_emerald_model.jpg")
+        p0_models = ("detail_p4_santa_model.jpg", "case2_bob_light_model.jpg", "case3_holiday_wavy_model.jpg")
         detail_frames = (
             "detail_p1_frame.jpg",
             "detail_p4_wreath.jpg",
             "detail_p3_giftbox.jpg",
+            "concept_b_cream_frame.jpg",
             "concept_c_light_frame.jpg",
         )
         if fname.endswith("_p0.jpg"):
@@ -307,7 +308,13 @@ def main() -> int:
         theme_diff_violations += 1
         errors.append("[CSS @font-face 누락] NotoSansKR-VF.ttf")
 
-    for tid in ("THEME_A_EMERALD", "THEME_B_PINE", "THEME_C_EVERGREEN"):
+    # 3채널 완전 차별화 판형(design_system) × NotoSansKR-VF 단일 서체 × 100% 여성 모델 검증
+    seen_design_systems = set()
+    for tid, exp_ds in (
+        ("THEME_A_EMERALD", "emerald_dark"),
+        ("THEME_B_MAGAZINE", "magazine_voucher_table"),
+        ("THEME_C_HOLIDAY", "holiday_red_cardnews"),
+    ):
         th = THEMES.get(tid, {})
         if not th:
             theme_diff_violations += 1
@@ -319,9 +326,11 @@ def main() -> int:
         if ("NotoKR" not in str(th.get("font_display", ""))) or int(th.get("display_weight", 0)) != 900:
             theme_diff_violations += 1
             errors.append(f"[Theme NotoSansKR 900 통일 위반] {tid}: font={th.get('font_display')!r} w={th.get('display_weight')!r}")
-        if str(th.get("radius_card", "")) != "18px" or str(th.get("radius_pill", "")) != "999px":
+        ds_val = str(th.get("design_system", ""))
+        if ds_val != exp_ds or ds_val in seen_design_systems:
             theme_diff_violations += 1
-            errors.append(f"[Theme 카드/필 라운드(#103339 통일) 위반] {tid}: card={th.get('radius_card')!r} pill={th.get('radius_pill')!r}")
+            errors.append(f"[Theme 판형 차별화(design_system) 위반] {tid}: got={ds_val!r} exp={exp_ds!r}")
+        seen_design_systems.add(ds_val)
 
     if FOOTER_FONT_PX < FOOTER_MIN_PX:
         errors.append(f"[Poster 폰트 크기 미달] {FOOTER_FONT_PX}px < {FOOTER_MIN_PX}px")
