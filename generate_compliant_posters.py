@@ -107,7 +107,12 @@ THEMES: Dict[str, Dict[str, Any]] = {
         "p3_vignette": "",
         "snow_decor": False,
         "head_top_margin": 144,
-        "model_obj_pos": "72% top",
+        "model_obj_pos": "center top",
+        "p0_scrim_fade_start": 48,
+        "p0_card_pad": "11px 14px",
+        "p0_mid_gap": 8,
+        "p0_scrim_h_mid": 38,
+        "p0_scrim_h_end": 54,
     },
     "THEME_B_MAGAZINE": {
         "design_system": "magazine_voucher_table",
@@ -1839,12 +1844,14 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
         notice_val = str(spec.get("notice_no", "") or "").strip()
         notice_left = f'<div class="notice-pill" style="margin-top:8px; display:inline-block;">공고번호 : {_esc(notice_val)}</div>' if notice_val else ""
         p0_scrim_fade = int(theme.get("p0_scrim_fade_start", 40))
+        p0_h_mid = int(theme.get("p0_scrim_h_mid", 46))
+        p0_h_end = int(theme.get("p0_scrim_h_end", 68))
         p0_card_pad = str(theme.get("p0_card_pad", "13px 15px"))
         p0_mid_gap = int(theme.get("p0_mid_gap", 10))
         extra_css = f"""
         .layer {{ z-index: 3; }}
         .bg-photo {{ object-position: {theme['model_obj_pos']}; }}
-        .scrim {{ background: linear-gradient(90deg, rgba({theme['scrim_dark_rgb']},0.90) 0%, rgba({theme['scrim_dark_rgb']},0.44) 46%, rgba({theme['scrim_dark_rgb']},0.0) 68%), linear-gradient(180deg, rgba({theme['scrim_dark_rgb']},0.34) 0%, rgba({theme['scrim_dark_rgb']},0.0) {p0_scrim_fade}%, rgba({theme['scrim_deep_rgb']},0.91) 60%, rgba({theme['scrim_deep_rgb']},0.98) 100%); }}
+        .scrim {{ background: linear-gradient(90deg, rgba({theme['scrim_dark_rgb']},0.78) 0%, rgba({theme['scrim_dark_rgb']},0.30) {p0_h_mid}%, rgba({theme['scrim_dark_rgb']},0.0) {p0_h_end}%), linear-gradient(180deg, rgba({theme['scrim_dark_rgb']},0.18) 0%, rgba({theme['scrim_dark_rgb']},0.0) {p0_scrim_fade}%, rgba({theme['scrim_deep_rgb']},0.92) 60%, rgba({theme['scrim_deep_rgb']},0.98) 100%); }}
         .santa-hero {{ max-width: 470px; margin-top: 12px; }}
         .kicker {{ display:inline-block; padding:6px 14px; border-radius:{theme['radius_pill']}; background:{theme['accent']}; border:1.5px solid {theme['gold_bright']}; color:{theme['ivory_text']}; font-size:17.5px; font-weight:800; margin-bottom:8px; box-shadow:0 6px 16px rgba(0,0,0,0.34); }}
         .hero-eyebrow {{ font-family:{theme['font_display']}; font-size:34px; font-weight:{theme['display_weight']}; line-height:1.12; letter-spacing:{theme['display_tracking']}; color:{theme['ivory_text']}; text-shadow:0 3px 0 rgba(0,0,0,0.58), 0 8px 22px rgba(0,0,0,0.85); }}
@@ -2434,7 +2441,7 @@ def sync_manifest(manifest: Dict[str, Any], notice_no: str, sha_map: Dict[str, s
 
     clean_notice = str(notice_no or "").strip()
     updated = {
-        "manifest_version": "2027-01-v9-3distinct-v3612",
+        "manifest_version": "2027-01-v10-v3613-bright-santa",
         "notice_number": clean_notice,
         "announcement_no": clean_notice,
         "season_label": (
@@ -2585,7 +2592,7 @@ def main() -> None:
                 if os.path.exists(fp):
                     sha_map[fn] = sha256_file(fp)
 
-    if (not args.no_manifest_sync) and (out_dir == DESIGNS_DIR) and (not args.only):
+    if (not args.no_manifest_sync) and (out_dir == DESIGNS_DIR):
         updated_manifest = sync_manifest(manifest, args.notice_no, sha_map)
         tmp = MANIFEST_PATH + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:
@@ -2600,7 +2607,7 @@ def main() -> None:
         "dimensions": f"{CANVAS_W}x{CANVAS_H}",
         "footer_font_px": FOOTER_FONT_PX,
         "overflow_total": sum(r["overflow_count"] for r in results),
-        "manifest_synced": (not args.no_manifest_sync) and (out_dir == DESIGNS_DIR) and (not args.only),
+        "manifest_synced": (not args.no_manifest_sync) and (out_dir == DESIGNS_DIR),
         "files": [r["file"] for r in results],
     }
     print(json.dumps(summary, ensure_ascii=False, indent=2))

@@ -1,5 +1,5 @@
 {
-  "manifest_version": "2027-01-v9-3distinct-v3612",
+  "manifest_version": "2027-01-v10-v3613-bright-santa",
   "notice_number": "",
   "announcement_no": "",
   "season_label": "2027년 1월 위촉자 리쿠르팅 프로모션 9-Case (신입 교육비 200만[교육이수·위촉 후 1차월 지급, 조건 충족 시] · 정착비 200~280만 · 프로신입 월150만 보장[월 1건 이상·조건 충족 시]+최대1,600만 · 경력 1~3차년 총 6,000% · 지인추천 90만/40만)",
@@ -35,7 +35,7 @@
         {
           "file": "case1_p0.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p0.jpg",
-          "sha256": "7a3451178a14d76e3ba9cf1b11d497d6f09855481c77ebbdd1b18baa6e54766e"
+          "sha256": "d3793463b7f69929173441df36fc830156a740776ccdd08c961b84b02a6f9ab0"
         },
         {
           "file": "case1_p1.jpg",
@@ -188,7 +188,7 @@
         {
           "file": "case4_p0.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case4_p0.jpg",
-          "sha256": "1956faa5f8444165281cba0ba76811904b95390736bda356a6478f447e872898"
+          "sha256": "bea0963d382b7394a5da983e319aad03d4e621822d301e5e10daa40b02580791"
         },
         {
           "file": "case1_p1.jpg",
@@ -341,7 +341,7 @@
         {
           "file": "case7_p0.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case7_p0.jpg",
-          "sha256": "a7336b6fd20e7e5384a3423a8fb54f6dcadaf7c106bb901026d927d741285862"
+          "sha256": "72d8617c84af94c69421ed980d184149db6368312d5f710892bc311f33cc147d"
         },
         {
           "file": "case1_p1.jpg",
