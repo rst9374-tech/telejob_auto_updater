@@ -1,7 +1,8 @@
 {
-  "manifest_version": "2027-01-v2-golden9-models",
-  "season_label": "2027년 1월 위촉자 리쿠르팅 프로모션 9-Case (신입 200~280만 · 프로신입 월150만+최대1,600만 · 경력 1~3차년 총 6,000% · 지인추천 90만/40만)",
-  "announcement_no": "L-2027-01-004",
+  "manifest_version": "2027-01-v3-compliance-clean",
+  "notice_number": "",
+  "announcement_no": "",
+  "season_label": "2027년 1월 위촉자 리쿠르팅 프로모션 9-Case (신입 교육비 200만[교육이수 및 위촉 후 1차월에 지급] · 정착비 200~280만 · 프로신입 월150만+최대1,600만 · 경력 1~3차년 총 6,000% · 지인추천 90만/40만)",
   "contact": {
     "manager": "이수연 팀장",
     "phone": "010-5208-9363",
@@ -9,8 +10,9 @@
     "kakao": "ssytt1223"
   },
   "legal_notices": [
+    "보험설계사 위촉 모집(근로자 채용 공고 아님 · 개인사업자 위촉계약)",
     "※ 실제 소득은 실적에 따라 달라질 수 있습니다.",
-    "※ 보험설계사 위촉 모집이며, 근로자 채용 공고가 아닙니다."
+    "※ 교육비 및 각종 지원 혜택은 교육이수·위촉 후 1차월 등 일정 조건 충족 시 적용됩니다."
   ],
   "cases": [
     {
@@ -34,32 +36,32 @@
         {
           "file": "case1_p0.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p0.jpg",
-          "sha256": "5e761c01c913a99a4d33afc20b3250f91da776f25e44cb00ad90d4e8712f9cc8"
+          "sha256": "dd00a746b29417aa590d7479a07625f67975c844e92410705879dda83cde4593"
         },
         {
           "file": "case1_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p1.jpg",
-          "sha256": "15d4659fc277bf20ce801dd6554a75ec863c812b9bf718b04a859528616f2593"
+          "sha256": "f6645062006c6e5b2c90b842292ac5577cd52d20ab55e4d9766e3df94e0a1cc6"
         },
         {
           "file": "case1_p2.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p2.jpg",
-          "sha256": "f6fef500dfbceb1585d5fc5e5ac1325e53071b37d44cfaffb61acc20945ec043"
+          "sha256": "f33c882c446129f0faf3ad0002826ecc90161815f4b14404f0ecad5647951468"
         },
         {
           "file": "case1_p3.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p3.jpg",
-          "sha256": "551c61f8ba9530ac9fc2cfb8ef338d7dfe2f87796b7adef419cc3311c0ebfac6"
+          "sha256": "2c81e14601ed948719803d5346c1d2cd59d1eec6b612a525b8f05c8f3867923f"
         },
         {
           "file": "case1_p4.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p4.jpg",
-          "sha256": "411e258723c516c53d7ea2a41f9ac933e3e2bf794d08b2da40839f755a2a782d"
+          "sha256": "0126ca06160900327f2a197ead14d426067ecbf5b03853ed468dc83a52087ff7"
         },
         {
           "file": "case1_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p5.jpg",
-          "sha256": "43b321b69474300a31776adada225b231ce02035e5ddc48b73ef78e3046e4047"
+          "sha256": "f941846898e1b486b388bc84bb38c8dadf82cb86ba34321ba7b70431ec217056"
         }
       ],
       "contact_label": "010-5208-9363 · 이수연 팀장"
@@ -85,44 +87,44 @@
         {
           "file": "case2_p0.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p0.jpg",
-          "sha256": "e09b47273a7631f90044232fc94b112c37102473317a331f9b035f5198807360"
+          "sha256": "5969d580fb8e4d9eb5933b5f5d2a530ce455597751a91ae68a57cdf1c38718fd"
         },
         {
           "file": "case2_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p1.jpg",
-          "sha256": "a1529aadc9f065035f6d1efe357effbeab39226b2875923238743974b4c67927"
+          "sha256": "03efa1765dc55f7134b5c6cbca4afc29ae0c9717c374346386126d40b51f237f"
         },
         {
           "file": "case2_p2.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p2.jpg",
-          "sha256": "92d05058c9fb5b9f3839e8419d3b78099d3fcdc6331769d554fc5e8538acbca9"
+          "sha256": "20a746ca4fbf5448fe44f4b86d443793f401e7a9d2f5344a6ad0b9c854bb4436"
         },
         {
           "file": "case2_p3.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p3.jpg",
-          "sha256": "3d177bf1665fba83613cfa29c0f2b487d0b37c8f720a561ec8b714f63ca0ece3"
+          "sha256": "38dd2c330c44ad215f6768e06a82f9d1c30f60f983be169e6ffc99f1f804b1b1"
         },
         {
           "file": "case2_p4.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p4.jpg",
-          "sha256": "d1843434d56a27c7d10b4f8570cb14bb554b86d268ae6c17e4cda721da6dccea"
+          "sha256": "14ed29384ef75ca552a9f456f74c2e22008c7ef8275270cf253b15b904cb5d23"
         },
         {
           "file": "case2_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p5.jpg",
-          "sha256": "041dfdcbf7d88b1647de2fc8bfa575089ae65997cd3a4d9f28e81fffe0c864d2"
+          "sha256": "82c69804e32c32f4b00364521cba2c5c6b31cca23c3f1f36b8b2d4282154f0be"
         }
       ],
-      "contact_label": "010-5208-9363 · 채용담당자"
+      "contact_label": "010-5208-9363 · 위촉담당자"
     },
     {
       "id": "case3_worklife",
       "slot": "3",
       "active": true,
-      "name": "3안 (에메랄드 · 주5일 내근)",
-      "subTitle": "광화문내근/주5일",
-      "title": "주5일내근/라이나원직영/동의콜/최대1600만",
-      "keyword": "광화문내근,주5일,동의콜,최대1600만,라이나원",
+      "name": "3안 (에메랄드 · 주5일 영업)",
+      "subTitle": "광화문영업/주5일",
+      "title": "주5일영업/라이나원직영/동의콜/최대1600만",
+      "keyword": "광화문영업,주5일,동의콜,최대1600만,라이나원",
       "imageFile": "case3_p0.jpg,case3_p1.jpg,case3_p2.jpg,case3_p3.jpg,case3_p4.jpg,case3_p5.jpg",
       "imageFiles": [
         "case3_p0.jpg",
@@ -136,35 +138,35 @@
         {
           "file": "case3_p0.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p0.jpg",
-          "sha256": "720717c70883a084feafb0c6c5b9a42f536cb9af13b1418fdce9dc0029bb79b8"
+          "sha256": "993f4b592717f604bef7516f5d726e0eed92039cf0102ad5afec893ca385633e"
         },
         {
           "file": "case3_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p1.jpg",
-          "sha256": "02800668df521410fc967e2223bc5d038c56d2ce6b0a9e5d5ca37faff5a9fd27"
+          "sha256": "e1be7c1bdaa21447311aec8a0b7e84fe4db39d5b6a878da6ef721b066fba6d63"
         },
         {
           "file": "case3_p2.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p2.jpg",
-          "sha256": "bbc3433d0020fdbde6e3b58c20d4701e911eaae891208c7c701d5cb4251b4bf7"
+          "sha256": "eaca31df9147a80bcc54410bd1763464752782460d38bdc7501f72fcb8766071"
         },
         {
           "file": "case3_p3.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p3.jpg",
-          "sha256": "953233feecdcdcbfcf08e074c995be0b98af37c68eef619430159261debf342a"
+          "sha256": "82f8e7501023bf480cfa3d43909a70db667e19f7470e7ae5eeb298c4a23d534b"
         },
         {
           "file": "case3_p4.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p4.jpg",
-          "sha256": "07a9768054d06f6c9799dca3af0bf45942891968e3028f5114036e6c8c1fea4d"
+          "sha256": "4890869885d8c41a49ae433412450c75fc4d2fcd2c5fa7703864f074ee827339"
         },
         {
           "file": "case3_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p5.jpg",
-          "sha256": "8bec261366926555c208f1e7864ca3083660dcb930b262e65502751e2db66e8c"
+          "sha256": "33b2dc98e65a3263e5e6ad22169790390eeff46f9b962de833adbbfee6b8c224"
         }
       ],
-      "contact_label": "010-5208-9363 · 채용담당자"
+      "contact_label": "010-5208-9363 · 위촉담당자"
     },
     {
       "id": "case4_guaranteed150",
@@ -187,35 +189,35 @@
         {
           "file": "case4_p0.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case4_p0.jpg",
-          "sha256": "0143b3b8d74bb179a186da7645b7c6e4124194d047e1813a4a9afd4a873c27c0"
+          "sha256": "6c6d4c6267daa2a08f1685e30ca92bca1e948d6b2901e3632a1ce54d19934921"
         },
         {
           "file": "case1_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p1.jpg",
-          "sha256": "15d4659fc277bf20ce801dd6554a75ec863c812b9bf718b04a859528616f2593"
+          "sha256": "f6645062006c6e5b2c90b842292ac5577cd52d20ab55e4d9766e3df94e0a1cc6"
         },
         {
           "file": "case1_p2.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p2.jpg",
-          "sha256": "f6fef500dfbceb1585d5fc5e5ac1325e53071b37d44cfaffb61acc20945ec043"
+          "sha256": "f33c882c446129f0faf3ad0002826ecc90161815f4b14404f0ecad5647951468"
         },
         {
           "file": "case1_p3.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p3.jpg",
-          "sha256": "551c61f8ba9530ac9fc2cfb8ef338d7dfe2f87796b7adef419cc3311c0ebfac6"
+          "sha256": "2c81e14601ed948719803d5346c1d2cd59d1eec6b612a525b8f05c8f3867923f"
         },
         {
           "file": "case1_p4.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p4.jpg",
-          "sha256": "411e258723c516c53d7ea2a41f9ac933e3e2bf794d08b2da40839f755a2a782d"
+          "sha256": "0126ca06160900327f2a197ead14d426067ecbf5b03853ed468dc83a52087ff7"
         },
         {
           "file": "case1_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p5.jpg",
-          "sha256": "43b321b69474300a31776adada225b231ce02035e5ddc48b73ef78e3046e4047"
+          "sha256": "f941846898e1b486b388bc84bb38c8dadf82cb86ba34321ba7b70431ec217056"
         }
       ],
-      "contact_label": "010-5208-9363 · 광화문 IMC센터 채용팀"
+      "contact_label": "010-5208-9363 · 광화문 IMC센터 위촉팀"
     },
     {
       "id": "case5_vip_career",
@@ -238,32 +240,32 @@
         {
           "file": "case5_p0.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case5_p0.jpg",
-          "sha256": "f7e3c96a71385d18af3428cc98362a44f71982c3d0cd734997ddc47fc641df0f"
+          "sha256": "e52fcb5da82752cd7e332c285cc2e61b069c85ae1468c06860c494aa8e2770cb"
         },
         {
           "file": "case2_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p1.jpg",
-          "sha256": "a1529aadc9f065035f6d1efe357effbeab39226b2875923238743974b4c67927"
+          "sha256": "03efa1765dc55f7134b5c6cbca4afc29ae0c9717c374346386126d40b51f237f"
         },
         {
           "file": "case2_p2.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p2.jpg",
-          "sha256": "92d05058c9fb5b9f3839e8419d3b78099d3fcdc6331769d554fc5e8538acbca9"
+          "sha256": "20a746ca4fbf5448fe44f4b86d443793f401e7a9d2f5344a6ad0b9c854bb4436"
         },
         {
           "file": "case2_p3.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p3.jpg",
-          "sha256": "3d177bf1665fba83613cfa29c0f2b487d0b37c8f720a561ec8b714f63ca0ece3"
+          "sha256": "38dd2c330c44ad215f6768e06a82f9d1c30f60f983be169e6ffc99f1f804b1b1"
         },
         {
           "file": "case2_p4.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p4.jpg",
-          "sha256": "d1843434d56a27c7d10b4f8570cb14bb554b86d268ae6c17e4cda721da6dccea"
+          "sha256": "14ed29384ef75ca552a9f456f74c2e22008c7ef8275270cf253b15b904cb5d23"
         },
         {
           "file": "case2_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p5.jpg",
-          "sha256": "041dfdcbf7d88b1647de2fc8bfa575089ae65997cd3a4d9f28e81fffe0c864d2"
+          "sha256": "82c69804e32c32f4b00364521cba2c5c6b31cca23c3f1f36b8b2d4282154f0be"
         }
       ],
       "contact_label": "010-5208-9363 · 경력위촉 전담팀"
@@ -272,10 +274,10 @@
       "id": "case6_peach_worklife",
       "slot": "6",
       "active": true,
-      "name": "6안 (피치 · 10시출근 칼퇴)",
-      "subTitle": "10시출근/5시30분",
-      "title": "10시출근5시반칼퇴/라이나원직영/주5일내근",
-      "keyword": "10시출근,칼퇴근,주5일내근,워라밸,라이나원",
+      "name": "6안 (피치 · 10시 영업시작)",
+      "subTitle": "10시시작/5시30분",
+      "title": "10시시작5시반종료/라이나원직영/주5일영업",
+      "keyword": "10시영업시작,주5일영업,여유활동,라이나원",
       "imageFile": "case6_p0.jpg,case3_p1.jpg,case3_p2.jpg,case3_p3.jpg,case3_p4.jpg,case3_p5.jpg",
       "imageFiles": [
         "case6_p0.jpg",
@@ -289,35 +291,35 @@
         {
           "file": "case6_p0.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case6_p0.jpg",
-          "sha256": "75075e6d883018902e0244f75a205c75938b629f14434584affd552da8df347d"
+          "sha256": "546da70e0bb68c8e9cf3ff10b82eb425cffb2a6934f659533cc400107470f74f"
         },
         {
           "file": "case3_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p1.jpg",
-          "sha256": "02800668df521410fc967e2223bc5d038c56d2ce6b0a9e5d5ca37faff5a9fd27"
+          "sha256": "e1be7c1bdaa21447311aec8a0b7e84fe4db39d5b6a878da6ef721b066fba6d63"
         },
         {
           "file": "case3_p2.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p2.jpg",
-          "sha256": "bbc3433d0020fdbde6e3b58c20d4701e911eaae891208c7c701d5cb4251b4bf7"
+          "sha256": "eaca31df9147a80bcc54410bd1763464752782460d38bdc7501f72fcb8766071"
         },
         {
           "file": "case3_p3.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p3.jpg",
-          "sha256": "953233feecdcdcbfcf08e074c995be0b98af37c68eef619430159261debf342a"
+          "sha256": "82f8e7501023bf480cfa3d43909a70db667e19f7470e7ae5eeb298c4a23d534b"
         },
         {
           "file": "case3_p4.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p4.jpg",
-          "sha256": "07a9768054d06f6c9799dca3af0bf45942891968e3028f5114036e6c8c1fea4d"
+          "sha256": "4890869885d8c41a49ae433412450c75fc4d2fcd2c5fa7703864f074ee827339"
         },
         {
           "file": "case3_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p5.jpg",
-          "sha256": "8bec261366926555c208f1e7864ca3083660dcb930b262e65502751e2db66e8c"
+          "sha256": "33b2dc98e65a3263e5e6ad22169790390eeff46f9b962de833adbbfee6b8c224"
         }
       ],
-      "contact_label": "010-5208-9363 · 채용담당자"
+      "contact_label": "010-5208-9363 · 위촉담당자"
     },
     {
       "id": "case7_career_switch",
@@ -340,35 +342,35 @@
         {
           "file": "case7_p0.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case7_p0.jpg",
-          "sha256": "89ba574ac893fda13bc94f0139d2fd300399b063403328a5f262d7f46c8853b0"
+          "sha256": "3407a3d1c067b2ce3b777239d0af64d399e44eeb7c159f44bbf2faa8c7293e8f"
         },
         {
           "file": "case1_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p1.jpg",
-          "sha256": "15d4659fc277bf20ce801dd6554a75ec863c812b9bf718b04a859528616f2593"
+          "sha256": "f6645062006c6e5b2c90b842292ac5577cd52d20ab55e4d9766e3df94e0a1cc6"
         },
         {
           "file": "case1_p2.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p2.jpg",
-          "sha256": "f6fef500dfbceb1585d5fc5e5ac1325e53071b37d44cfaffb61acc20945ec043"
+          "sha256": "f33c882c446129f0faf3ad0002826ecc90161815f4b14404f0ecad5647951468"
         },
         {
           "file": "case1_p3.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p3.jpg",
-          "sha256": "551c61f8ba9530ac9fc2cfb8ef338d7dfe2f87796b7adef419cc3311c0ebfac6"
+          "sha256": "2c81e14601ed948719803d5346c1d2cd59d1eec6b612a525b8f05c8f3867923f"
         },
         {
           "file": "case1_p4.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p4.jpg",
-          "sha256": "411e258723c516c53d7ea2a41f9ac933e3e2bf794d08b2da40839f755a2a782d"
+          "sha256": "0126ca06160900327f2a197ead14d426067ecbf5b03853ed468dc83a52087ff7"
         },
         {
           "file": "case1_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case1_p5.jpg",
-          "sha256": "43b321b69474300a31776adada225b231ce02035e5ddc48b73ef78e3046e4047"
+          "sha256": "f941846898e1b486b388bc84bb38c8dadf82cb86ba34321ba7b70431ec217056"
         }
       ],
-      "contact_label": "010-5208-9363 · OB채널 인사담당"
+      "contact_label": "010-5208-9363 · OB채널 위촉담당"
     },
     {
       "id": "case8_jan_dday",
@@ -391,32 +393,32 @@
         {
           "file": "case8_p0.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case8_p0.jpg",
-          "sha256": "a8924670920fb61c9dcd19c25b366f3f057640a353e7abb0984b1fbc47b501e5"
+          "sha256": "10ef2682d96069aab49f7bb14dd4eeeb369aa6f2dd7103c98528d72cd4c72b2b"
         },
         {
           "file": "case2_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p1.jpg",
-          "sha256": "a1529aadc9f065035f6d1efe357effbeab39226b2875923238743974b4c67927"
+          "sha256": "03efa1765dc55f7134b5c6cbca4afc29ae0c9717c374346386126d40b51f237f"
         },
         {
           "file": "case2_p2.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p2.jpg",
-          "sha256": "92d05058c9fb5b9f3839e8419d3b78099d3fcdc6331769d554fc5e8538acbca9"
+          "sha256": "20a746ca4fbf5448fe44f4b86d443793f401e7a9d2f5344a6ad0b9c854bb4436"
         },
         {
           "file": "case2_p3.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p3.jpg",
-          "sha256": "3d177bf1665fba83613cfa29c0f2b487d0b37c8f720a561ec8b714f63ca0ece3"
+          "sha256": "38dd2c330c44ad215f6768e06a82f9d1c30f60f983be169e6ffc99f1f804b1b1"
         },
         {
           "file": "case2_p4.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p4.jpg",
-          "sha256": "d1843434d56a27c7d10b4f8570cb14bb554b86d268ae6c17e4cda721da6dccea"
+          "sha256": "14ed29384ef75ca552a9f456f74c2e22008c7ef8275270cf253b15b904cb5d23"
         },
         {
           "file": "case2_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case2_p5.jpg",
-          "sha256": "041dfdcbf7d88b1647de2fc8bfa575089ae65997cd3a4d9f28e81fffe0c864d2"
+          "sha256": "82c69804e32c32f4b00364521cba2c5c6b31cca23c3f1f36b8b2d4282154f0be"
         }
       ],
       "contact_label": "010-5208-9363 · 이수연 팀장"
@@ -442,40 +444,41 @@
         {
           "file": "case9_p0.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case9_p0.jpg",
-          "sha256": "c9c065fc875150963078b30643b3f0e895733123304e342703d089f49b4b1229"
+          "sha256": "4deaf2d679f6c8f18d29b187f5f29fc8d231e4c94ffcf8767ddb697770926b70"
         },
         {
           "file": "case3_p1.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p1.jpg",
-          "sha256": "02800668df521410fc967e2223bc5d038c56d2ce6b0a9e5d5ca37faff5a9fd27"
+          "sha256": "e1be7c1bdaa21447311aec8a0b7e84fe4db39d5b6a878da6ef721b066fba6d63"
         },
         {
           "file": "case3_p2.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p2.jpg",
-          "sha256": "bbc3433d0020fdbde6e3b58c20d4701e911eaae891208c7c701d5cb4251b4bf7"
+          "sha256": "eaca31df9147a80bcc54410bd1763464752782460d38bdc7501f72fcb8766071"
         },
         {
           "file": "case3_p3.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p3.jpg",
-          "sha256": "953233feecdcdcbfcf08e074c995be0b98af37c68eef619430159261debf342a"
+          "sha256": "82f8e7501023bf480cfa3d43909a70db667e19f7470e7ae5eeb298c4a23d534b"
         },
         {
           "file": "case3_p4.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p4.jpg",
-          "sha256": "07a9768054d06f6c9799dca3af0bf45942891968e3028f5114036e6c8c1fea4d"
+          "sha256": "4890869885d8c41a49ae433412450c75fc4d2fcd2c5fa7703864f074ee827339"
         },
         {
           "file": "case3_p5.jpg",
           "url": "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/designs/case3_p5.jpg",
-          "sha256": "8bec261366926555c208f1e7864ca3083660dcb930b262e65502751e2db66e8c"
+          "sha256": "33b2dc98e65a3263e5e6ad22169790390eeff46f9b962de833adbbfee6b8c224"
         }
       ],
-      "contact_label": "010-5208-9363 · 라이나원 직영 채용팀"
+      "contact_label": "010-5208-9363 · 라이나원 직영 위촉팀"
     }
   ],
   "promotion_summary": {
     "month": "2027년 1월 위촉자",
-    "rookie": "신입(3년내 보험 무경력): 정착지원비 총 200~280만원 (Impact 200만 / Fulltime 280만, 4·7차월 분할)",
+    "training_fee": "신입 교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
+    "rookie": "신입(3년내 보험 무경력): 교육비 200만(교육이수 및 위촉 후 1차월에 지급) + 정착지원비 총 200~280만원 (Impact 200만 / Fulltime 280만, 4·7차월 분할)",
     "pro_rookie": "프로신입: 1~12차월 월 150만원 보장수당 + 전직소득 구간별 최대 1,600만원 정착지원비(1·2차월 분할 / 증빙 불가 시 280만원)",
     "common_bonus": "신입·프로신입 공통: 1~6차월 연속 달성 시 7차월 최대 200만원 추가 지원",
     "career": "경력: 1차년 신계약 50%(연 600%) + 2차년 350%(4,200%) + 3차년 100%(1,200%) = 총 6,000% 정착 우대",

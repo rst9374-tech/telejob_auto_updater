@@ -33,7 +33,7 @@ try:
 except Exception:
     filedialog = None
 
-ENGINE_VERSION = "3.6.5"
+ENGINE_VERSION = "3.6.6"
 WINDOW_TITLE = f"TELEJOB AUTO AD  v{ENGINE_VERSION}"
 MUTEX_NAME = "Global\\TelejobAutoAd_SingleInstance_Mutex_v3"
 OTA_VERSION_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/version.json"
@@ -114,10 +114,10 @@ DEFAULT_PRESETS = [
         "imageFiles": ["case2_p0.jpg", "case2_p1.jpg", "case2_p2.jpg", "case2_p3.jpg", "case2_p4.jpg", "case2_p5.jpg"],
     },
     {
-        "name": "C안 (1월 주5일 내근·에메랄드)",
-        "subTitle": "광화문내근/주5일",
-        "title": "주5일내근/라이나원직영/동의콜/최대1600만",
-        "keyword": "광화문내근,주5일,동의콜,최대1600만,라이나원",
+        "name": "C안 (1월 주5일 영업·에메랄드)",
+        "subTitle": "광화문영업/주5일",
+        "title": "주5일영업/라이나원직영/동의콜/최대1600만",
+        "keyword": "광화문영업,주5일,동의콜,최대1600만,라이나원",
         "imageFile": "case3_p0.jpg,case3_p1.jpg,case3_p2.jpg,case3_p3.jpg,case3_p4.jpg,case3_p5.jpg",
         "imageFiles": ["case3_p0.jpg", "case3_p1.jpg", "case3_p2.jpg", "case3_p3.jpg", "case3_p4.jpg", "case3_p5.jpg"],
     },
@@ -672,16 +672,16 @@ class TelejobClient:
         blocks.append("<p><br></p>")
         return "".join(blocks)
 
-    def update_post_preset_and_design(self, wi_seq, preset=None, image_paths=None):
+    def update_post_preset_and_design(self, wi_seq, preset=None, image_paths=None, extra_fields=None):
         html = self.get_html(f"/corp/wanted/modifyFrom?wiSeq={wi_seq}&pgType=04")
         form_m = re.search(r'<form[^>]*id="wantedInfoVO"[\s\S]*?</form>', html)
         if not form_m:
             raise RuntimeError("수정 폼 로드 실패")
         form_html = form_m.group(0)
 
+        uploaded = []
         new_wi_content = None
         if image_paths:
-            uploaded = []
             for img_p in image_paths:
                 u_url, u_name = self.upload_editor_image(img_p)
                 uploaded.append((u_url, u_name))
@@ -711,6 +711,12 @@ class TelejobClient:
                     val = preset["subTitle"][:14]
                 elif name == "wiKeyword" and preset.get("keyword"):
                     val = preset["keyword"][:27]
+
+            if name == "wiLecture" and ("교육비" in val) and ("교육이수" not in val):
+                val = "경력직 전직소득 지원, 신입교육비(교육이수 및 위촉 후 1차월 지급)"
+
+            if extra_fields and name in extra_fields:
+                val = extra_fields[name]
 
             fields.append((name, val))
 
@@ -890,13 +896,23 @@ class BohumjobClient:
                 sel = re.search(r'<option[^>]*value=["\']([^"\']*)["\'][^>]*selected', m.group(2), re.I)
             fields[m.group(1)] = sel.group(1) if sel else ""
 
-        default_subject = "[라이나원 직영] 27년 1월 OB채널 보험설계사(TM) 모집 · 프로신입 최대 1,600만 · 경력 6,000% · 주5일 내근"
+        notice_no = ""
+        try:
+            if os.path.exists(MANIFEST_LOCAL_PATH):
+                with open(MANIFEST_LOCAL_PATH, "r", encoding="utf-8") as mf:
+                    mdata = json.load(mf)
+                notice_no = str(mdata.get("notice_number") or mdata.get("announcement_no") or "").strip()
+        except Exception:
+            notice_no = ""
+        notice_suffix = f" (공고번호: {notice_no})" if notice_no else ""
+
+        default_subject = "[라이나원 직영] 27년 1월 OB채널 보험설계사(TM) 위촉 · 프로신입 최대 1,600만 · 경력 6,000% · 주5일 영업"
         default_content = (
             "<p>◇ 모집분야 :</p>"
-            "<p>라이나생명 OB채널 · 라이나원(직영) IMC센터 보험설계사(TM 아웃바운드) 위촉 모집 (공고번호: L-2027-01-004)</p>"
+            f"<p>라이나생명 OB채널 · 라이나원(직영) IMC센터 보험설계사(TM 아웃바운드) 위촉 모집{notice_suffix}</p>"
             "<p><br /></p>"
-            "<p>◇ 업무내용 :</p>"
-            "<p>- 본사 제공 동의콜·미체결 DB 기반 전화 상담 및 보험 상품 안내 (100% 내근 상담)</p>"
+            "<p>◇ 활동내용 :</p>"
+            "<p>- 본사 제공 동의콜·미체결 DB 기반 전화 상담 및 보험 상품 안내 (지점 내 전화 상담 영업)</p>"
             "<p>- 신규·경력자 맞춤형 정착 교육 및 1:1 코칭 지원</p>"
             "<p><br /></p>"
             "<p>◇ 자격요건 :</p>"
@@ -905,16 +921,18 @@ class BohumjobClient:
             "<p>- 생명보험·손해보험 설계사 자격 보유자 및 동종업계 TM 경력자 우대</p>"
             "<p><br /></p>"
             "<p>◇ 27년 1월 위촉자 특별 지원 혜택 :</p>"
+            "<p>- 교육비(200만 원) : 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)</p>"
             "<p>- 신입(3년내 무경력) : 정착지원비 총 200~280만 원 (4·7차월 분할)</p>"
             "<p>- 프로신입 : 1~12차월 월 150만 원 보장수당 + 전직소득 구간별 최대 1,600만 원 정착지원 (증빙 불가 시 280만 원)</p>"
             "<p>- 신입·프로신입 공통 : 1~6차월 연속 달성 시 7차월 최대 200만 원 추가 지원</p>"
             "<p>- 경력 우대 : 1차년 신계약 매월 50%(연 600%) + 2차년 350% + 3차년 100% (총 6,000% 장기 정착 우대)</p>"
             "<p>- 지인 추천 프로모션 : 프로신입 90만 원 / 경력 40만 원 (4차월 지급)</p>"
-            "<p>- 근무지 : 서울 종로구 삼봉로 48 라이나타워 7층 라이나원 직영 센터 (주 5일 내근 10:00~17:30)</p>"
+            "<p>- 영업지 : 서울 종로구 삼봉로 48 (청진동 188, 라이나타워) 7층 라이나원 직영 센터 (주 5일 영업 10:00~17:30 · 여유롭게 시작하는 영업활동)</p>"
             "<p>- 지원 및 문의 : 010-5208-9363 (이수연 팀장 / 카톡 ssytt1223 / 전화·문자 간편 문의)</p>"
             "<p><br /></p>"
+            "<p>※ 보험설계사 위촉 모집(근로자 채용 공고 아님 · 개인사업자 위촉계약)</p>"
             "<p>※ 실제 소득은 실적에 따라 달라질 수 있습니다.</p>"
-            "<p>※ 보험설계사 위촉 모집이며, 근로자 채용 공고가 아닙니다.</p>"
+            "<p>※ 교육비 및 각종 지원 혜택은 교육이수·위촉 후 1차월 등 일정 조건 충족 시 적용됩니다.</p>"
         )
         fields["w"] = "u"
         fields["bo_table"] = "guin"
@@ -1103,13 +1121,13 @@ class TelemonClient:
         blocks = []
         for u in uploaded_urls:
             blocks.append(
-                f'<p style="text-align: center;"><img src="{u}" style="max-width: 100%; height: auto; margin: 10px 0;" alt="채용공고 안내"></p>'
+                f'<p style="text-align: center;"><img src="{u}" style="max-width: 100%; height: auto; margin: 10px 0;" alt="위촉공고 안내"></p>'
             )
         blocks.append("<p><br></p>")
         return "".join(blocks)
 
     def get_listings(self):
-        """기업 채용공고 관리(/mypage_company/employment)에서 진행중·대기중 공고 목록 파싱"""
+        """기업 위촉공고 관리(/mypage_company/employment)에서 진행중·대기중 공고 목록 파싱"""
         with self.opener.open(f"{self.BASE_URL}/mypage_company/employment", timeout=self.timeout) as resp:
             html = resp.read().decode("utf-8", errors="ignore")
 
@@ -1140,7 +1158,7 @@ class TelemonClient:
                 if h_m:
                     raw_title = re.sub(r"<[^>]+>", "", h_m.group(1)).strip()
             if not raw_title or raw_title in ("진행중", "대기", "마감", "임시저장", "거절"):
-                raw_title = f"텔레몬 채용공고 #{seq}"
+                raw_title = f"텔레몬 위촉공고 #{seq}"
             date_m = re.search(r"(\d{2,4}[.-]\d{2}(?:[.-]\d{2})?\s*등록|\d{4}[.-]\d{2}[.-]\d{2})", li_html)
             li_text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", li_html)).strip()
             app_m = re.search(r"지원자\s*(\d+)", li_text)
@@ -1308,7 +1326,7 @@ class RecruitingGrowthLearner:
     REBALANCE_INTERVAL_DAYS = 7
 
     TIME_SLOTS = (
-        ("commute_08_10", "출근(08~10시)", 8, 10),
+        ("commute_08_10", "오전시작(08~10시)", 8, 10),
         ("morning_10_12", "오전(10~12시)", 10, 12),
         ("lunch_12_14", "점심(12~14시)", 12, 14),
         ("afternoon_15_18", "오후(15~18시)", 15, 18),
@@ -1317,7 +1335,7 @@ class RecruitingGrowthLearner:
 
     STYLE_RULES = (
         ("rookie", "신입·주부환영", ("신입", "프로신입", "초보", "주부", "무경력", "입문")),
-        ("worklife", "워라밸·내근", ("주5일", "내근", "광화문", "재택", "워라밸", "칼퇴")),
+        ("worklife", "영업환경·시간", ("주5일", "광화문", "재택", "영업환경", "여유", "영업시간")),
         ("career", "경력우대", ("경력", "미체결", "동의콜", "전직", "이직")),
         ("salary", "급여·수당강조", ("6000%", "1600만", "보장", "정착", "월1건", "매월", "고소득")),
     )
@@ -1890,7 +1908,7 @@ class TelejobApp:
         self.tree.heading("rank", text="순위")
         self.tree.heading("wiSeq", text="공고번호")
         self.tree.heading("subTitle", text="부제목")
-        self.tree.heading("title", text="채용공고 제목")
+        self.tree.heading("title", text="위촉공고 제목")
         self.tree.heading("link", text="링크")
         self.tree.heading("modDate", text="최근 등록일시")
 
