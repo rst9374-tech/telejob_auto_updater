@@ -33,7 +33,7 @@ try:
 except Exception:
     filedialog = None
 
-ENGINE_VERSION = "3.6.6"
+ENGINE_VERSION = "3.6.7"
 WINDOW_TITLE = f"TELEJOB AUTO AD  v{ENGINE_VERSION}"
 MUTEX_NAME = "Global\\TelejobAutoAd_SingleInstance_Mutex_v3"
 OTA_VERSION_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/version.json"
@@ -100,8 +100,8 @@ DEFAULT_PRESETS = [
     {
         "name": "A안 (1월 프로신입·최대1600만·딥네이비)",
         "subTitle": "최대1600만/프로신입",
-        "title": "라이나원직영/프로신입최대1600만/월150만보장",
-        "keyword": "라이나원,최대1600만,프로신입,월150만보장",
+        "title": "라이나원/프로신입최대1600만/월1건시150만수당",
+        "keyword": "라이나원,최대1600만,월1건시150만수당",
         "imageFile": "case1_p0.jpg,case1_p1.jpg,case1_p2.jpg,case1_p3.jpg,case1_p4.jpg,case1_p5.jpg",
         "imageFiles": ["case1_p0.jpg", "case1_p1.jpg", "case1_p2.jpg", "case1_p3.jpg", "case1_p4.jpg", "case1_p5.jpg"],
     },
@@ -688,7 +688,19 @@ class TelejobClient:
             if uploaded:
                 new_wi_content = self.build_wi_content_html(uploaded)
 
+        default_extra = {
+            "wiAddr1": "서울 종로구 삼봉로 48 (청진동 188, 라이나타워)",
+            "wiAddr2": "7층 라이나원 IMC센터",
+            "wiWorkTime": "09",
+            "wiMsName": "위촉담당자",
+            "wiLecture": "경력직 전직소득 지원, 신입교육비(교육이수·위촉 후 1차월 지급, 조건 충족 시)",
+        }
+        merged_extra = dict(default_extra)
+        if extra_fields:
+            merged_extra.update(extra_fields)
+
         fields = []
+        emitted_names = set()
         for inp_m in re.finditer(r"<input([^>]*)>", form_html):
             attrs = inp_m.group(1)
             name_m = re.search(r'name="([^"]+)"', attrs)
@@ -712,13 +724,15 @@ class TelejobClient:
                 elif name == "wiKeyword" and preset.get("keyword"):
                     val = preset["keyword"][:27]
 
-            if name == "wiLecture" and ("교육비" in val) and ("교육이수" not in val):
-                val = "경력직 전직소득 지원, 신입교육비(교육이수 및 위촉 후 1차월 지급)"
-
-            if extra_fields and name in extra_fields:
-                val = extra_fields[name]
+            if name in merged_extra:
+                val = merged_extra[name]
 
             fields.append((name, val))
+            emitted_names.add(name)
+
+        for k, v in merged_extra.items():
+            if k not in emitted_names and k not in ("wiWelfare", "wiIntro"):
+                fields.append((k, v))
 
         for sel_m in re.finditer(r'<select[^>]*name="([^"]+)"[^>]*>([\s\S]*?)</select>', form_html):
             name = sel_m.group(1)
@@ -731,7 +745,17 @@ class TelejobClient:
 
         for ta_m in re.finditer(r'<textarea[^>]*name="([^"]+)"[^>]*>([\s\S]*?)</textarea>', form_html):
             ta_name = ta_m.group(1)
-            ta_val = new_wi_content if (ta_name == "wiContent" and new_wi_content is not None) else ta_m.group(2)
+            if ta_name == "wiContent" and new_wi_content is not None:
+                ta_val = new_wi_content
+            elif ta_name in merged_extra:
+                ta_val = merged_extra[ta_name]
+            elif ta_name == "wiWelfare":
+                ta_val = ""
+            elif ta_name == "wiIntro":
+                raw_intro = ta_m.group(2)
+                ta_val = raw_intro.replace("고객사랑, 사람사랑?", "고객사랑, 사람사랑의 가치를").replace("사람사랑?", "사람사랑의 가치를")
+            else:
+                ta_val = ta_m.group(2)
             fields.append((ta_name, ta_val))
 
         csrf = self.get_csrf()
@@ -906,7 +930,7 @@ class BohumjobClient:
             notice_no = ""
         notice_suffix = f" (공고번호: {notice_no})" if notice_no else ""
 
-        default_subject = "[라이나원 직영] 27년 1월 OB채널 보험설계사(TM) 위촉 · 프로신입 최대 1,600만 · 경력 6,000% · 주5일 영업"
+        default_subject = "[라이나원 직영] 27년 1월 OB채널 보험설계사(TM) 위촉 · 프로신입 최대 1,600만 · 경력 6,000% · 자율 영업"
         default_content = (
             "<p>◇ 모집분야 :</p>"
             f"<p>라이나생명 OB채널 · 라이나원(직영) IMC센터 보험설계사(TM 아웃바운드) 위촉 모집{notice_suffix}</p>"
@@ -922,13 +946,13 @@ class BohumjobClient:
             "<p><br /></p>"
             "<p>◇ 27년 1월 위촉자 특별 지원 혜택 :</p>"
             "<p>- 교육비(200만 원) : 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)</p>"
-            "<p>- 신입(3년내 무경력) : 정착지원비 총 200~280만 원 (4·7차월 분할)</p>"
-            "<p>- 프로신입 : 1~12차월 월 150만 원 보장수당 + 전직소득 구간별 최대 1,600만 원 정착지원 (증빙 불가 시 280만 원)</p>"
-            "<p>- 신입·프로신입 공통 : 1~6차월 연속 달성 시 7차월 최대 200만 원 추가 지원</p>"
+            "<p>- 신입(3년내 무경력) : 정착지원비 총 200~280만 원 (4·7차월 분할 · 일정 조건 충족 시)</p>"
+            "<p>- 프로신입 : 1~12차월 월 150만 원 보장수당 (일정 조건 충족 시) + 전직소득 구간별 최대 1,600만 원 정착지원 (증빙 불가 시 280만 원)</p>"
+            "<p>- 신입·프로신입 공통 : 1~6차월 연속 달성 시 7차월 최대 200만 원 추가 지원 (일정 조건 충족 시)</p>"
             "<p>- 경력 우대 : 1차년 신계약 매월 50%(연 600%) + 2차년 350% + 3차년 100% (총 6,000% 장기 정착 우대)</p>"
             "<p>- 지인 추천 프로모션 : 프로신입 90만 원 / 경력 40만 원 (4차월 지급)</p>"
-            "<p>- 영업지 : 서울 종로구 삼봉로 48 (청진동 188, 라이나타워) 7층 라이나원 직영 센터 (주 5일 영업 10:00~17:30 · 여유롭게 시작하는 영업활동)</p>"
-            "<p>- 지원 및 문의 : 010-5208-9363 (이수연 팀장 / 카톡 ssytt1223 / 전화·문자 간편 문의)</p>"
+            "<p>- 영업지 : 서울 종로구 삼봉로 48 (청진동 188, 라이나타워) 7층 라이나원 IMC센터 (10:00~17:30 중심 자율 영업 · 유사시 재택영업 가능)</p>"
+            "<p>- 지원 및 문의 : 010-5208-9363 (위촉담당자 / 전화·문자 간편 문의)</p>"
             "<p><br /></p>"
             "<p>※ 보험설계사 위촉 모집(근로자 채용 공고 아님 · 개인사업자 위촉계약)</p>"
             "<p>※ 실제 소득은 실적에 따라 달라질 수 있습니다.</p>"
@@ -1210,13 +1234,13 @@ class TelemonClient:
         editor_html = (
             TelemonClient.build_editor_html(uploaded_urls)
             if uploaded_urls
-            else "<p>라이나원(직영) 광화문 IMC센터 보험설계사(TM) 위촉 모집 안내입니다. 문의: 010-5208-9363 (이수연 팀장)</p>"
+            else "<p>라이나원(직영) 광화문 IMC센터 보험설계사(TM) 위촉 모집 안내입니다. (위촉담당자)</p>"
         )
 
         # 단일 필드
         fields = [
             ("action_type", action_type),
-            ("title", overrides.get("title") or preset.get("title") or "라이나원직영/프로신입최대1600만/월150만보장"),
+            ("title", overrides.get("title") or preset.get("title") or "라이나원/프로신입최대1600만/월1건시150만수당"),
             ("subtitle", overrides.get("subtitle") or preset.get("subTitle") or "최대1600만/프로신입"),
             ("business_type", overrides.get("business_type", "보험")),
             ("selected_industries", json.dumps(overrides.get("selected_industries", ["보험"]), ensure_ascii=False)),
@@ -1230,10 +1254,10 @@ class TelemonClient:
             ("salary_type", overrides.get("salary_type", "월급")),
             ("salary_negotiable", str(overrides.get("salary_negotiable", "1"))),
             ("work_pattern", overrides.get("work_pattern", "주 5일")),
-            ("work_time_type", overrides.get("work_time_type", "시간 지정")),
-            ("work_start_time", overrides.get("work_start_time", "09:00")),
-            ("work_end_time", overrides.get("work_end_time", "18:00")),
-            ("time_negotiable_input", overrides.get("time_negotiable_input", "")),
+            ("work_time_type", overrides.get("work_time_type", "시간 협의")),
+            ("work_start_time", overrides.get("work_start_time", "10:00")),
+            ("work_end_time", overrides.get("work_end_time", "17:30")),
+            ("time_negotiable_input", overrides.get("time_negotiable_input", "10:00~17:30 중심 자율 영업")),
             ("recruit_period_type", overrides.get("recruit_period_type", "상시 채용")),
             ("company_name", overrides.get("company_name", "라이나원(직영) 광화문 IMC센터")),
             ("address_main", overrides.get("address_main", "서울 종로구 삼봉로 48")),
@@ -1241,7 +1265,7 @@ class TelemonClient:
             ("location_sido[0]", overrides.get("location_sido", "서울")),
             ("location_sigu[0]", overrides.get("location_sigu", "종로구")),
             ("location_dong[0]", overrides.get("location_dong", "청진동")),
-            ("manager_name", overrides.get("manager_name", "이수연 팀장")),
+            ("manager_name", overrides.get("manager_name", "위촉담당자")),
             ("manager_tel", overrides.get("manager_tel", "01052089363")),
             ("keywords", json.dumps(overrides.get("keywords", kw_list), ensure_ascii=False)),
             ("editor_type", "직접입력"),
