@@ -4,7 +4,7 @@
 - 단일 브랜드 시스템(24/24 통일): 딥 포레스트 에메랄드(#0D3B2E~#07231B) x 샴페인 골드(#E6C26B~#C99B3B) x 웜 아이보리(#FDFBF5) x 크림슨(#B8293D)
 - Chrome Headless (2x HiDPI 1792x2400) -> Pillow Lanczos 다운샘플링 -> 896x1200 JPEG (quality=94)
 - assets_v5/ 내장 비주얼 기반, 외부 PC 독립 재실행 지원
-- --notice-no "" (기본값: 공고번호 미표기 / --notice-no <번호> 지정 시 우상단 단일 배지 각인)
+- --notice-no "L-2026-12-004" (대표님 확정 공고번호 우상단 단일 배지 각인 · "" 지정 시 미표기)
 """
 
 import argparse
@@ -987,6 +987,8 @@ html, body {{
   font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.3px;
+  white-space: nowrap;
+  flex-shrink: 0;
   box-shadow: 0 6px 18px rgba(0,0,0,0.28);
   backdrop-filter: blur(10px);
 }}
@@ -996,8 +998,12 @@ html, body {{
   background: {theme['footer_bg']};
   border: 1.5px solid {theme['gold_border_strong']};
   color: {theme['gold_bright']};
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.34);
   backdrop-filter: blur(8px);
 }}
 .edu-strip {{
@@ -1114,7 +1120,7 @@ def _winter_svg_decor(theme: Dict[str, Any], mode: str = "p0") -> str:
 def _topbar_html(spec: Dict[str, Any], justify: str = "space-between") -> str:
     notice_val = str(spec.get("notice_no", "") or "").strip()
     eff_justify = "space-between" if notice_val else justify
-    notice_html = f'<div class="notice-pill">공고번호 : {_esc(notice_val)}</div>' if notice_val else ""
+    notice_html = f'<div class="notice-pill">공고번호 {_esc(notice_val)}</div>' if notice_val else ""
     return f"""
     <div class="topbar" style="justify-content:{eff_justify};">
       <div class="badge-pill">{SVGS['spark'].replace('<svg ', '<svg width="16" height="16" ')}<span>{_esc(spec['badge_left'])}</span></div>
@@ -1159,9 +1165,9 @@ html, body {
 .scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(250,247,240,0.0) 0%, rgba(250,247,240,0.0) 20%, rgba(250,247,240,0.92) 33%, #FAF7F0 45%); }
 .layer { position: relative; z-index: 2; width: 100%; height: 100%; padding: 20px 28px 15px; display: flex; flex-direction: column; justify-content: space-between; }
 .mag-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 2px solid #134E3A; padding-bottom: 9px; }
-.mag-issue { display: inline-flex; align-items: center; gap: 7px; font-size: 16.5px; font-weight: 800; color: #134E3A; background: #FFFFFF; border: 1.5px solid #134E3A; border-radius: 999px; padding: 5px 15px; }
+.mag-issue { display: inline-flex; align-items: center; gap: 7px; font-size: 16.5px; font-weight: 800; color: #134E3A; background: #FFFFFF; border: 1.5px solid #134E3A; border-radius: 999px; padding: 5px 15px; white-space: nowrap; flex-shrink: 0; }
 .mag-issue svg { width: 16px; height: 16px; color: #134E3A; }
-.mag-notice { font-size: 15.5px; font-weight: 700; color: #134E3A; background: #FFFFFF; border: 1.5px solid #134E3A; border-radius: 999px; padding: 5px 14px; }
+.mag-notice { font-size: 14.5px; font-weight: 800; color: #FFFFFF; background: #134E3A; border: 1.5px solid #134E3A; border-radius: 999px; padding: 5px 13px; white-space: nowrap; flex-shrink: 0; }
 .mag-voucher-strip { display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 2px dashed #A82435; border-radius: 12px; padding: 8px 14px; color: #0E2D22; font-size: 17px; font-weight: 800; }
 .mag-stub { background: #A82435; color: #FFFFFF; font-size: 13.5px; font-weight: 900; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.03em; flex-shrink: 0; }
 .mag-circle-ico { width: 42px; height: 42px; border-radius: 50%; border: 2px solid #134E3A; background: transparent; color: #134E3A; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -1180,11 +1186,15 @@ def _render_magazine_html(spec: Dict[str, Any], theme: Dict[str, Any]) -> str:
     asset_uri = _asset_uri(spec["asset"])
     css = _magazine_common_css(theme)
     notice_val = str(spec.get("notice_no", "") or "").strip()
-    notice_html = f'<div class="mag-notice">공고번호 : {_esc(notice_val)}</div>' if notice_val else '<div class="mag-issue" style="border-style:dashed; background:rgba(255,255,255,0.94);">LINA ONE · 2027.01</div>'
+    date_chip = '<div class="mag-issue" style="border-style:dashed; background:rgba(255,255,255,0.94); font-size:14px; padding:5px 11px;">LINA ONE · 2027.01</div>'
+    if notice_val:
+        right_html = f'<div style="display:inline-flex; align-items:center; gap:7px; flex-shrink:0;">{date_chip}<div class="mag-notice">공고번호 {_esc(notice_val)}</div></div>'
+    else:
+        right_html = date_chip
     top_html = f"""
     <div class="mag-top">
       <div class="mag-issue">{SVGS_OUTLINE['award']}<span>{_esc(spec['badge_left'])}</span></div>
-      {notice_html}
+      {right_html}
     </div>"""
     dock_html = _bottom_dock_html(spec, phone_svg=SVGS_OUTLINE['phone'])
 
@@ -1539,9 +1549,9 @@ html, body {
 .scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(246,247,248,0.0) 0%, rgba(246,247,248,0.0) 19%, rgba(246,247,248,0.92) 32%, #F6F7F8 44%); }
 .layer { position: relative; z-index: 2; width: 100%; height: 100%; padding: 18px 26px 14px; display: flex; flex-direction: column; justify-content: space-between; }
 .hd-top { display: flex; align-items: center; justify-content: center; gap: 10px; }
-.hd-badge-green { display: inline-flex; align-items: center; gap: 7px; background: #14533C; color: #FFFFFF; border-radius: 999px; padding: 7px 18px; font-size: 16.5px; font-weight: 800; }
+.hd-badge-green { display: inline-flex; align-items: center; gap: 7px; background: #14533C; color: #FFFFFF; border-radius: 999px; padding: 7px 18px; font-size: 16.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
 .hd-badge-green svg { width: 16px; height: 16px; color: #FFFFFF; }
-.hd-notice { background: #FFFFFF; border: 1.5px solid #9B1B30; color: #9B1B30; border-radius: 999px; padding: 6px 14px; font-size: 15.5px; font-weight: 800; }
+.hd-notice { background: #FFFFFF; border: 2px solid #9B1B30; color: #9B1B30; border-radius: 999px; padding: 6px 15px; font-size: 15.5px; font-weight: 900; white-space: nowrap; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
 .hd-edu-bar { background: #14533C; color: #FFFFFF; border-radius: 14px; padding: 9px 16px; text-align: center; font-size: 17px; font-weight: 800; }
 .hd-big-ico { width: 56px; height: 56px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #FFFFFF; flex-shrink: 0; }
 .hd-big-ico svg { width: 28px; height: 28px; color: #FFFFFF; }
@@ -1560,7 +1570,7 @@ def _render_holiday_html(spec: Dict[str, Any], theme: Dict[str, Any]) -> str:
     asset_uri = _asset_uri(spec["asset"])
     css = _holiday_common_css(theme)
     notice_val = str(spec.get("notice_no", "") or "").strip()
-    notice_html = f'<div class="hd-notice">공고번호 : {_esc(notice_val)}</div>' if notice_val else ""
+    notice_html = f'<div class="hd-notice">공고번호 {_esc(notice_val)}</div>' if notice_val else ""
     eff_j = "space-between" if notice_val else "center"
     top_html = f"""
     <div class="hd-top" style="justify-content:{eff_j};">
@@ -1841,8 +1851,6 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
             for c in spec["cards"][:4]
         )
         hl_box = spec.get("highlight_box", "")
-        notice_val = str(spec.get("notice_no", "") or "").strip()
-        notice_left = f'<div class="notice-pill" style="margin-top:8px; display:inline-block;">공고번호 : {_esc(notice_val)}</div>' if notice_val else ""
         p0_scrim_fade = int(theme.get("p0_scrim_fade_start", 40))
         p0_h_mid = int(theme.get("p0_scrim_h_mid", 46))
         p0_h_end = int(theme.get("p0_scrim_h_end", 68))
@@ -1880,7 +1888,6 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
           <div class="layer">
             <div>
               {_topbar_html(spec, justify="flex-start")}
-              {notice_left}
               <div class="santa-hero">
                 <div class="kicker">{_esc(spec['kicker'])}</div>
                 <h1><span class="hero-eyebrow">{_esc(spec['hero_lines'][0])}</span><span class="hero-mega gold-text-mega">{_esc(spec['hero_lines'][1])}</span></h1>
@@ -2441,7 +2448,7 @@ def sync_manifest(manifest: Dict[str, Any], notice_no: str, sha_map: Dict[str, s
 
     clean_notice = str(notice_no or "").strip()
     updated = {
-        "manifest_version": "2027-01-v10-v3613-bright-santa",
+        "manifest_version": "2027-01-v11-v3614-notice-004",
         "notice_number": clean_notice,
         "announcement_no": clean_notice,
         "season_label": (
@@ -2554,7 +2561,7 @@ def sync_manifest(manifest: Dict[str, Any], notice_no: str, sha_map: Dict[str, s
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="라이나원 3채널 완전 차별화 플랫 솔리드 크리스마스 포스터 24종(HTML5+CSS3) 생성기")
-    parser.add_argument("--notice-no", nargs="?", const="", default="", help="우상단 단일 공고번호 (기본값 '' = 미표기)")
+    parser.add_argument("--notice-no", nargs="?", const="", default="L-2026-12-004", help="우상단 단일 공고번호 (기본값 L-2026-12-004 / '' 지정 시 미표기)")
     parser.add_argument("--no-manifest-sync", action="store_true", help="campaigns_manifest.json 갱신 생략")
     parser.add_argument("--out-dir", default="", help="출력 디렉터리 재정의 (테스트 프리뷰용)")
     parser.add_argument("--only", nargs="*", default=[], help="특정 파일명 또는 접두사 필터 (예: case1_ case4_p0)")

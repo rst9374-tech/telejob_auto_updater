@@ -80,6 +80,11 @@ PROHIBITED_TERMS = [
 
 TYPO_TERMS = ["설적", "징규", "청전동", "층족", "위촉직 개인사업지"]
 NOTICE_CODE_RE = re.compile(r"L-202\d-\d{2}-\d{3}", re.IGNORECASE)
+APPROVED_NOTICE_NO = "L-2026-12-004"
+
+
+def find_bad_notice_codes(text: str) -> List[str]:
+    return [c for c in NOTICE_CODE_RE.findall(str(text or "")) if c.upper() != APPROVED_NOTICE_NO]
 
 LEGAL_EXEMPTIONS = [
     "보험설계사 위촉 모집(근로자 채용 공고 아님 · 개인사업자 위촉계약)",
@@ -251,7 +256,11 @@ def main() -> int:
                     uncond_150_count += 1
                     errors.append(f"[Poster 미조건 150만] {fname}:{u_name} -> {u_txt}")
 
-        # 공고번호 미표기('') 시 관리번호 0건 확인
+        # 대표님 확정 공고번호(L-2026-12-004) 표기 및 오류 관리번호(L-2026-08-004 등) 0건 확인
+        bad_txt_codes = find_bad_notice_codes(txt)
+        if bad_txt_codes:
+            notice_code_hits += len(bad_txt_codes)
+            errors.append(f"[Poster 미승인/구 공고번호 잔존] {fname}: {bad_txt_codes}")
         if not notice_no:
             if NOTICE_CODE_RE.search(txt) or ("공고번호" in txt):
                 notice_code_hits += 1
@@ -281,6 +290,12 @@ def main() -> int:
 
         # HTML/CSS 정적 실측: UI linear-gradient 0건 · -webkit-background-clip: text 0건 (사진 페이드 .scrim / .p3-tint 제외)
         html_doc = _render_html_document(spec)
+        if notice_no == APPROVED_NOTICE_NO:
+            expected_badge = f"공고번호 {APPROVED_NOTICE_NO}"
+            bad_html_codes = find_bad_notice_codes(html_doc)
+            if (expected_badge not in html_doc) or bad_html_codes:
+                notice_code_hits += 1
+                errors.append(f"[Poster HTML 공고번호 누락/오류] {fname}: expected={expected_badge!r}, bad={bad_html_codes}")
         style_m = re.search(r"<style>(.*?)</style>", html_doc, re.S)
         style_txt = style_m.group(1) if style_m else ""
         for raw_line in style_txt.splitlines():
@@ -355,11 +370,12 @@ def main() -> int:
     manifest_slots = 0
     sha_mismatch = 0
     manifest_violations = 0
-    if notice_no != "" or ann_no != "":
-        errors.append(f"[Manifest notice_number 비어있지 않음] notice={notice_no!r}, ann={ann_no!r}")
+    if notice_no != APPROVED_NOTICE_NO or ann_no != APPROVED_NOTICE_NO:
+        errors.append(f"[Manifest notice_number 불일치] notice={notice_no!r}, ann={ann_no!r}, expected={APPROVED_NOTICE_NO!r}")
 
-    if NOTICE_CODE_RE.search(json.dumps(manifest, ensure_ascii=False)):
-        errors.append("[Manifest L-202* 관리번호 잔존]")
+    bad_manifest_codes = find_bad_notice_codes(json.dumps(manifest, ensure_ascii=False))
+    if bad_manifest_codes:
+        errors.append(f"[Manifest 미승인/구 관리번호 잔존] {bad_manifest_codes}")
 
     contact_obj = manifest.get("contact") or {}
     if contact_obj.get("manager") != "위촉담당자" or contact_obj.get("kakao"):
@@ -442,8 +458,9 @@ def main() -> int:
     engine_violations = len(ev)
     if ev:
         errors.append(f"[Engine 카피 금지어] {ev}")
-    if NOTICE_CODE_RE.search(engine_blob):
-        errors.append("[Engine L-202* 관리번호 잔존]")
+    bad_engine_codes = find_bad_notice_codes(engine_blob)
+    if bad_engine_codes:
+        errors.append(f"[Engine 미승인/구 관리번호 잔존] {bad_engine_codes}")
     if ("교육이수" not in engine_blob) or ("1차월" not in engine_blob) or ("조건 충족 시" not in engine_blob) or ("실적조건 없음" in engine_blob):
         errors.append("[Engine 교육비 기준 누락/오류]")
     if "7층 라이나원 IMC센터" not in engine_blob or '"09"' not in engine_blob:
@@ -459,8 +476,9 @@ def main() -> int:
     if os.path.exists(SPEC_PATH):
         with open(SPEC_PATH, "r", encoding="utf-8") as sf:
             spec_txt = sf.read()
-        if NOTICE_CODE_RE.search(spec_txt):
-            errors.append("[SPEC L-202* 관리번호 잔존]")
+        bad_spec_codes = find_bad_notice_codes(spec_txt)
+        if bad_spec_codes:
+            errors.append(f"[SPEC 미승인/구 관리번호 잔존] {bad_spec_codes}")
         for old_seq in ("103289", "103290", "103291"):
             if old_seq in spec_txt:
                 errors.append(f"[SPEC 구 공고번호 잔존] {old_seq}")
