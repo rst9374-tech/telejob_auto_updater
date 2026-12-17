@@ -1,7 +1,7 @@
 # COMPLIANCE_AND_DESIGN_SPEC — 라이나원(직영) 리쿠르팅 포스터 심의 · 디자인 · 시각검수 1-SOT 표준
 
 > **적용 대상**: `C:\Users\김성규\Desktop\HASTE-DATA\05_텔레잡\` (24종 포스터 · `campaigns_manifest.json` · `telejob_engine.py` · 텔레잡/텔레몬/보험영업잡 전 플랫폼)  
-> **기준 버전**: `v3.6.8+` · `2027-01-v5-unified-emerald-gold` · **해상도 규격**: `896×1200px` JPEG (Headless Chrome `2×` HiDPI `1792×2400` 렌더링 후 Lanczos 다운샘플링)  
+> **기준 버전**: `v3.6.9` (`2027-01-v6-3theme-christmas-promo` · 3색 크리스마스 컨셉 차별화 · AI 가짜 시설사진 0건 · `p0` 전용 모델 · 홍보 포스터 대형 타이포) · **해상도 규격**: `896×1200px` JPEG (Headless Chrome `2×` HiDPI `1792×2400` 렌더링 후 Lanczos 다운샘플링)  
 > **보안 원칙 (`[Lock 17]`)**: 계정 ID, 비밀번호, 쿠키, 토큰, 개인 실명, 전화번호, 카카오톡 ID 등 PII/인증정보 일체 문서·채팅·로그 비노출 (포스터 렌더링 시 연락처는 로컬 보안 설정/매니페스트 런타임 값만 주입)
 
 ---
@@ -39,34 +39,27 @@
 
 ---
 
-## 3. HTML5+CSS3 상업용 매거진 단일 브랜드 시스템 (24종 전량 100% 통일 · 무여백 규격)
+## 3. HTML5+CSS3 3색 크리스마스 홍보 포스터 시스템 (`v3.6.9` · `Spec #54 §4.7`)
 
-- **단일 브랜드 통일 절대 원칙**: 첫 번째(`p0`) 메인 컨셉의 컬러·타이포·카드·CTA·필수고지 시스템을 나머지 `p1~p5` 및 병행 공고(`case1~9` · `tmon`) **전량 24장에 100% 통일 적용**한다 (공고/케이스 간 네이비·테라코타 등 이질적 색계열 분리 금지).
-- **시그니처 팔레트**:
-  - 딥 포레스트 에메랄드 (`#0D3B2E` ~ `#07231B`)
-  - 샴페인 골드 (`#E6C26B` ~ `#C99B3B`, 카드 `1.5px solid rgba(212,175,55,0.45)` 헤어라인 · CTA 그라디언트 바 · 빅넘버 메탈릭 골드 타이포)
-  - 웜 아이보리 (`#FDFBF5`, 크림 프레임 카드 및 고대비 텍스트)
-  - 크림슨 포인트 (`#B8293D`, 핵심 강조 배지 · 교육비 티켓 스트립 · Q 배지)
-- **공통 UI 컴포넌트 통일 (24장 동일 스타일)**:
-  - 상단 배지 필: 딥에메랄드 + 샴페인 골드 `1.5px` 테두리 + 골드/아이보리 텍스트
-  - 하단 CTA 바: 전 24장 동일한 **샴페인 골드 그라디언트 바 + 딥에메랄드 Bold 텍스트(`지원 문의 ... · 위촉담당자`)**
-  - 하단 필수고지: 전 24장 동일한 **딥에메랄드 다크 박스 + 골드 테두리 + 화이트 `22px+` Bold**
-- **렌더 엔진**: Chrome Headless(`--headless=new --force-device-scale-factor=2 --window-size=896,1200`) + 로컬 변수형 한글 폰트(`NotoSansKR-VF.ttf` `100~900` · `Malgun Gothic`) → `1792×2400` 2× PNG 렌더링 후 Pillow Lanczos 리샘플링으로 `896×1200` JPEG(quality `94`) 생성.
-- **케이스별 통일 비주얼 매핑 (`assets_v5/` & `_ota_repo/assets_v5/` 내장)**:
-  - **`case1` (`#103339` 프로신입) & `tmon` (`#20003`)**:
-    - `p0`(메인): `detail_p4_santa_model.jpg` (**산타모자 여성 모델 · 딥에메랄드 크리스마스 메인**, 우측 인물·손짓 무가림 + 좌상단 제목/배지 + 좌측/하단 다크에메랄드 글래스 카드)
-    - `p1`: `detail_p1_frame.jpg` (솔가지·오너먼트 크림 프레임 + 딥에메랄드 타임라인)
-    - `p2`: `detail_p2_consultants.jpg` (겨울 남녀 컨설턴트+트리 배너 + 딥에메랄드/골드 Q&A 말풍선)
-    - `p3`: `detail_p3_giftbox.jpg` (딥에메랄드 벨벳·선물상자·오너먼트 + 대형 골드 빅넘버·2×2 벤토)
-    - `p4`: `detail_p4_wreath.jpg` (유칼립투스·솔가지 리스 + 딥에메랄드/골드 번호 체크카드 `01~04`)
-    - `p5`: `detail_p5_office.jpg` (트리 있는 광화문 센터 라운지 배너 + 딥에메랄드/골드 3단 SVG 인프라 카드)
-  - **`case2` (`#103340` 경력 6,000%)**:
-    - `p0`(메인): `detail_p3_giftbox.jpg` (딥에메랄드 솔가지·선물상자 메인 + 초대형 골드 `총 6,000%`)
-    - `p1`: `detail_p1_frame.jpg` · `p2`: `detail_p2_consultants.jpg` · `p3`: `detail_p4_santa_model.jpg` (산타모자 여성 모델 특별 프로모션) · `p4`: `detail_p4_wreath.jpg` · `p5`: `detail_p5_office.jpg`
-  - **`case3` (`#103341` 주5일 광화문 영업)**:
-    - `p0`(메인): `main_case3.jpg` (딥에메랄드 광화문 야경·헤드셋·커피 메인)
-    - `p1`: `detail_p1_frame.jpg` · `p2`: `detail_p2_consultants.jpg` · `p3`: `detail_p3_giftbox.jpg` · `p4`: `detail_p4_santa_model.jpg` (산타모자 여성 모델 프로신입/추천) · `p5`: `detail_p5_office.jpg`
-- **하단 여백·밀도 원칙**: `1200px` 세로 높이를 Flex/Grid 레이아웃으로 빈틈없이 채워 **하단 빈 흰 여백 0%** 유지, 장식(솔가지·리스·산타모자 인물·선물상자·헤드셋/커피) 가림·글자 겹침 0건 유지.
+- **3대 공고 크리스마스 컨셉 차별화 × 공고 내부 세트 통일**: 3개 공고는 크리스마스 무드를 공유하되 각 공고 고유 컬러·비주얼 컨셉을 명확히 차별화하고, 각 공고 내부 6장(`p0` + `p1~p5`)은 상단 배지·카드 테두리·하단 CTA바·`22px+ Bold` 필수고지까지 동일 컨셉으로 100% 세트 통일한다:
+  1. **공고 1 (`case1` `#103339` 프로신입·1,600만 + 텔레몬 `#20003`, `case4·case7`) — `THEME_A_EMERALD` (포레스트 에메랄드 `#0D3B2E` × 샴페인 골드 `#E6C26B` × 크림슨 `#B8293D` × 웜크림 `#FDFBF5`)**
+     - `p0` (모델 전용): `detail_p4_santa_model.jpg` (산타모자 미소 여성 모델)
+     - `p1·p5`: `detail_p1_frame.jpg` (웜크림 솔가지·골드/레드볼) · `p2·p4`: `detail_p4_wreath.jpg` (유칼립투스 리스) · `p3`: `detail_p3_giftbox.jpg` (딥에메랄드 벨벳·선물상자)
+  2. **공고 2 (`case2` `#103340` 경력 6,000%·매월 50%·미체결DB, `case5·case8`) — `THEME_B_BURGUNDY` (럭셔리 버건디 `#4A0E1C` × 샴페인 골드 `#F0CA7A` × 루비 `#9E1F32` × 로즈아이보리 `#FDF8F5`)**
+     - `p0` (모델 전용): `concept_b_model.jpg` (딥버건디 벨벳·솔가지·골드볼 + 정장 남성 모델)
+     - `p1·p2·p4·p5`: `concept_b_cream_frame.jpg` (로즈아이보리 + 새틴 버건디 리본·솔가지·레드 베리 테두리)
+     - `p3`: `detail_p3_giftbox.jpg` + CSS 딥버건디 방사형 비네트 레이어(`#4A0E1C`)
+  3. **공고 3 (`case3` `#103341` 광화문 주5일 자율영업·동의콜, `case6·case9`) — `THEME_C_NAVY` (로열 네이비 `#0E2342` × 실버·샴페인 골드 `#F2D280` × 스틸블루 `#1E4D8C` × 아이스화이트 `#F4F8FD`)**
+     - `p0` (모델 전용): `concept_c_model.jpg` (딥로열네이비·골드 보케 태블릿 모델 + 상단 SVG 화이트 눈꽃/실버 스타)
+     - `p1·p2·p4·p5`: `concept_c_light_frame.jpg` (아이스화이트 + 프로스트 솔가지·눈꽃·네이비 오너먼트)
+     - `p3`: `detail_p3_giftbox.jpg` + CSS 딥로열네이비 방사형 비네트(`#0E2342`) + SVG 실버/골드 눈꽃 포인트
+- **홍보 포스터 대형 타이포그래피 위계 (`weight 900`, 자간 `-0.04em`)**:
+  - `p0` 좌상단 히어로 핵심 숫자/후킹 문구: **`76px ~ 96px`** 메탈릭 골드 그라디언트 + 다층 드롭섀도 (`최대 1,600만` / `월 150만원!` / `총 6,000%!` / `10:00~17:30`)
+  - `p3` 중앙 빅넘버 디스플레이: **`100px ~ 120px`** 초대형
+  - `p1·p2·p4·p5` 상단 헤드라인 **`48px ~ 62px`** + 카드 내 핵심 금액 **`36px ~ 48px` Bold**
+- **AI 가짜 오피스 사진 영구 금지 (`0건`) & 인물 `p0` 전용**: `detail_p5_office.jpg`, `detail_p2_consultants.jpg`, `main_case3.jpg` 영구 삭제 유지. 상세 `p1~p5`에는 인물 모델 배치 금지(`0건`).
+- **하단 여백·밀도 · 필수UI 원칙**: 전 24종 동일한 `1200px` 여백 `0%` Flex/Grid, 테마 통일 골드 그라디언트 CTA 바 + 다크 고대비 `22px+ Bold` 3줄 필수고지, 소형 KPI 박스 1글자 래핑 `0건` 유지.
+- **렌더 엔진**: Chrome Headless(`--headless=new --force-device-scale-factor=2 --window-size=896,1200`) + `NotoSansKR-VF.ttf` → `1792×2400` 2× PNG 후 Pillow Lanczos 리샘플링으로 `896×1200` JPEG(quality `94`) 생성.
 
 ---
 
@@ -74,6 +67,7 @@
 
 1. **자동 정적·컴플라이언스 Gate (`verify_lina_compliance.py` `EXIT 0`)**
    - 금지어·오기재(`GS홈쇼핑`, `등원`, `5시반`, `환경/혜택`, `월150만보장`, 실명/카톡ID) **0건**
+   - 가짜 오피스/시설 사진(`detail_p5_office.jpg`, `detail_p2_consultants.jpg`, `main_case3.jpg`) `assets_v5/`·렌더링 **0건**, 인물 모델 `p0` 전용(`p1~p5` 인물 `0건`) 확인
    - 개별 블록 단위 미조건 교육비 `0건`, 미조건 150만 `0건`, `위촉담당자` CTA 불일치 `0건`
    - 24종 JPEG 실규격 `896×1200` 일치, `campaigns_manifest.json` `54슬롯` SHA-256 100% 일치
    - `designs/design_url_cache.json` 초기화 및 신규 업로드 URL 매핑 확인

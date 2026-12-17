@@ -111,6 +111,7 @@ def flatten_spec_text(spec: Dict) -> str:
         spec.get("sub_line", ""),
         spec.get("banner_strip", ""),
         spec.get("highlight_box", ""),
+        spec.get("location_bar", ""),
         *MANDATORY_FOOTER_LINES,
     ]
     for kb in spec.get("kpi_badges", []):
@@ -151,6 +152,15 @@ def main() -> int:
     footer_missing_count = 0
     typo_hits = 0
     dim_fail_count = 0
+    removed_asset_hits = 0
+    model_scope_violations = 0
+
+    forbidden_fake_assets = ("detail_p5_office.jpg", "detail_p2_consultants.jpg", "main_case3.jpg")
+    assets_dir = os.path.join(BASE_DIR, "assets_v5")
+    for fa in forbidden_fake_assets:
+        if os.path.exists(os.path.join(assets_dir, fa)):
+            removed_asset_hits += 1
+            errors.append(f"[가짜 오피스/시설 에셋 잔존] assets_v5/{fa}")
 
     for fname, spec in sorted(specs.items()):
         txt = flatten_spec_text(spec)
@@ -174,8 +184,35 @@ def main() -> int:
             units.append(("sub_line", str(spec["sub_line"])))
         if spec.get("banner_strip"):
             units.append(("banner_strip", str(spec["banner_strip"])))
+        asset_name = str(spec.get("asset", "") or "")
+        tpl_name = str(spec.get("template", "") or "")
+        if asset_name in forbidden_fake_assets:
+            removed_asset_hits += 1
+            errors.append(f"[Poster 가짜 오피스 에셋 사용] {fname}: {asset_name}")
+        p0_models = ("detail_p4_santa_model.jpg", "concept_b_model.jpg", "concept_c_model.jpg")
+        detail_frames = (
+            "detail_p1_frame.jpg",
+            "detail_p4_wreath.jpg",
+            "detail_p3_giftbox.jpg",
+            "concept_b_cream_frame.jpg",
+            "concept_c_light_frame.jpg",
+        )
+        if fname.endswith("_p0.jpg"):
+            if tpl_name != "p0_promo_model" or asset_name not in p0_models:
+                model_scope_violations += 1
+                errors.append(f"[Poster p0 전용 모델 규칙 위반] {fname}: tpl={tpl_name}, asset={asset_name}")
+        else:
+            if tpl_name == "p0_promo_model" or asset_name in p0_models:
+                model_scope_violations += 1
+                errors.append(f"[Poster 상세페이지(p1~p5) 인물 모델 금지 위반] {fname}: tpl={tpl_name}, asset={asset_name}")
+            if asset_name not in detail_frames:
+                model_scope_violations += 1
+                errors.append(f"[Poster 상세페이지(p1~p5) 비표준 배경 사용] {fname}: {asset_name}")
+
         if spec.get("highlight_box"):
             units.append(("highlight_box", str(spec["highlight_box"])))
+        if spec.get("location_bar"):
+            units.append(("location_bar", str(spec["location_bar"])))
         for ci, c in enumerate(spec.get("cards", [])):
             if c.get("bullets"):
                 for bi, btxt in enumerate(c["bullets"]):
@@ -385,6 +422,8 @@ def main() -> int:
         "footer_missing_count": footer_missing_count,
         "typo_hits": typo_hits,
         "dim_fail_count": dim_fail_count,
+        "removed_asset_hits": removed_asset_hits,
+        "model_scope_violations": model_scope_violations,
         "sha_mismatch": sha_mismatch,
         "manifest_violations": manifest_violations,
         "engine_violations": engine_violations,

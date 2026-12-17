@@ -13,6 +13,7 @@ import hashlib
 import html
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -45,23 +46,154 @@ MANDATORY_FOOTER_LINES = [
     "※ 교육비 및 각종 지원 혜택은 교육이수·위촉 후 1차월 등 일정 조건 충족 시 적용됩니다.",
 ]
 
-# 전 24종 단일 브랜드 토큰 (딥 포레스트 에메랄드 × 샴페인 골드 × 웜 아이보리 × 크림슨 포인트)
-BRAND = {
-    "emerald_dark": "#07231B",
-    "emerald_mid": "#0D3B2E",
-    "emerald_glass": "rgba(7, 35, 27, 0.84)",
-    "emerald_footer": "rgba(6, 26, 20, 0.94)",
-    "gold_bright": "#E6C26B",
-    "gold_deep": "#C99B3B",
-    "gold_border": "rgba(212, 175, 55, 0.48)",
-    "gold_border_strong": "rgba(230, 194, 107, 0.72)",
-    "ivory": "#FDFBF5",
-    "ivory_text": "#FFFDF7",
-    "crimson": "#B8293D",
-    "crimson_bg": "linear-gradient(90deg, rgba(184,41,61,0.94) 0%, rgba(136,24,42,0.94) 100%)",
-    "cta_bg": "linear-gradient(90deg, #E6C26B 0%, #FFE6A6 50%, #C99B3B 100%)",
-    "cta_fg": "#07231B",
+# 3대 공고 크리스마스 컨셉 컬러·에셋 매트릭스 (공고별 컨셉 차별화 · 공고 내부 100% 통일)
+THEMES: Dict[str, Dict[str, Any]] = {
+    "THEME_A_EMERALD": {
+        "label": "에메랄드 · 프로신입",
+        "name": "크리스마스 포레스트 에메랄드 × 샴페인 골드",
+        "dark": "#07231B",
+        "mid": "#0D3B2E",
+        "mid_light": "#124B3B",
+        "glass": "rgba(7, 35, 27, 0.85)",
+        "footer_bg": "rgba(6, 26, 20, 0.95)",
+        "badge_bg": "rgba(13, 59, 46, 0.92)",
+        "gold_bright": "#E6C26B",
+        "gold_deep": "#C99B3B",
+        "gold_grad": "linear-gradient(180deg, #FFF7D6 0%, #E6C26B 48%, #C99B3B 100%)",
+        "gold_border": "rgba(212, 175, 55, 0.50)",
+        "gold_border_strong": "rgba(230, 194, 107, 0.80)",
+        "ivory": "#FDFBF5",
+        "ivory_text": "#FFFDF7",
+        "card_light": "rgba(253, 251, 245, 0.96)",
+        "scrim_light_top": "253, 251, 245",
+        "scrim_light_bot": "248, 243, 233",
+        "scrim_dark_rgb": "7, 35, 27",
+        "scrim_deep_rgb": "5, 20, 16",
+        "body_text": "#1c2b25",
+        "sub_text": "#384d45",
+        "accent": "#B8293D",
+        "accent_bg": "linear-gradient(90deg, rgba(184,41,61,0.96) 0%, rgba(136,24,42,0.96) 100%)",
+        "cta_bg": "linear-gradient(90deg, #E6C26B 0%, #FFE6A6 50%, #C99B3B 100%)",
+        "cta_fg": "#07231B",
+        "assets": {
+            "p0": "detail_p4_santa_model.jpg",
+            "p1": "detail_p1_frame.jpg",
+            "p2": "detail_p4_wreath.jpg",
+            "p3": "detail_p3_giftbox.jpg",
+            "p4": "detail_p4_wreath.jpg",
+            "p5": "detail_p1_frame.jpg",
+        },
+        "p3_vignette": "",
+        "snow_decor": False,
+        "head_top_margin": 144,
+        "model_obj_pos": "72% top",
+    },
+    "THEME_B_BURGUNDY": {
+        "label": "버건디 · 경력 6000%",
+        "name": "럭셔리 크리스마스 버건디·와인 × 샴페인 골드",
+        "dark": "#2F0610",
+        "mid": "#4A0E1C",
+        "mid_light": "#641528",
+        "glass": "rgba(47, 6, 16, 0.86)",
+        "footer_bg": "rgba(38, 4, 12, 0.96)",
+        "badge_bg": "rgba(74, 14, 28, 0.92)",
+        "gold_bright": "#F0CA7A",
+        "gold_deep": "#C8943A",
+        "gold_grad": "linear-gradient(180deg, #FFF7DB 0%, #F0CA7A 48%, #C8943A 100%)",
+        "gold_border": "rgba(240, 202, 122, 0.50)",
+        "gold_border_strong": "rgba(240, 202, 122, 0.82)",
+        "ivory": "#FDF8F5",
+        "ivory_text": "#FFFDF9",
+        "card_light": "rgba(253, 248, 245, 0.96)",
+        "scrim_light_top": "253, 248, 245",
+        "scrim_light_bot": "247, 238, 233",
+        "scrim_dark_rgb": "47, 6, 16",
+        "scrim_deep_rgb": "32, 3, 10",
+        "body_text": "#2d171c",
+        "sub_text": "#59333b",
+        "accent": "#9E1F32",
+        "accent_bg": "linear-gradient(90deg, rgba(158,31,50,0.96) 0%, rgba(112,18,34,0.96) 100%)",
+        "cta_bg": "linear-gradient(90deg, #F0CA7A 0%, #FFEBC2 50%, #D29E44 100%)",
+        "cta_fg": "#2F0610",
+        "assets": {
+            "p0": "concept_b_model.jpg",
+            "p1": "concept_b_cream_frame.jpg",
+            "p2": "concept_b_cream_frame.jpg",
+            "p3": "detail_p3_giftbox.jpg",
+            "p4": "concept_b_cream_frame.jpg",
+            "p5": "concept_b_cream_frame.jpg",
+        },
+        "p3_vignette": "radial-gradient(ellipse 84% 66% at 50% 48%, rgba(74, 14, 28, 0.96) 0%, rgba(62, 10, 22, 0.90) 56%, rgba(47, 6, 16, 0.36) 84%, rgba(36, 4, 12, 0.14) 100%)",
+        "snow_decor": False,
+        "head_top_margin": 158,
+        "model_obj_pos": "72% top",
+    },
+    "THEME_C_NAVY": {
+        "label": "로열네이비 · 주5일 자율",
+        "name": "윈터 화이트 · 로열 네이비 크리스마스 × 실버·샴페인 골드",
+        "dark": "#08172E",
+        "mid": "#0E2342",
+        "mid_light": "#163561",
+        "glass": "rgba(8, 23, 46, 0.86)",
+        "footer_bg": "rgba(6, 17, 36, 0.96)",
+        "badge_bg": "rgba(14, 35, 66, 0.92)",
+        "gold_bright": "#F2D280",
+        "gold_deep": "#C8A858",
+        "gold_grad": "linear-gradient(180deg, #FFFBE8 0%, #F2D280 48%, #C4A45A 100%)",
+        "gold_border": "rgba(242, 210, 128, 0.50)",
+        "gold_border_strong": "rgba(242, 210, 128, 0.82)",
+        "ivory": "#F4F8FD",
+        "ivory_text": "#FFFFFF",
+        "card_light": "rgba(244, 248, 253, 0.96)",
+        "scrim_light_top": "244, 248, 253",
+        "scrim_light_bot": "234, 241, 250",
+        "scrim_dark_rgb": "8, 23, 46",
+        "scrim_deep_rgb": "5, 15, 32",
+        "body_text": "#142338",
+        "sub_text": "#354b6b",
+        "accent": "#1E4D8C",
+        "accent_bg": "linear-gradient(90deg, rgba(30,77,140,0.96) 0%, rgba(19,52,98,0.96) 100%)",
+        "cta_bg": "linear-gradient(90deg, #F2D280 0%, #FFF2CC 50%, #C8A858 100%)",
+        "cta_fg": "#08172E",
+        "assets": {
+            "p0": "concept_c_model.jpg",
+            "p1": "concept_c_light_frame.jpg",
+            "p2": "concept_c_light_frame.jpg",
+            "p3": "detail_p3_giftbox.jpg",
+            "p4": "concept_c_light_frame.jpg",
+            "p5": "concept_c_light_frame.jpg",
+        },
+        "p3_vignette": "radial-gradient(ellipse 84% 66% at 50% 48%, rgba(14, 35, 66, 0.96) 0%, rgba(10, 26, 52, 0.90) 56%, rgba(8, 23, 46, 0.42) 84%, rgba(5, 15, 32, 0.18) 100%)",
+        "snow_decor": True,
+        "head_top_margin": 144,
+        "model_obj_pos": "72% top",
+    },
 }
+
+BRAND = THEMES["THEME_A_EMERALD"]
+
+CASE_THEME_PREFIX = {
+    "case1_": "THEME_A_EMERALD",
+    "case4_": "THEME_A_EMERALD",
+    "case7_": "THEME_A_EMERALD",
+    "case2_": "THEME_B_BURGUNDY",
+    "case5_": "THEME_B_BURGUNDY",
+    "case8_": "THEME_B_BURGUNDY",
+    "case3_": "THEME_C_NAVY",
+    "case6_": "THEME_C_NAVY",
+    "case9_": "THEME_C_NAVY",
+}
+
+
+def _theme_id_for_file(fname: str) -> str:
+    for prefix, tid in CASE_THEME_PREFIX.items():
+        if fname.startswith(prefix):
+            return tid
+    return "THEME_A_EMERALD"
+
+
+def _theme_asset(fname: str, slot: str) -> str:
+    return THEMES[_theme_id_for_file(fname)]["assets"][slot]
 
 SVGS = {
     "spark": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>',
@@ -105,10 +237,22 @@ def _esc(val: Any) -> str:
     return html.escape(str(val or ""), quote=True)
 
 
+_KEY_NUM_RE = re.compile(
+    r"(최대\s*1,600만(?:원)?|총\s*6,000%|6,000%|월\s*150만(?:원)?|200~280만(?:원)?|200만(?:원)?|10:00~17:30|100%|90만(?:원)?|40만(?:원)?)"
+)
+
+
+def _pop_numbers_html(val: Any) -> str:
+    return _KEY_NUM_RE.sub(r'<span class="num-pop">\1</span>', _esc(val))
+
+
 def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[str, Dict[str, Any]]:
     """
-    24개 고유 포스터 JPEG(case1~9_p0 + case1~3_p1~p5)에 대한 구조화 명세 생성.
-    전 24종 딥 포레스트 에메랄드 × 샴페인 골드 × 웜 아이보리 × 크림슨 단일 브랜드 시스템 적용.
+    24개 고유 포스터 JPEG(case1~9_p0 + case1~3_p1~p5)에 대한 3색 크리스마스 홍보 포스터 명세 생성.
+    - THEME_A_EMERALD (#103339·텔레몬 #20003·case4·case7): 포레스트 에메랄드 × 샴페인 골드
+    - THEME_B_BURGUNDY (#103340·case5·case8): 럭셔리 버건디/와인 × 샴페인 골드
+    - THEME_C_NAVY (#103341·case6·case9): 로열 네이비 · 윈터 화이트 × 실버골드
+    - 사람 모델: p0(첫 페이지 9종) 전용 / 상세 p1~p5 모델 0% · AI 가짜 오피스 사진 0%
     """
     contact = manifest.get("contact") or {}
     phone = str(contact.get("phone", "")).strip()
@@ -123,19 +267,21 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
     cta_staff = fmt_cta("위촉담당자")
     specs: Dict[str, Dict[str, Any]] = {}
 
-    # ── 9종 p0 메인 커버 포스터 (그룹1: 산타모자 모델 / 그룹2: 선물상자 6000% / 그룹3: 광화문 야경) ─
+    # ── 9종 p0 메인 커버 포스터 (각 테마별 스튜디오 모델 · 72~92px 홍보 포스터 대형 타이포) ────
     specs["case1_p0.jpg"] = {
         "file": "case1_p0.jpg",
-        "template": "santa_glass",
-        "asset": "detail_p4_santa_model.jpg",
+        "theme": "THEME_A_EMERALD",
+        "template": "p0_promo_model",
+        "asset": _theme_asset("case1_p0.jpg", "p0"),
         "badge_left": "라이나생명 OB채널 · 라이나원(직영)",
         "notice_no": notice_no,
-        "kicker": "27년 1월 위촉자 특별 정착 지원",
-        "hero_lines": ["프로신입 최대 1,600만", "경력 총 6,000% 지원!"],
-        "sub_line": "교육비 200만원(교육이수·위촉 후 1차월 지급, 조건 충족 시) · 추천 적용",
+        "kicker": "27년 1월 프로신입 특별 정착",
+        "hero_lines": ["프로신입 전직소득 지원", "최대 1,600만"],
+        "mega_px": 84,
+        "sub_line": "월 150만 보장(월 1건·조건 충족 시) · 교육비 200만(교육이수·1차월 지급, 조건 충족 시)",
         "kpi_badges": [
             {"label": "월 1건·조건 충족 시", "value": "월 150만"},
-            {"label": "경력 우대", "value": "총 6,000%"},
+            {"label": "전직소득 구간별", "value": "최대 1,600만"},
         ],
         "banner_strip": "교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "cards": [
@@ -150,68 +296,69 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case2_p0.jpg"] = {
         "file": "case2_p0.jpg",
-        "template": "p3_giftbox",
-        "asset": "detail_p3_giftbox.jpg",
+        "theme": "THEME_B_BURGUNDY",
+        "template": "p0_promo_model",
+        "asset": _theme_asset("case2_p0.jpg", "p0"),
         "badge_left": "라이나생명 OB채널 · 27년 1월 경력 위촉",
         "notice_no": notice_no,
-        "kicker": "27년 1월 경력자 특별 시책",
-        "hero_lines": ["1~3차년 장기 정착 우대", "경력 총 6,000% 지급!"],
-        "sub_line": "1차년 매월 50% · 2차년 350% · 3차년 100% (일정 조건 충족 시)",
+        "kicker": "생·손보 경력자 특별 시책",
+        "hero_lines": ["1~3차년 생·손보 경력 우대", "총 6,000%!"],
+        "mega_px": 90,
+        "sub_line": "1차년 매월 50% · 2차년 350% · 3차년 100% + 직영 미체결 DB 배정",
+        "kpi_badges": [
+            {"label": "1~3차년 경력 우대", "value": "총 6,000%"},
+            {"label": "1차년 매월 지급", "value": "MMP 50%"},
+        ],
         "banner_strip": "신입 교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
-        "big_numbers": [
-            {"num": "총 6,000%", "sub": "1~3차년 생·손보 경력 우대"},
-            {"num": "최대 1,600만", "sub": "프로신입 전직소득 지원"},
-        ],
         "cards": [
-            {"badge": "1차년 · 매월 지급", "big": "MMP 50%", "sub": "실적 1~12차월 (연 600%)", "icon": "award"},
-            {"badge": "2~3차년 · 장기 정착", "big": "350% + 100%", "sub": "2차년 4,200% · 3차년 1,200%", "icon": "spark"},
-            {"badge": "지인 추천 혜택", "big": "최대 90만원", "sub": "프로신입 90만 · 경력 40만", "icon": "gift"},
-            {"badge": "센터 영업 인프라", "big": "미체결 DB 제공", "sub": "10:00~17:30 중심 자율 활동", "icon": "building"},
+            {"pill": "01", "badge": "1차년 매월 50% (연 600%)", "text": "실적 1~12차월 매월 정착 우대 · 2차년 350% + 3차년 100%", "icon": "award"},
+            {"pill": "02", "badge": "교육비 200만원 지급", "text": "교육이수·위촉 후 1차월 지급 (조건 충족 시) · 신입 정착비 200~280만", "icon": "book"},
+            {"pill": "03", "badge": "프로신입 월 150만 보장", "text": "월 1건 이상·조건 충족 시 보장수당 + 전직소득 최대 1,600만원", "icon": "shield"},
+            {"pill": "04", "badge": "지인추천 & 미체결 DB", "text": "지인추천 프로신입 90만 / 경력 40만 · 직영 동의콜 DB 100% 배정", "icon": "gift"},
         ],
+        "highlight_box": "생·손보 경력 총 6,000% 우대  |  동의콜·미체결 DB 100% 배정",
         "cta": cta_staff,
     }
 
     specs["case3_p0.jpg"] = {
         "file": "case3_p0.jpg",
-        "template": "p0_gwanghwamun",
-        "asset": "main_case3.jpg",
-        "badge_left": "라이나원(직영) IMC센터 · 1월 위촉",
+        "theme": "THEME_C_NAVY",
+        "template": "p0_promo_model",
+        "asset": _theme_asset("case3_p0.jpg", "p0"),
+        "badge_left": "라이나원(직영) IMC센터 · 주 5일 자율",
         "notice_no": notice_no,
-        "kicker": "새해에도 여유롭게 시작하는 주 5일 자율 영업!",
-        "hero_lines": ["10:00~17:30 중심", "여유로운 자율 영업!"],
-        "sub_line": "센터 운영시간 내 자율 활동 · 광화문 라이나타워 7층 · 동의콜/미체결 DB 지원",
+        "kicker": "아침 여유 · 광화문 주 5일!",
+        "hero_lines": ["라이나원 자율 영업 타임", "10:00~17:30"],
+        "mega_px": 78,
+        "sub_line": "센터 운영시간 내 자율 활동 · 광화문 라이나타워 7층 · 직영 DB 배정",
+        "kpi_badges": [
+            {"label": "주 5일 자유 영업", "value": "10시~17시30분"},
+            {"label": "지인영업 부담 ZERO", "value": "직영DB 100%"},
+        ],
         "banner_strip": "교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "cards": [
-            {
-                "badge": "혜택 1 · 신입 / 프로신입 정착 지원",
-                "bullets": [
-                    "신입 교육비 200만원 (교육이수 및 위촉 후 1차월에 지급 · 조건 충족 시)",
-                    "신입 정착지원비 200~280만원 (4·7차월 분할) / 7차월 최대 200만 (조건 충족 시)",
-                    "프로신입 월 150만원 보장수당(월 1건 이상·조건 충족 시) + 최대 1,600만원",
-                ],
-            },
-            {
-                "badge": "혜택 2 · 경력 6,000% & DB 지원",
-                "bullets": [
-                    "생·손보 경력 1~3차년 총 6,000% (1차년 50% · 2차년 350% · 3차년 100%)",
-                    "지인 영업 부담 없는 동의콜·미체결 DB 100% 배정 (지인추천 최대 90만)",
-                ],
-            },
+            {"pill": "01", "badge": "주 5일 자유 영업", "text": "10:00~17:30 중심 자율 활동 · 광화문 7층 · 유사시 재택 가능", "icon": "clock"},
+            {"pill": "02", "badge": "교육비 200만원 지급", "text": "교육이수·위촉 후 1차월 지급 (조건 충족 시) · 신입 정착비 200~280만", "icon": "book"},
+            {"pill": "03", "badge": "프로신입 월 150만 보장", "text": "월 1건 이상·조건 충족 시 보장수당 + 전직소득 최대 1,600만원", "icon": "shield"},
+            {"pill": "04", "badge": "경력 6,000% & 직영 DB", "text": "1~3차년 총 6,000%(50%+350%+100%) · 동의콜·미체결 DB 배정", "icon": "award"},
         ],
+        "highlight_box": "광화문 라이나타워 7층 · 10:00~17:30 중심 자유 영업 (유사시 재택 가능)",
         "cta": cta_staff,
     }
 
     specs["case4_p0.jpg"] = {
         "file": "case4_p0.jpg",
-        "template": "santa_glass",
-        "asset": "detail_p4_santa_model.jpg",
+        "theme": "THEME_A_EMERALD",
+        "template": "p0_promo_model",
+        "asset": _theme_asset("case4_p0.jpg", "p0"),
         "badge_left": "라이나원(직영) · 1월 프로신입 위촉",
         "notice_no": notice_no,
         "kicker": "보험 처음이어도 걱정 ZERO!",
-        "hero_lines": ["월 1건만 계약해도", "매월 150만원 보장!"],
-        "sub_line": "1~12차월 보장(일정 조건 충족 시) + 전직소득 증빙 시 최대 1,600만원",
+        "hero_lines": ["월 1건만 계약해도 보장!", "월 150만원!"],
+        "mega_px": 84,
+        "sub_line": "1~12차월 보장(월 1건 이상·일정 조건 충족 시) + 전직소득 최대 1,600만원",
         "kpi_badges": [
-            {"label": "월 1건 이상·조건 충족 시", "value": "월 150만"},
+            {"label": "월 1건·조건 충족 시", "value": "월 150만"},
             {"label": "전직 소득 증빙 시", "value": "최대 1,600만"},
         ],
         "banner_strip": "신입 교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
@@ -227,68 +374,70 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case5_p0.jpg"] = {
         "file": "case5_p0.jpg",
-        "template": "p3_giftbox",
-        "asset": "detail_p3_giftbox.jpg",
+        "theme": "THEME_B_BURGUNDY",
+        "template": "p0_promo_model",
+        "asset": _theme_asset("case5_p0.jpg", "p0"),
         "badge_left": "라이나생명 OB채널 · 27년 1월 VIP 경력",
         "notice_no": notice_no,
         "kicker": "생·손보 경력 위촉자 특별 우대",
-        "hero_lines": ["경력 위촉 시 총 6,000%", "VIP 장기 정착 우대!"],
-        "sub_line": "1~3차년 연속 정착 시책 + 지점 검증 DB 무료 공급",
+        "hero_lines": ["VIP 장기 정착 특별 우대!", "경력 6,000%"],
+        "mega_px": 84,
+        "sub_line": "1~3차년 연속 정착 시책 + 지점 검증 DB 100% 배정",
+        "kpi_badges": [
+            {"label": "1~3차년 경력 우대", "value": "총 6,000%"},
+            {"label": "1차년 매월(연 600%)", "value": "MMP 50%"},
+        ],
         "banner_strip": "교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
-        "big_numbers": [
-            {"num": "총 6,000%", "sub": "1~3차년 경력 우대"},
-            {"num": "MMP 50%", "sub": "1차년 매월 지급(연 600%)"},
-        ],
         "cards": [
-            {"badge": "시책 01 · 1차년 매월 지급", "big": "연 600% 우대", "sub": "실적 1~12차월 → 2~13차월 매월 50%", "icon": "award"},
-            {"badge": "시책 02 · 2~3차년 정착", "big": "350% + 100%", "sub": "2차년 4,200% + 3차년 1,200%", "icon": "spark"},
-            {"badge": "체계적 영업시스템", "big": "말하는TM·보이는TM", "sub": "법인폰 및 직영 검증 DB 100% 배정", "icon": "headset"},
-            {"badge": "교육비 · 지인 추천", "big": "200만 + 추천우대", "sub": "교육이수·위촉 후 1차월 지급(조건 충족 시)", "icon": "book"},
+            {"pill": "01", "badge": "1차년 매월 50% 지급", "text": "실적 1~12차월 → 2~13차월 매월 50% 정착 우대 (연 600%)", "icon": "award"},
+            {"pill": "02", "badge": "2~3차년 장기 정착", "text": "2차년 350%(4,200%) + 3차년 100%(1,200%) = 총 6,000% 우대", "icon": "spark"},
+            {"pill": "03", "badge": "체계적 영업시스템", "text": "법인폰 · 말하는TM · 보이는TM 지원 및 직영 검증 DB 100% 배정", "icon": "headset"},
+            {"pill": "04", "badge": "교육비 · 지인 추천", "text": "교육비 200만(교육이수·위촉 후 1차월 지급, 조건 충족 시) · 추천 90만/40만", "icon": "book"},
         ],
+        "highlight_box": "말하는TM · 보이는TM · 법인폰 지원  |  직영 검증 DB 100% 배정",
         "cta": cta_staff,
     }
 
     specs["case6_p0.jpg"] = {
         "file": "case6_p0.jpg",
-        "template": "p0_gwanghwamun",
-        "asset": "main_case3.jpg",
+        "theme": "THEME_C_NAVY",
+        "template": "p0_promo_model",
+        "asset": _theme_asset("case6_p0.jpg", "p0"),
         "badge_left": "라이나원(직영) 광화문 · 주 5일 자율 영업",
         "notice_no": notice_no,
-        "kicker": "아침 여유와 저녁이 있는 균형 잡힌 자율 영업",
-        "hero_lines": ["10:00~17:30 중심 자유 영업", "유사시 재택영업도 가능!"],
-        "sub_line": "센터 운영시간 내 자율 활동 · 27년 1월 위촉 특별 지원",
+        "kicker": "아침 여유와 저녁이 있는 자율 영업",
+        "hero_lines": ["주 5일 자율 · 유사시 재택!", "10:00~17:30"],
+        "mega_px": 78,
+        "sub_line": "센터 운영시간 내 자율 활동 · 광화문 라이나타워 7층 · DB 지원",
+        "kpi_badges": [
+            {"label": "센터 운영시간 내 자율", "value": "10시~17시30분"},
+            {"label": "월 1건·조건 충족 시", "value": "월 150만"},
+        ],
         "banner_strip": "신입 교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "cards": [
-            {
-                "badge": "자율 영업 · 본사 직영 DB",
-                "bullets": [
-                    "10:00~17:30 중심 자유 영업 (주 5일 · 유사시 재택영업 가능)",
-                    "검증된 동의콜·미체결 DB 100% 본사 제공 (지인 영업 부담 ZERO)",
-                ],
-            },
-            {
-                "badge": "프로신입 · 교육비 · 경력 우대",
-                "bullets": [
-                    "월 150만원 보장수당(월 1건 이상·조건 충족 시) + 최대 1,600만원 정착지원",
-                    "교육비 200만원(교육이수·위촉 후 1차월 지급, 조건 충족 시) · 경력 총 6,000%",
-                ],
-            },
+            {"pill": "01", "badge": "주 5일 자유 영업", "text": "10:00~17:30 중심 자유 영업 (주 5일 · 유사시 재택영업 가능)", "icon": "clock"},
+            {"pill": "02", "badge": "본사 직영 DB 배정", "text": "검증된 동의콜·미체결 DB 100% 본사 제공 (지인 영업 부담 ZERO)", "icon": "headset"},
+            {"pill": "03", "badge": "프로신입 정착지원", "text": "월 150만 보장(월 1건 이상·조건 충족 시) + 최대 1,600만원 정착지원", "icon": "shield"},
+            {"pill": "04", "badge": "교육비 · 경력 우대", "text": "교육비 200만(교육이수·위촉 후 1차월 지급, 조건 충족 시) · 경력 총 6,000%", "icon": "book"},
         ],
+        "highlight_box": "광화문 7층 자율 영업 · 지인 영업 부담 ZERO · 직영 DB 100% 배정",
         "cta": cta_staff,
     }
 
     specs["case7_p0.jpg"] = {
         "file": "case7_p0.jpg",
-        "template": "santa_glass",
-        "asset": "detail_p4_santa_model.jpg",
+        "theme": "THEME_A_EMERALD",
+        "template": "p0_promo_model",
+        "asset": _theme_asset("case7_p0.jpg", "p0"),
         "badge_left": "라이나원(직영) · 1월 커리어 전환 위촉",
         "notice_no": notice_no,
         "kicker": "상담 · 영업 · 교육 경력자 환영!",
-        "hero_lines": ["전직 소득 증빙 시", "최대 1,600만원 지원"],
+        "hero_lines": ["전직 소득 증빙 시 지원", "최대 1,600만"],
+        "mega_px": 84,
         "sub_line": "타 업종 상담·세일즈 경력자도 체계적 교육으로 안착 가능",
         "kpi_badges": [
             {"label": "전직 소득 구간별", "value": "최대 1,600만"},
-            {"label": "월 1건 이상·조건 충족 시", "value": "월 150만"},
+            {"label": "월 1건·조건 충족 시", "value": "월 150만"},
         ],
         "banner_strip": "신입 교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "cards": [
@@ -303,73 +452,73 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case8_p0.jpg"] = {
         "file": "case8_p0.jpg",
-        "template": "p3_giftbox",
-        "asset": "detail_p3_giftbox.jpg",
+        "theme": "THEME_B_BURGUNDY",
+        "template": "p0_promo_model",
+        "asset": _theme_asset("case8_p0.jpg", "p0"),
         "badge_left": "27년 1월 위촉 특별 프로모션",
         "notice_no": notice_no,
         "kicker": "1월 위촉 차수 집중 지원",
-        "hero_lines": ["최대 1,600만원 &", "경력 총 6,000% 동시 혜택!"],
+        "hero_lines": ["경력 6,000% 동시 혜택!", "최대 1,600만"],
+        "mega_px": 84,
         "sub_line": "신입 · 프로신입 · 경력 위촉자 전 분야 맞춤 정착 지원",
+        "kpi_badges": [
+            {"label": "프로신입 정착지원", "value": "최대 1,600만"},
+            {"label": "경력 1~3차년 우대", "value": "총 6,000%"},
+        ],
         "banner_strip": "신입 교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
-        "big_numbers": [
-            {"num": "최대 1,600만", "sub": "프로신입 정착지원"},
-            {"num": "총 6,000%", "sub": "경력 1~3차년 우대"},
-        ],
         "cards": [
-            {"badge": "신입 교육비", "big": "200만원 지급", "sub": "교육이수·위촉 후 1차월 지급 (조건 충족 시)", "icon": "book"},
-            {"badge": "신입 정착지원", "big": "200~280만원", "sub": "4·7차월 분할 · 7차월 연속달성 +200만", "icon": "shield"},
-            {"badge": "프로신입 보장수당", "big": "월 150만원", "sub": "월 1건 이상·조건 충족 시 + 최대 1,600만", "icon": "award"},
-            {"badge": "경력 · 추천 우대", "big": "총 6,000%", "sub": "50%+350%+100% · 추천 90만/40만", "icon": "gift"},
+            {"pill": "01", "badge": "신입 교육비 200만원", "text": "교육이수·위촉 후 1차월 지급 (조건 충족 시) · 신입 정착비 200~280만", "icon": "book"},
+            {"pill": "02", "badge": "신입 · 연속 보너스", "text": "4·7차월 분할 지원 · 1~6차월 연속 달성 시 7차월 최대 200만 (조건 충족 시)", "icon": "shield"},
+            {"pill": "03", "badge": "프로신입 보장수당", "text": "월 1건 이상·조건 충족 시 월 150만원 보장 + 전직소득 최대 1,600만", "icon": "award"},
+            {"pill": "04", "badge": "경력 6,000% · 추천", "text": "1~3차년 총 6,000%(50%+350%+100%) · 지인추천 90만 / 40만", "icon": "gift"},
         ],
+        "highlight_box": "1월 위촉 차수 집중 지원  |  신입 · 프로신입 · 경력 전 부문 동시 적용",
         "cta": cta_staff,
     }
 
     specs["case9_p0.jpg"] = {
         "file": "case9_p0.jpg",
-        "template": "p0_gwanghwamun",
-        "asset": "main_case3.jpg",
+        "theme": "THEME_C_NAVY",
+        "template": "p0_promo_model",
+        "asset": _theme_asset("case9_p0.jpg", "p0"),
         "badge_left": "라이나원(직영) IMC센터 · DB 전액 지원",
         "notice_no": notice_no,
         "kicker": "지인 영업 NO! 고객 발굴 걱정 ZERO!",
-        "hero_lines": ["동의콜 · 미체결 DB", "100% 본사 무료 제공!"],
+        "hero_lines": ["동의콜 · 미체결 100% 제공", "직영DB 100%"],
+        "mega_px": 78,
         "sub_line": "검증된 가망고객 DB에 집중하는 고효율 아웃바운드 영업",
+        "kpi_badges": [
+            {"label": "지인 영업 부담 ZERO", "value": "직영DB 100%"},
+            {"label": "경력 1~3차년 우대", "value": "총 6,000%"},
+        ],
         "banner_strip": "신입 교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "cards": [
-            {
-                "badge": "직영 DB & 경력 6,000% 시책",
-                "bullets": [
-                    "매일 검증된 동의콜 · 미체결 · 기계약 DB 배정으로 상담 집중",
-                    "1차년 매월 50%(600%) + 2차년 350% + 3차년 100% 총 6,000% 우대",
-                ],
-            },
-            {
-                "badge": "교육비 & 프로신입 정착 지원",
-                "bullets": [
-                    "교육비 200만(교육이수·위촉 후 1차월 지급, 조건 충족 시) · 정착비 200~280만",
-                    "월 150만 보장(월 1건 이상·조건 충족 시) · 전직소득 증빙 시 최대 1,600만",
-                ],
-            },
+            {"pill": "01", "badge": "매일 검증 DB 100% 배정", "text": "동의콜 · 미체결 · 기계약 가망고객 DB 무료 공급으로 상담 집중", "icon": "headset"},
+            {"pill": "02", "badge": "경력 총 6,000% 우대", "text": "1차년 매월 50%(600%) + 2차년 350% + 3차년 100% 장기 정착 시책", "icon": "award"},
+            {"pill": "03", "badge": "교육비 · 신입 정착", "text": "교육비 200만(교육이수·위촉 후 1차월 지급, 조건 충족 시) · 정착비 200~280만", "icon": "book"},
+            {"pill": "04", "badge": "프로신입 월 150만 보장", "text": "월 1건 이상·조건 충족 시 보장수당 + 전직소득 증빙 시 최대 1,600만", "icon": "shield"},
         ],
+        "highlight_box": "지인영업 ZERO · 검증 DB 100% 배정  |  광화문 라이나타워 7층",
         "cta": cta_staff,
     }
 
-    # ── 그룹 1 상세 p1~p5 (case1 / case4 / case7 / tmon) ────────────────────────
-    # case1: p1=솔가지 프레임, p2=컨설턴트+트리, p3=선물상자, p4=유칼립투스 리스, p5=광화문 라운지+트리
+    # ── 그룹 1 상세 p1~p5 (THEME_A_EMERALD · 인물 0% · 대형 홍보 타이포 · 통일 테두리 프레임) ──
     specs["case1_p1.jpg"] = {
         "file": "case1_p1.jpg",
+        "theme": "THEME_A_EMERALD",
         "template": "p1_timeline",
-        "asset": "detail_p1_frame.jpg",
+        "asset": _theme_asset("case1_p1.jpg", "p1"),
         "badge_left": "생보 OB채널 · 27년 1월 프로신입 위촉",
         "notice_no": notice_no,
         "kicker": "상담 · 영업 · 교육 경력자 위촉 안내",
-        "hero_lines": ["라이나의 프로신입으로", "새로운 도전을 시작하세요"],
+        "hero_lines": ["라이나의 프로신입으로", "새로운 도전 시작!"],
         "sub_line": "전화응대 경험과 커뮤니케이션 역량을 가진 분과 함께합니다",
         "banner_strip": "교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "cards": [
             {"pill": "STEP 01 · 교육비", "big": "200만원", "text": "교육이수·위촉 후 1차월 지급 (조건 충족 시) · 신입 정착비 200~280만", "icon": "book"},
-            {"pill": "STEP 02 · 1~2차월", "big": "최대 1,600만원", "text": "전직소득 구간별 분할 지급 (증빙 불가 시 최소 280만원 지원)", "icon": "award"},
+            {"pill": "STEP 02 · 1~2차월", "big": "최대 1,600만", "text": "전직소득 구간별 분할 지급 (증빙 불가 시 최소 280만원 지원)", "icon": "award"},
             {"pill": "STEP 03 · 1~12차월", "big": "월 150만원", "text": "월 1건 이상·조건 충족 시 보장수당 지급", "icon": "shield"},
-            {"pill": "STEP 04 · 7차월", "big": "최대 200만원", "text": "1~6차월 연속 달성 시 7차월 추가 보너스 지급 (조건 충족 시)", "icon": "spark"},
+            {"pill": "STEP 04 · 7차월", "big": "최대 200만", "text": "1~6차월 연속 달성 시 7차월 추가 보너스 지급 (조건 충족 시)", "icon": "spark"},
         ],
         "highlight_box": "경력 위촉 시 1~3차년 총 6,000% · 지인추천 프로신입 90만원 / 경력 40만원",
         "cta": cta_staff,
@@ -377,18 +526,19 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case1_p2.jpg"] = {
         "file": "case1_p2.jpg",
-        "template": "p2_consultants",
-        "asset": "detail_p2_consultants.jpg",
+        "theme": "THEME_A_EMERALD",
+        "template": "p2_qna_frame",
+        "asset": _theme_asset("case1_p2.jpg", "p2"),
         "badge_left": "[직영] 라이나ONE IMC센터 Q&A 안내",
         "notice_no": notice_no,
         "kicker": "27년 1월 리쿠르팅 핵심 팩트",
-        "hero_lines": ["생·손보 경력 & 신입", "라이나원 직영 텔레마케터"],
+        "hero_lines": ["생·손보 경력 & 신입", "라이나원 직영 위촉!"],
         "sub_line": "본사 제공 미체결DB · 마케팅동의 DB 전폭 지원",
         "banner_strip": "신입 교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "cards": [
-            {"badge": "Q1. 초기 교육비와 신입·프로신입 정착 지원 기준은?", "text": "A. 교육비 200만원(교육이수 및 위촉 후 1차월 지급, 일정 조건 충족 시), 신입 200~280만원 / 프로신입 월 150만원 보장(월 1건 이상·조건 충족 시) + 최대 1,600만원이 지원됩니다."},
-            {"badge": "Q2. 생·손보 경력 위촉자 및 추천 프로모션은?", "text": "A. 경력 총 6,000%(1차년 50% · 2차년 350% · 3차년 100%) 장기 정착 우대와 지인추천 90만/40만이 적용됩니다."},
-            {"badge": "Q3. 영업지 위치와 활동시간 운영 방식은?", "text": "A. 광화문 라이나타워 7층(삼봉로 48, 청진동 188)에서 10:00~17:30 중심 자유 영업으로 운영됩니다(센터 운영시간 내 자율 · 유사시 재택 가능)."},
+            {"badge": "Q1. 초기 교육비와 신입·프로신입 정착 지원 기준은?", "big": "최대 1,600만", "text": "A. 교육비 200만원(교육이수 및 위촉 후 1차월 지급, 일정 조건 충족 시), 신입 200~280만 / 프로신입 월 150만원 보장(월 1건·조건 충족 시)+최대 1,600만 지원."},
+            {"badge": "Q2. 생·손보 경력 위촉자 및 추천 프로모션은?", "big": "총 6,000%", "text": "A. 경력 총 6,000%(1차년 50% · 2차년 350% · 3차년 100%) 장기 정착 우대와 지인추천 90만/40만이 적용됩니다."},
+            {"badge": "Q3. 영업지 위치와 활동시간 운영 방식은?", "big": "주 5일 자율", "text": "A. 광화문 라이나타워 7층(삼봉로 48, 청진동 188)에서 10:00~17:30 중심 자유 영업으로 운영됩니다(센터 운영시간 내 자율 · 유사시 재택 가능)."},
         ],
         "highlight_box": "지인영업 ZERO · 검증된 동의콜·미체결 DB 100% 무상 배정",
         "cta": cta_staff,
@@ -396,42 +546,43 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case1_p3.jpg"] = {
         "file": "case1_p3.jpg",
-        "template": "p3_giftbox",
-        "asset": "detail_p3_giftbox.jpg",
+        "theme": "THEME_A_EMERALD",
+        "template": "p3_dark_bignum",
+        "asset": _theme_asset("case1_p3.jpg", "p3"),
         "badge_left": "라이나ONE · 정착 지원 & 경력 시책",
         "notice_no": notice_no,
-        "kicker": "신입부터 경력까지 투명한 정착 기준",
-        "hero_lines": ["최대 1,600만 · 총 6,000%", "장기 경력시책 상세 안내"],
+        "kicker": "신입부터 경력까지 압도적 정착 혜택",
+        "hero_lines": ["프로신입 정착지원금", "빅넘버 상세 안내!"],
         "sub_line": "교육비(교육이수·위촉 후 1차월 지급) 및 수당은 일정 조건 충족 시 지급됩니다",
         "banner_strip": "교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "big_numbers": [
-            {"num": "최대 1,600만", "sub": "프로신입 정착지원"},
-            {"num": "총 6,000%", "sub": "1~3차년 경력 우대"},
+            {"tag": "프로신입 · 전직소득 구간별 지원", "num": "최대 1,600만", "sub": "월 150만 보장(월 1건·조건 충족 시)  |  경력 1~3차년 총 6,000%", "px": 106},
         ],
         "cards": [
             {"badge": "신입 교육비 지급", "big": "200만원", "sub": "교육이수·위촉 후 1차월 지급 (조건 충족 시)", "icon": "book"},
-            {"badge": "신입 정착지원비", "big": "200~280만원", "sub": "4·7차월 분할 지급 (조건 충족 시)", "icon": "shield"},
+            {"badge": "신입 정착지원비", "big": "200~280만", "sub": "4·7차월 분할 지급 (조건 충족 시)", "icon": "shield"},
             {"badge": "프로신입 보장수당", "big": "월 150만원", "sub": "월 1건 이상·조건 충족 시 + 7차월 200만", "icon": "award"},
-            {"badge": "경력 · 추천 우대", "big": "6,000% + 90만", "sub": "50%+350%+100% · 추천 90만/40만", "icon": "gift"},
+            {"badge": "경력 · 추천 우대", "big": "6,000%", "sub": "50%+350%+100% · 추천 90만 / 40만", "icon": "gift"},
         ],
         "cta": cta_staff,
     }
 
     specs["case1_p4.jpg"] = {
         "file": "case1_p4.jpg",
-        "template": "p4_wreath",
-        "asset": "detail_p4_wreath.jpg",
+        "theme": "THEME_A_EMERALD",
+        "template": "p4_summary_frame",
+        "asset": _theme_asset("case1_p4.jpg", "p4"),
         "badge_left": "라이나생명 · 27년 1월 위촉 요약",
         "notice_no": notice_no,
         "kicker": "한눈에 보는 라이나원 직영 위촉 조건",
-        "hero_lines": ["경력 6,000% · 프로신입 1,600만", "검증 DB 영업지 중심 운영"],
+        "hero_lines": ["프로신입 최대 1,600만", "경력 총 6,000% 요약!"],
         "sub_line": "지점 제공 미체결동의 · 마케팅동의 DB로 안정적 영업 활동",
         "banner_strip": "교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "cards": [
-            {"pill": "01", "badge": "신입 교육비 & 정착", "text": "신입 교육비 200만원(교육이수·위촉 후 1차월 지급, 조건 충족 시) · 정착비 200~280만", "icon": "book"},
-            {"pill": "02", "badge": "프로신입 · 경력 우대", "text": "프로신입 월 150만원 보장(월 1건 이상·조건 충족 시) + 최대 1,600만원 / 경력 총 6,000%", "icon": "award"},
-            {"pill": "03", "badge": "광화문 직영 영업지", "text": "서울특별시 종로구 삼봉로 48 (청진동 188, 라이나타워) 7층 라이나원 IMC센터", "icon": "building"},
-            {"pill": "04", "badge": "자율 영업 활동시간", "text": "10:00~17:30 중심 자유 영업 (센터 운영시간 내 자율 · 유사시 재택영업 가능)", "icon": "clock"},
+            {"pill": "01", "badge": "신입 교육비 & 정착", "big": "200만원", "text": "신입 교육비 200만원(교육이수·위촉 후 1차월 지급, 조건 충족 시) · 정착비 200~280만", "icon": "book"},
+            {"pill": "02", "badge": "프로신입 · 경력 우대", "big": "1,600만", "text": "프로신입 월 150만원 보장(월 1건 이상·조건 충족 시) + 최대 1,600만원 / 경력 총 6,000%", "icon": "award"},
+            {"pill": "03", "badge": "광화문 직영 영업지", "big": "7F 센터", "text": "서울특별시 종로구 삼봉로 48 (청진동 188, 라이나타워) 7층 라이나원 IMC센터", "icon": "building"},
+            {"pill": "04", "badge": "자율 영업 활동시간", "big": "주5일 자율", "text": "10:00~17:30 중심 자유 영업 (센터 운영시간 내 자율 · 유사시 재택영업 가능)", "icon": "clock"},
         ],
         "highlight_box": "프로신입 최대 1,600만  |  경력 총 6,000%  |  월 150만 보장(조건 충족 시)",
         "cta": cta_staff,
@@ -439,39 +590,41 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case1_p5.jpg"] = {
         "file": "case1_p5.jpg",
-        "template": "p5_office",
-        "asset": "detail_p5_office.jpg",
+        "theme": "THEME_A_EMERALD",
+        "template": "p5_infra_frame",
+        "asset": _theme_asset("case1_p5.jpg", "p5"),
         "badge_left": "광화문 라이나타워 7층 · 라이나ONE IMC센터",
         "notice_no": notice_no,
         "kicker": "위촉 설계사를 위한 최첨단 인프라",
-        "hero_lines": ["체계적 영업 시스템", "센터 편의시설·영업 인프라"],
+        "hero_lines": ["최첨단 TM 영업시스템", "센터 인프라 · 7층"],
         "sub_line": "서울 종로구 삼봉로 48 (청진동 188, 라이나타워) 7층 직영 IMC센터",
         "banner_strip": "교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "cards": [
-            {"badge": "최첨단 영업시스템", "text": "법인폰 · 말하는TM(녹취스크립트 자동발화) · 보이는TM(모바일청약 지원)", "icon": "headset"},
-            {"badge": "센터 편의시설·영업 인프라", "text": "유사시 재택영업 가능 · 빌딩 내 병원 · 휘트니스센터 · 안마의자 등 편의시설", "icon": "building"},
-            {"badge": "투명한 정착·수수료 체계", "text": "교육비 200만(교육이수·위촉 후 1차월 지급, 조건 충족 시) · 월 150만 보장(월 1건 이상·조건 충족 시) · 최대 1,600만", "icon": "shield"},
+            {"badge": "최첨단 영업시스템", "big": "TM 풀세트", "text": "법인폰 · 말하는TM(녹취스크립트 자동발화) · 보이는TM(모바일청약 지원)", "icon": "headset"},
+            {"badge": "센터 편의시설·영업 인프라", "big": "재택 가능", "text": "유사시 재택영업 가능 · 빌딩 내 병원 · 휘트니스센터 · 안마의자 등 편의시설", "icon": "building"},
+            {"badge": "투명한 정착·수수료 체계", "big": "최대 1,600만", "text": "교육비 200만(교육이수·위촉 후 1차월 지급, 조건 충족 시) · 월 150만 보장(월 1건 이상·조건 충족 시) · 최대 1,600만", "icon": "shield"},
         ],
+        "location_bar": "서울 종로구 삼봉로 48 (청진동 188, 라이나타워) 7층 · 광화문역 도보 5분",
         "cta": cta_staff,
     }
 
-    # ── 그룹 2 상세 p1~p5 (case2 / case5 / case8) ───────────────────────────────
-    # case2: p1=솔가지 프레임, p2=컨설턴트+트리, p3=산타모자 여성 모델, p4=유칼립투스 리스, p5=광화문 라운지+트리
+    # ── 그룹 2 상세 p1~p5 (THEME_B_BURGUNDY · 인물 0% · 대형 홍보 타이포 · 통일 테두리 프레임) ─
     specs["case2_p1.jpg"] = {
         "file": "case2_p1.jpg",
+        "theme": "THEME_B_BURGUNDY",
         "template": "p1_timeline",
-        "asset": "detail_p1_frame.jpg",
-        "badge_left": "라이나생명 OB채널 · 27년 1월 위촉",
+        "asset": _theme_asset("case2_p1.jpg", "p1"),
+        "badge_left": "라이나생명 OB채널 · 27년 1월 경력 위촉",
         "notice_no": notice_no,
-        "kicker": "상담 · 영업 경력자라면",
-        "hero_lines": ["프로신입 최대 1,600만원", "27년 1월 특별 정착 지원"],
-        "sub_line": "전직소득 구간별 지원 + 월 1건 이상·조건 충족 시 월 150만원 보장",
+        "kicker": "생·손보 경력 & 프로신입 로드맵",
+        "hero_lines": ["경력 6,000%·1,600만", "단계별 정착 로드맵!"],
+        "sub_line": "전직소득 구간별 지원 + 1~3차년 장기 경력 우대 동시 적용",
         "banner_strip": "신입 교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "cards": [
-            {"pill": "STEP 01 · 교육비", "big": "200~280만원", "text": "신입 교육비 200만: 교육이수·위촉 후 1차월 지급(조건 충족 시)", "icon": "book"},
-            {"pill": "STEP 02 · 1~2차월", "big": "최대 1,600만원", "text": "전직소득 증빙 시 분할 지급 (증빙 불가 시 280만원 지원)", "icon": "award"},
+            {"pill": "STEP 01 · 교육비", "big": "200만원", "text": "신입 교육비 200만: 교육이수·위촉 후 1차월 지급(조건 충족 시)", "icon": "book"},
+            {"pill": "STEP 02 · 1~2차월", "big": "최대 1,600만", "text": "전직소득 증빙 시 분할 지급 (증빙 불가 시 최소 280만원 지원)", "icon": "award"},
             {"pill": "STEP 03 · 1~12차월", "big": "월 150만원", "text": "월 1건 이상·조건 충족 시 보장수당 지급", "icon": "shield"},
-            {"pill": "STEP 04 · 7차월", "big": "최대 200만원", "text": "1~6차월 연속 달성 시 추가 지급 (조건 충족 시)", "icon": "spark"},
+            {"pill": "STEP 04 · 1~3차년", "big": "총 6,000%", "text": "1차년 50% + 2차년 350% + 3차년 100% 장기 경력 정착 우대", "icon": "spark"},
         ],
         "highlight_box": "생·손보 경력 총 6,000% · 광화문 라이나타워 7층 중심 자율 영업",
         "cta": cta_staff,
@@ -479,18 +632,19 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case2_p2.jpg"] = {
         "file": "case2_p2.jpg",
-        "template": "p2_consultants",
-        "asset": "detail_p2_consultants.jpg",
-        "badge_left": "라이나ONE · Q&A 팩트체크",
+        "theme": "THEME_B_BURGUNDY",
+        "template": "p2_qna_frame",
+        "asset": _theme_asset("case2_p2.jpg", "p2"),
+        "badge_left": "라이나ONE · 경력 위촉 Q&A 팩트체크",
         "notice_no": notice_no,
-        "kicker": "상담 · 영업 경력자가 가장 많이 묻는 질문",
+        "kicker": "경력 · 상담 위촉자가 가장 많이 묻는 질문",
         "hero_lines": ["가장 많이 묻는 질문", "핵심 3가지 팩트체크"],
-        "sub_line": "지인영업 부담 없는 본사 직영 DB와 체계적 온보딩 커리큘럼",
+        "sub_line": "지인영업 부담 없는 본사 직영 미체결 DB · 체계적 온보딩 지원",
         "banner_strip": "신입 교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "cards": [
-            {"badge": "Q. 보험 처음인데 지인영업 안 해도 되나요?", "text": "A. 지인영업 ZERO! 미체결동의·마케팅동의·기계약 등 100% 직영 DB가 제공됩니다."},
-            {"badge": "Q. 초기 정착과 교육비 지원이 있나요?", "text": "A. 교육비 200만(교육이수·위촉 후 1차월 지급, 조건 충족 시), 신입 200~280만, 프로신입 월 150만 보장(조건 충족 시)·최대 1,600만원이 지원됩니다."},
-            {"badge": "Q. 보험 용어·녹취가 어렵지 않을까요?", "text": "A. 온보딩 교육 + 법인폰·말하는TM(스크립트 자동발화)·보이는TM이 완비되어 있습니다."},
+            {"badge": "Q. 생·손보 경력자 6,000% 시책은 어떻게 적용되나요?", "big": "총 6,000%", "text": "A. 1차년 매월 50%(연 600%) + 2차년 350%(4,200%) + 3차년 100%(1,200%) = 총 6,000% 우대가 적용됩니다."},
+            {"badge": "Q. 초기 정착과 교육비 지원이 있나요?", "big": "최대 1,600만", "text": "A. 교육비 200만(교육이수·위촉 후 1차월 지급, 조건 충족 시), 신입 200~280만, 프로신입 월 150만 보장(조건 충족 시)·최대 1,600만원이 지원됩니다."},
+            {"badge": "Q. 지인영업 없이 직영 DB만으로도 충분한가요?", "big": "직영DB 100%", "text": "A. 지인영업 ZERO! 미체결동의·마케팅동의·기계약 등 100% 직영 DB와 말하는TM·보이는TM이 완비되어 있습니다."},
         ],
         "highlight_box": "10:00~17:30 중심 자율 활동 · 유사시 재택영업 가능",
         "cta": cta_staff,
@@ -498,43 +652,43 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case2_p3.jpg"] = {
         "file": "case2_p3.jpg",
-        "template": "santa_glass",
-        "asset": "detail_p4_santa_model.jpg",
-        "badge_left": "라이나ONE · 27년 1월 특별 프로모션",
+        "theme": "THEME_B_BURGUNDY",
+        "template": "p3_dark_bignum",
+        "asset": _theme_asset("case2_p3.jpg", "p3"),
+        "badge_left": "라이나ONE · 27년 1월 경력 특별 시책",
         "notice_no": notice_no,
-        "kicker": "첫 달부터 3차년까지 특별 정착 로드맵",
-        "hero_lines": ["경력 6,000% ·", "프로신입 1,600만!"],
-        "sub_line": "광화문 라이나타워 7층 · 10:00~17:30 중심 자유 영업 (재택 가능)",
-        "kpi_badges": [
-            {"label": "1~3차년 경력", "value": "총 6,000%"},
-            {"label": "월 1건·조건 충족 시", "value": "월 150만"},
+        "kicker": "첫 달부터 3차년까지 압도적 경력 우대",
+        "hero_lines": ["생·손보 경력 위촉자", "장기 정착 빅넘버 시책!"],
+        "sub_line": "광화문 라이나타워 7층 · 미체결동의 DB · 마케팅동의 DB 100% 배정",
+        "big_numbers": [
+            {"tag": "생·손보 경력 1~3차년 우대", "num": "총 6,000%", "sub": "1차년 매월 50% + 2차년 350% + 3차년 100%  |  최대 1,600만 지원", "px": 112},
         ],
         "banner_strip": "신입 교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "cards": [
-            {"pill": "STEP 01", "badge": "1차월 교육비", "text": "교육비 200만원 — 교육이수 및 위촉 후 1차월에 지급 (조건 충족 시)", "icon": "book"},
-            {"pill": "STEP 02", "badge": "1~2차월 정착", "text": "프로신입 전직소득 구간별 최대 1,600만원 (최소 280만원 · 분할 지급)", "icon": "award"},
-            {"pill": "STEP 03", "badge": "1~12차월 보장", "text": "월 1건 이상·조건 충족 시 월 150만원 보장수당 · 7차월 최대 200만원", "icon": "shield"},
-            {"pill": "STEP 04", "badge": "경력 6,000%", "text": "1차년 매월 50%(600%) + 2차년 350% + 3차년 100% · 추천 90만/40만", "icon": "gift"},
+            {"badge": "1차년 · 매월 지급", "big": "MMP 50%", "sub": "실적 1~12차월 매월 지급 (연 600%)", "icon": "award"},
+            {"badge": "2~3차년 · 장기 정착", "big": "350%+100%", "sub": "2차년 4,200% · 3차년 1,200% 우대", "icon": "spark"},
+            {"badge": "프로신입 · 교육비", "big": "월 150만원", "sub": "월 1건·조건 충족 시 · 교육비 200만(교육이수·1차월 지급, 조건 충족 시)", "icon": "shield"},
+            {"badge": "지인추천 · 직영DB", "big": "최대 90만", "sub": "프로신입 90만·경력 40만 · DB 100%", "icon": "gift"},
         ],
-        "highlight_box": "100% 본사 직영 동의콜·미체결 DB 무상 배정 · 지인영업 부담 ZERO",
         "cta": cta_staff,
     }
 
     specs["case2_p4.jpg"] = {
         "file": "case2_p4.jpg",
-        "template": "p4_wreath",
-        "asset": "detail_p4_wreath.jpg",
-        "badge_left": "라이나생명 · 27년 1월 리쿠르팅",
+        "theme": "THEME_B_BURGUNDY",
+        "template": "p4_summary_frame",
+        "asset": _theme_asset("case2_p4.jpg", "p4"),
+        "badge_left": "라이나생명 · 27년 1월 경력 위촉 요약",
         "notice_no": notice_no,
         "kicker": "생·손보 경력 및 신입 통합 안내",
-        "hero_lines": ["생·손보 경력 총 6,000%", "직영 DB · 광화문 영업지"],
+        "hero_lines": ["생·손보 경력 총 6,000%", "직영 DB · 광화문 7층!"],
         "sub_line": "미체결동의 DB · 마케팅동의 DB 무상 배정으로 영업 효율 극대화",
         "banner_strip": "신입 교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "cards": [
-            {"pill": "01", "badge": "신입 교육비 지급기준", "text": "교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)", "icon": "book"},
-            {"pill": "02", "badge": "프로신입 & 경력 시책", "text": "신입 200~280만 / 프로신입 월 150만 보장(월 1건 이상·조건 충족 시) + 최대 1,600만 / 경력 6,000%", "icon": "award"},
-            {"pill": "03", "badge": "영업지 위치 안내", "text": "서울특별시 종로구 삼봉로 48 (청진동 188, 라이나타워) 7층 라이나원 IMC센터", "icon": "building"},
-            {"pill": "04", "badge": "자율 활동시간 운영", "text": "10:00~17:30 중심 자유 영업 (센터 운영시간 내 자율 · 유사시 재택 가능)", "icon": "clock"},
+            {"pill": "01", "badge": "신입 교육비 지급기준", "big": "200만원", "text": "교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)", "icon": "book"},
+            {"pill": "02", "badge": "프로신입 & 경력 시책", "big": "6,000%", "text": "신입 200~280만 / 프로신입 월 150만 보장(월 1건 이상·조건 충족 시) + 최대 1,600만 / 경력 6,000%", "icon": "award"},
+            {"pill": "03", "badge": "영업지 위치 안내", "big": "7F 센터", "text": "서울특별시 종로구 삼봉로 48 (청진동 188, 라이나타워) 7층 라이나원 IMC센터", "icon": "building"},
+            {"pill": "04", "badge": "자율 활동시간 운영", "big": "주5일 자율", "text": "10:00~17:30 중심 자유 영업 (센터 운영시간 내 자율 · 유사시 재택 가능)", "icon": "clock"},
         ],
         "highlight_box": "1차년 50% · 2차년 350% · 3차년 100%  |  지인추천 90만·40만",
         "cta": cta_staff,
@@ -542,39 +696,41 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case2_p5.jpg"] = {
         "file": "case2_p5.jpg",
-        "template": "p5_office",
-        "asset": "detail_p5_office.jpg",
+        "theme": "THEME_B_BURGUNDY",
+        "template": "p5_infra_frame",
+        "asset": _theme_asset("case2_p5.jpg", "p5"),
         "badge_left": "광화문 라이나타워 7층 · 라이나ONE IMC센터",
         "notice_no": notice_no,
         "kicker": "위촉 파트너 중심 영업 지원",
-        "hero_lines": ["최첨단 영업시스템", "센터 편의시설·영업 인프라"],
+        "hero_lines": ["최첨단 영업지원 시스템", "센터 편의·영업 인프라"],
         "sub_line": "서울특별시 종로구 삼봉로 48 (청진동 188, 라이나타워) 7층 라이나원 IMC센터",
         "banner_strip": "교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "cards": [
-            {"badge": "최첨단 영업시스템", "text": "법인폰 · 말하는TM(녹취스크립트 자동발화) · 보이는TM(모바일청약 지원)", "icon": "headset"},
-            {"badge": "센터 편의시설·영업 인프라", "text": "유사시 재택영업 가능 · 빌딩 내 병원 · 휘트니스센터 · 안마의자 등 이용", "icon": "building"},
-            {"badge": "안정적 · 높은 수수료 체계", "text": "교육비 200만(교육이수·위촉 후 1차월 지급, 조건 충족 시) · 월 150만 보장(월 1건 이상·조건 충족 시) · 최대 1,600만", "icon": "shield"},
+            {"badge": "최첨단 영업시스템", "big": "TM 풀세트", "text": "법인폰 · 말하는TM(녹취스크립트 자동발화) · 보이는TM(모바일청약 지원)", "icon": "headset"},
+            {"badge": "센터 편의시설·영업 인프라", "big": "재택 가능", "text": "유사시 재택영업 가능 · 빌딩 내 병원 · 휘트니스센터 · 안마의자 등 이용", "icon": "building"},
+            {"badge": "안정적 · 높은 수수료 체계", "big": "총 6,000%", "text": "교육비 200만(교육이수·위촉 후 1차월 지급, 조건 충족 시) · 월 150만 보장(월 1건 이상·조건 충족 시) · 최대 1,600만", "icon": "shield"},
         ],
+        "location_bar": "서울 종로구 삼봉로 48 (청진동 188, 라이나타워) 7층 · 광화문역 도보 5분",
         "cta": cta_staff,
     }
 
-    # ── 그룹 3 상세 p1~p5 (case3 / case6 / case9) ───────────────────────────────
-    # case3: p1=솔가지 프레임, p2=컨설턴트+트리, p3=선물상자, p4=산타모자 여성 모델, p5=광화문 라운지+트리
+    # ── 그룹 3 상세 p1~p5 (THEME_C_NAVY · 인물 0% · 대형 홍보 타이포 · 통일 테두리 프레임) ────
     specs["case3_p1.jpg"] = {
         "file": "case3_p1.jpg",
+        "theme": "THEME_C_NAVY",
         "template": "p1_timeline",
-        "asset": "detail_p1_frame.jpg",
-        "badge_left": "27년 1월 라이나ONE 프로신입 초대장",
+        "asset": _theme_asset("case3_p1.jpg", "p1"),
+        "badge_left": "27년 1월 라이나ONE 주 5일 자율 위촉",
         "notice_no": notice_no,
-        "kicker": "상담 · 영업 · 교육 경력자라면 누구나!",
-        "hero_lines": ["10:00~17:30 중심 자유 영업", "센터 운영시간 내 자율 활동!"],
+        "kicker": "여유롭게 시작하는 광화문 자율 영업",
+        "hero_lines": ["10:00~17:30 자율 영업", "광화문 주 5일 운영!"],
         "sub_line": "여유로운 자율 영업활동과 든든한 초기 정착 지원을 함께 누려보세요",
         "banner_strip": "교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "cards": [
-            {"pill": "10:00 시작", "big": "자율 영업 활동", "text": "10:00~17:30 중심 자유 영업 (센터 운영시간 내 자율 · 유사시 재택 가능)", "icon": "clock"},
-            {"pill": "혜택 01", "big": "월 150만원 보장", "text": "월 1건만 계약해도 월 150만원 보장수당 (일정 조건 충족 시) + 최대 1,600만", "icon": "shield"},
-            {"pill": "혜택 02", "big": "교육비 200만원", "text": "교육비 200만원은 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)", "icon": "book"},
-            {"pill": "혜택 03", "big": "정착 · 추천 우대", "text": "신입 200~280만 · 7차월 최대 200만 (조건 충족 시) · 추천 90만/40만", "icon": "award"},
+            {"pill": "10:00 시작", "big": "10시~17시30", "text": "10:00~17:30 중심 자유 영업 (센터 운영시간 내 자율 · 유사시 재택 가능)", "icon": "clock"},
+            {"pill": "혜택 01", "big": "월 150만원", "text": "월 1건만 계약해도 월 150만원 보장수당 (일정 조건 충족 시) + 최대 1,600만", "icon": "shield"},
+            {"pill": "혜택 02", "big": "200만원", "text": "교육비 200만원은 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)", "icon": "book"},
+            {"pill": "혜택 03", "big": "최대 1,600만", "text": "신입 200~280만 · 7차월 최대 200만 (조건 충족 시) · 추천 90만/40만", "icon": "award"},
         ],
         "highlight_box": "지인영업 ZERO · 검증된 동의콜·미체결 DB 100% 본사 무상 배정",
         "cta": cta_staff,
@@ -582,18 +738,19 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case3_p2.jpg"] = {
         "file": "case3_p2.jpg",
-        "template": "p2_consultants",
-        "asset": "detail_p2_consultants.jpg",
+        "theme": "THEME_C_NAVY",
+        "template": "p2_qna_frame",
+        "asset": _theme_asset("case3_p2.jpg", "p2"),
         "badge_left": "라이나ONE · 여유로운 자율 영업 Q&A",
         "notice_no": notice_no,
         "kicker": "일과 삶의 균형을 지키는 주 5일 자율 영업",
-        "hero_lines": ["10:00~17:30 중심 자유 영업", "운영시간 내 자율 활동"],
+        "hero_lines": ["10:00~17:30 자율 영업", "광화문 주 5일 운영!"],
         "sub_line": "혼잡한 시간대를 피해서 여유롭게 시작하는 자율 영업 · 광화문 라이나타워 7층",
         "banner_strip": "교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "cards": [
-            {"badge": "Q. 하루 활동 시간은 어떻게 운영되나요?", "text": "A. 10:00~17:30 중심 자유 영업 (1·5호선 광화문역 도보 5분 · 유사시 재택영업 가능)."},
-            {"badge": "Q. 본사 지원 DB와 영업 시스템은 어떤가요?", "text": "A. 동의콜·미체결 DB 무상 배정과 법인폰 · 말하는TM · 보이는TM을 전폭 지원합니다."},
-            {"badge": "Q. 센터 내 편의시설과 인프라는 어떤가요?", "text": "A. 빌딩 내 병원 · 휘트니스센터 · 안마의자 등 쾌적한 센터 편의시설·영업 인프라가 완비되어 있습니다."},
+            {"badge": "Q. 하루 활동 시간은 어떻게 운영되나요?", "big": "10시~17시30", "text": "A. 10:00~17:30 중심 자유 영업 (1·5호선 광화문역 도보 5분 · 유사시 재택영업 가능)."},
+            {"badge": "Q. 본사 지원 DB와 영업 시스템은 어떤가요?", "big": "직영DB 100%", "text": "A. 동의콜·미체결 DB 100% 무상 배정과 법인폰 · 말하는TM · 보이는TM을 전폭 지원합니다."},
+            {"badge": "Q. 신입 교육비와 프로신입 · 경력 혜택은?", "big": "총 6,000%", "text": "A. 교육비 200만(교육이수·위촉 후 1차월 지급, 조건 충족 시), 월 150만 보장(조건 충족 시)+최대 1,600만, 경력 총 6,000%가 적용됩니다."},
         ],
         "highlight_box": "신입 교육비 200만(교육이수·1차월 지급, 조건 충족 시) · 월 150만 보장(조건 충족 시) · 총 6,000%",
         "cta": cta_staff,
@@ -601,46 +758,43 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case3_p3.jpg"] = {
         "file": "case3_p3.jpg",
-        "template": "p3_giftbox",
-        "asset": "detail_p3_giftbox.jpg",
+        "theme": "THEME_C_NAVY",
+        "template": "p3_dark_bignum",
+        "asset": _theme_asset("case3_p3.jpg", "p3"),
         "badge_left": "이런 분께 딱 맞는 라이나ONE 위촉",
         "notice_no": notice_no,
-        "kicker": "경력이 멈췄다고 가능성까지 멈추지 않아요!",
-        "hero_lines": ["상담 · 영업 · 교육 경력자", "지인영업 ZERO로 새 출발!"],
+        "kicker": "지인 영업 부담 ZERO · 본사 직영 DB 100%",
+        "hero_lines": ["동의콜 · 미체결 DB만으로", "고효율 아웃바운드 영업!"],
         "sub_line": "100% 본사 직영 동의콜·미체결·기계약 DB만으로 가망고객 상담",
         "banner_strip": "교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "big_numbers": [
-            {"num": "지인영업 0%", "sub": "본사 직영 DB 100%"},
-            {"num": "총 6,000%", "sub": "경력 1~3차년 우대"},
+            {"tag": "본사 직영 가망고객 100% 무료 공급", "num": "지인영업 0%", "sub": "동의콜 · 미체결 DB 100% 배정  |  경력 1~3차년 총 6,000% 우대", "px": 106},
         ],
         "cards": [
-            {"badge": "직영 DB 제공", "big": "매일 DB 배정", "sub": "미체결동의·마케팅동의·기계약 100% 제공", "icon": "headset"},
-            {"badge": "신입 교육비", "big": "200만원 지급", "sub": "교육이수·위촉 후 1차월 지급 (조건 충족 시)", "icon": "book"},
-            {"badge": "추천 대상", "big": "오전 10시 시작", "sub": "여유롭게 오전 10시 시작, 17시30분 자율 영업", "icon": "clock"},
-            {"badge": "프로신입 · 경력", "big": "150만 + 1,600만", "sub": "월 150만 보장(월 1건·조건 충족 시) · 경력 6,000%", "icon": "gift"},
+            {"badge": "직영 DB 제공", "big": "DB 100%", "sub": "미체결동의·마케팅동의·기계약 무료 배정", "icon": "headset"},
+            {"badge": "신입 교육비", "big": "200만원", "sub": "교육이수·위촉 후 1차월 지급 (조건 충족 시)", "icon": "book"},
+            {"badge": "주 5일 자율", "big": "10시 시작", "sub": "10:00~17:30 중심 자율 · 재택 가능", "icon": "clock"},
+            {"badge": "프로신입 · 경력", "big": "1,600만", "sub": "월 150만 보장(월 1건·조건 충족 시) · 경력 6,000%", "icon": "gift"},
         ],
         "cta": cta_staff,
     }
 
     specs["case3_p4.jpg"] = {
         "file": "case3_p4.jpg",
-        "template": "santa_glass",
-        "asset": "detail_p4_santa_model.jpg",
+        "theme": "THEME_C_NAVY",
+        "template": "p4_summary_frame",
+        "asset": _theme_asset("case3_p4.jpg", "p4"),
         "badge_left": "27년 1월 라이나생명 리쿠르팅 요약",
         "notice_no": notice_no,
         "kicker": "신입 · 프로신입 · 경력 전 부문 혜택",
-        "hero_lines": ["프로신입 · 경력", "맞춤 정착 · 추천!"],
-        "sub_line": "서울 종로구 삼봉로 48 (청진동 188, 라이나타워) 7층",
-        "kpi_badges": [
-            {"label": "월 1건·조건 충족 시", "value": "월 150만"},
-            {"label": "지인추천 우대", "value": "최대 90만"},
-        ],
+        "hero_lines": ["프로신입 · 경력 우대", "광화문 직영 위촉 요약!"],
+        "sub_line": "서울 종로구 삼봉로 48 (청진동 188, 라이나타워) 7층 라이나원 IMC센터",
         "banner_strip": "교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "cards": [
-            {"pill": "01", "badge": "신입 교육비 지급", "text": "교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)", "icon": "book"},
-            {"pill": "02", "badge": "프로신입 · 정착지원", "text": "신입 200~280만 / 월 150만 보장(월 1건 이상·조건 충족 시) + 최대 1,600만", "icon": "shield"},
-            {"pill": "03", "badge": "경력 1~3차년 우대", "text": "1차년 50%(600%) + 2차년 350%(4,200%) + 3차년 100%(1,200%) = 총 6,000%", "icon": "award"},
-            {"pill": "04", "badge": "광화문 IMC센터", "text": "삼봉로 48 라이나타워 7층 · 10:00~17:30 중심 자유 영업 (유사시 재택 가능)", "icon": "building"},
+            {"pill": "01", "badge": "신입 교육비 지급", "big": "200만원", "text": "교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)", "icon": "book"},
+            {"pill": "02", "badge": "프로신입 · 정착지원", "big": "1,600만", "text": "신입 200~280만 / 월 150만 보장(월 1건 이상·조건 충족 시) + 최대 1,600만", "icon": "shield"},
+            {"pill": "03", "badge": "경력 1~3차년 우대", "big": "6,000%", "text": "1차년 50%(600%) + 2차년 350%(4,200%) + 3차년 100%(1,200%) = 총 6,000%", "icon": "award"},
+            {"pill": "04", "badge": "광화문 IMC센터", "big": "10시~17:30", "text": "삼봉로 48 라이나타워 7층 · 10:00~17:30 중심 자유 영업 (유사시 재택 가능)", "icon": "building"},
         ],
         "highlight_box": "교육비 200만(교육이수·1차월 지급, 조건 충족 시)  |  최대 1,600만  |  경력 총 6,000%",
         "cta": cta_staff,
@@ -648,26 +802,28 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
 
     specs["case3_p5.jpg"] = {
         "file": "case3_p5.jpg",
-        "template": "p5_office",
-        "asset": "detail_p5_office.jpg",
+        "theme": "THEME_C_NAVY",
+        "template": "p5_infra_frame",
+        "asset": _theme_asset("case3_p5.jpg", "p5"),
         "badge_left": "광화문 라이나타워 7층 · 라이나ONE IMC센터",
         "notice_no": notice_no,
         "kicker": "최첨단 영업지원 · 센터 편의시설·영업 인프라",
-        "hero_lines": ["영업시스템 · 센터 편의시설", "안정적 수수료 체계"],
+        "hero_lines": ["최첨단 영업시스템 · 인프라", "투명한 정착·수수료"],
         "sub_line": "서울특별시 종로구 삼봉로 48 (청진동 188, 라이나타워) 7층 라이나원 IMC센터",
         "banner_strip": "교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "cards": [
-            {"badge": "최첨단 영업시스템", "text": "법인폰 · 말하는TM(녹취스크립트 자동발화) · 보이는TM(모바일청약 지원)", "icon": "headset"},
-            {"badge": "센터 편의시설·영업 인프라", "text": "유사시 재택영업 가능 · 빌딩 내 병원 · 휘트니스센터 · 안마의자 등 이용", "icon": "building"},
-            {"badge": "안정적 · 높은 수수료 체계", "text": "교육비 200만(교육이수·위촉 후 1차월 지급, 조건 충족 시) · 월 150만 보장(월 1건 이상·조건 충족 시) · 최대 1,600만", "icon": "shield"},
+            {"badge": "최첨단 영업시스템", "big": "TM 풀세트", "text": "법인폰 · 말하는TM(녹취스크립트 자동발화) · 보이는TM(모바일청약 지원)", "icon": "headset"},
+            {"badge": "센터 편의시설·영업 인프라", "big": "재택 가능", "text": "유사시 재택영업 가능 · 빌딩 내 병원 · 휘트니스센터 · 안마의자 등 이용", "icon": "building"},
+            {"badge": "안정적 · 높은 수수료 체계", "big": "최대 1,600만", "text": "교육비 200만(교육이수·위촉 후 1차월 지급, 조건 충족 시) · 월 150만 보장(월 1건 이상·조건 충족 시) · 최대 1,600만", "icon": "shield"},
         ],
+        "location_bar": "서울 종로구 삼봉로 48 (청진동 188, 라이나타워) 7층 · 광화문역 도보 5분",
         "cta": cta_staff,
     }
 
     return specs
 
 
-def _base_css() -> str:
+def _base_css(theme: Dict[str, Any]) -> str:
     return f"""
 @font-face {{
   font-family: 'NotoKR';
@@ -712,7 +868,7 @@ html, body {{
   z-index: 2;
   width: 100%;
   height: 100%;
-  padding: 24px 32px 16px;
+  padding: 22px 30px 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -729,10 +885,10 @@ html, body {{
   gap: 8px;
   padding: 8px 18px;
   border-radius: 999px;
-  background: rgba(13, 59, 46, 0.90);
-  border: 1.5px solid {BRAND['gold_border_strong']};
-  color: {BRAND['gold_bright']};
-  font-size: 18.5px;
+  background: {theme['badge_bg']};
+  border: 1.5px solid {theme['gold_border_strong']};
+  color: {theme['gold_bright']};
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.3px;
   box-shadow: 0 6px 18px rgba(0,0,0,0.28);
@@ -741,32 +897,32 @@ html, body {{
 .notice-pill {{
   padding: 8px 16px;
   border-radius: 999px;
-  background: {BRAND['emerald_footer']};
-  border: 1.5px solid {BRAND['gold_border_strong']};
-  color: {BRAND['gold_bright']};
+  background: {theme['footer_bg']};
+  border: 1.5px solid {theme['gold_border_strong']};
+  color: {theme['gold_bright']};
   font-size: 17px;
   font-weight: 700;
   backdrop-filter: blur(8px);
 }}
 .edu-strip {{
   width: 100%;
-  padding: 10px 18px;
+  padding: 9px 16px;
   border-radius: 12px;
-  background: {BRAND['crimson_bg']};
-  border: 1.5px solid {BRAND['gold_border_strong']};
-  color: {BRAND['ivory_text']};
+  background: {theme['accent_bg']};
+  border: 1.5px solid {theme['gold_border_strong']};
+  color: {theme['ivory_text']};
   text-align: center;
-  font-size: 18px;
+  font-size: 17.5px;
   font-weight: 800;
   letter-spacing: -0.3px;
   box-shadow: 0 8px 20px rgba(0,0,0,0.26);
 }}
 .cta-bar {{
   width: 100%;
-  height: 54px;
+  height: 52px;
   border-radius: 14px;
-  background: {BRAND['cta_bg']};
-  color: {BRAND['cta_fg']};
+  background: {theme['cta_bg']};
+  color: {theme['cta_fg']};
   display: flex;
   align-items: center;
   justify-content: center;
@@ -779,14 +935,14 @@ html, body {{
 .cta-bar svg {{ width: 22px; height: 22px; flex-shrink: 0; }}
 .legal-footer {{
   width: 100%;
-  padding: 12px 18px;
+  padding: 11px 18px;
   border-radius: 12px;
-  background: {BRAND['emerald_footer']};
-  border: 1.5px solid {BRAND['gold_border_strong']};
-  color: {BRAND['ivory_text']};
+  background: {theme['footer_bg']};
+  border: 1.5px solid {theme['gold_border_strong']};
+  color: {theme['ivory_text']};
   font-size: 22px;
   font-weight: 700;
-  line-height: 1.32;
+  line-height: 1.30;
   letter-spacing: -0.55px;
   box-shadow: 0 8px 24px rgba(0,0,0,0.36);
   backdrop-filter: blur(10px);
@@ -795,23 +951,75 @@ html, body {{
 .bottom-dock {{
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
   margin-top: auto;
 }}
 .gold-text {{
-  background: linear-gradient(180deg, #fff6d2 0%, #E6C26B 52%, #C99B3B 100%);
+  background: {theme['gold_grad']};
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 3px 10px rgba(0,0,0,0.55));
+  filter: drop-shadow(0 3px 0 rgba(0,0,0,0.68)) drop-shadow(0 8px 20px rgba(0,0,0,0.82));
+}}
+.gold-text-mega {{
+  background: {theme['gold_grad']};
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 0 rgba(0,0,0,0.78)) drop-shadow(0 12px 26px rgba(0,0,0,0.92));
+}}
+.num-pop {{
+  font-weight: 900;
+  font-size: 1.12em;
+  letter-spacing: -0.04em;
+  color: {theme['dark']};
+  background: linear-gradient(180deg, transparent 62%, rgba(230,194,107,0.38) 62%);
+  padding: 0 2px;
+}}
+.winter-decor {{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}}
+.p3-tint {{
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }}
 """
 
 
+def _winter_svg_decor(theme: Dict[str, Any], mode: str = "p0") -> str:
+    if not theme.get("snow_decor"):
+        return ""
+    sf_lg = """<svg viewBox="0 0 64 64" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="2.2" stroke-linecap="round"><line x1="32" y1="6" x2="32" y2="58"/><line x1="6" y1="32" x2="58" y2="32"/><line x1="13.6" y1="13.6" x2="50.4" y2="50.4"/><line x1="50.4" y1="13.6" x2="13.6" y2="50.4"/><polyline points="26 12 32 18 38 12"/><polyline points="26 52 32 46 38 52"/><polyline points="12 26 18 32 12 38"/><polyline points="52 26 46 32 52 38"/><circle cx="32" cy="32" r="4.5" fill="rgba(242,210,128,0.85)" stroke="none"/></svg>"""
+    star = """<svg viewBox="0 0 32 32" fill="#F2D280"><path d="M16 2 L19.2 12.8 L30 16 L19.2 19.2 L16 30 L12.8 19.2 L2 16 L12.8 12.8 Z"/></svg>"""
+    if mode == "p0":
+        return f"""
+        <div class="winter-decor">
+          <div style="position:absolute; top:14px; right:26px; width:74px; height:74px; opacity:0.88; filter:drop-shadow(0 0 10px rgba(242,210,128,0.55));">{sf_lg}</div>
+          <div style="position:absolute; top:38px; right:118px; width:46px; height:46px; opacity:0.78;">{sf_lg}</div>
+          <div style="position:absolute; top:96px; right:38px; width:24px; height:24px; opacity:0.92;">{star}</div>
+          <div style="position:absolute; top:22px; right:196px; width:22px; height:22px; opacity:0.86;">{star}</div>
+          <div style="position:absolute; top:20px; left:448px; width:40px; height:40px; opacity:0.65;">{sf_lg}</div>
+          <div style="position:absolute; top:76px; left:492px; width:18px; height:18px; opacity:0.80;">{star}</div>
+        </div>"""
+    return f"""
+    <div class="winter-decor">
+      <div style="position:absolute; top:28px; left:32px; width:56px; height:56px; opacity:0.82;">{sf_lg}</div>
+      <div style="position:absolute; top:30px; right:34px; width:58px; height:58px; opacity:0.82;">{sf_lg}</div>
+      <div style="position:absolute; top:94px; left:102px; width:22px; height:22px; opacity:0.88;">{star}</div>
+      <div style="position:absolute; top:98px; right:104px; width:22px; height:22px; opacity:0.88;">{star}</div>
+      <div style="position:absolute; top:280px; left:16px; width:34px; height:34px; opacity:0.48;">{sf_lg}</div>
+      <div style="position:absolute; top:282px; right:18px; width:34px; height:34px; opacity:0.48;">{sf_lg}</div>
+    </div>"""
+
+
 def _topbar_html(spec: Dict[str, Any], justify: str = "space-between") -> str:
     notice_val = str(spec.get("notice_no", "") or "").strip()
+    eff_justify = "space-between" if notice_val else justify
     notice_html = f'<div class="notice-pill">공고번호 : {_esc(notice_val)}</div>' if notice_val else ""
     return f"""
-    <div class="topbar" style="justify-content:{justify};">
+    <div class="topbar" style="justify-content:{eff_justify};">
       <div class="badge-pill">{SVGS['spark'].replace('<svg ', '<svg width="16" height="16" ')}<span>{_esc(spec['badge_left'])}</span></div>
       {notice_html}
     </div>"""
@@ -831,10 +1039,13 @@ def _bottom_dock_html(spec: Dict[str, Any]) -> str:
 
 def _render_html_document(spec: Dict[str, Any]) -> str:
     tpl = spec["template"]
+    theme_id = spec.get("theme") or _theme_id_for_file(spec["file"])
+    theme = THEMES[theme_id]
     asset_uri = _asset_uri(spec["asset"])
-    css = _base_css()
+    css = _base_css(theme)
 
-    if tpl == "santa_glass":
+    if tpl == "p0_promo_model":
+        mega_px = int(spec.get("mega_px", 80))
         kpis = spec.get("kpi_badges", [])
         kpi_html = "".join(
             f'<div class="sk-pill"><span class="sk-l">{_esc(k["label"])}</span><strong class="sk-v gold-text">{_esc(k["value"])}</strong></div>'
@@ -855,39 +1066,41 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
         notice_val = str(spec.get("notice_no", "") or "").strip()
         notice_left = f'<div class="notice-pill" style="margin-top:8px; display:inline-block;">공고번호 : {_esc(notice_val)}</div>' if notice_val else ""
         extra_css = f"""
-        .bg-photo {{ object-position: 70% top; }}
-        .scrim {{ background: linear-gradient(90deg, rgba(7,35,27,0.88) 0%, rgba(7,35,27,0.42) 45%, rgba(7,35,27,0.0) 68%), linear-gradient(180deg, rgba(7,35,27,0.32) 0%, rgba(7,35,27,0.0) 40%, rgba(6,28,22,0.90) 60%, rgba(5,20,16,0.98) 100%); }}
-        .santa-hero {{ max-width: 440px; margin-top: 16px; }}
-        .kicker {{ display:inline-block; padding:6px 14px; border-radius:8px; background:{BRAND['crimson']}; border:1px solid {BRAND['gold_bright']}; color:{BRAND['ivory_text']}; font-size:18px; font-weight:800; margin-bottom:10px; box-shadow:0 6px 16px rgba(0,0,0,0.32); }}
-        .hero-title {{ font-size:44px; font-weight:900; line-height:1.15; letter-spacing:-1.2px; color:{BRAND['ivory_text']}; text-shadow:0 5px 20px rgba(0,0,0,0.72); }}
-        .hero-title .hl {{ display:block; font-size:46px; margin-top:3px; }}
-        .sub-copy {{ margin-top:10px; font-size:17.5px; font-weight:600; color:rgba(253,251,245,0.94); line-height:1.38; max-width:295px; text-shadow:0 2px 10px rgba(0,0,0,0.78); }}
-        .sk-row {{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; max-width:300px; }}
-        .sk-pill {{ background:{BRAND['emerald_glass']}; border:1.5px solid {BRAND['gold_border_strong']}; border-radius:14px; padding:9px 10px; backdrop-filter:blur(12px); text-align:center; box-shadow:0 8px 20px rgba(0,0,0,0.36); }}
-        .sk-l {{ display:block; font-size:13px; font-weight:700; color:{BRAND['ivory']}; margin-bottom:2px; }}
-        .sk-v {{ font-size:24px; font-weight:900; letter-spacing:-0.6px; }}
-        .santa-mid {{ margin-top:auto; margin-bottom:14px; display:flex; flex-direction:column; gap:12px; }}
-        .santa-grid {{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }}
-        .santa-card {{ background:{BRAND['emerald_glass']}; border:1.5px solid {BRAND['gold_border']}; border-radius:18px; padding:15px 17px; backdrop-filter:blur(16px); color:{BRAND['ivory_text']}; box-shadow:0 10px 26px rgba(0,0,0,0.40); }}
-        .sc-top {{ display:flex; align-items:center; gap:8px; margin-bottom:6px; }}
-        .sc-num {{ padding:2px 8px; border-radius:7px; background:{BRAND['gold_bright']}; color:{BRAND['emerald_dark']}; font-size:14.5px; font-weight:900; flex-shrink:0; }}
-        .sc-ico {{ width:20px; height:20px; color:{BRAND['gold_bright']}; flex-shrink:0; }}
-        .sc-ico svg {{ width:19px; height:19px; }}
-        .sc-top strong {{ font-size:18px; font-weight:900; color:{BRAND['gold_bright']}; }}
-        .santa-card p {{ font-size:16.5px; font-weight:500; color:rgba(253,251,245,0.96); line-height:1.36; }}
-        .santa-hl {{ background:linear-gradient(90deg, {BRAND['emerald_mid']}, {BRAND['crimson']}); border:1.5px solid {BRAND['gold_border_strong']}; color:{BRAND['ivory_text']}; padding:10px 16px; border-radius:12px; text-align:center; font-size:18px; font-weight:800; }}
+        .layer {{ z-index: 3; }}
+        .bg-photo {{ object-position: {theme['model_obj_pos']}; }}
+        .scrim {{ background: linear-gradient(90deg, rgba({theme['scrim_dark_rgb']},0.90) 0%, rgba({theme['scrim_dark_rgb']},0.44) 46%, rgba({theme['scrim_dark_rgb']},0.0) 68%), linear-gradient(180deg, rgba({theme['scrim_dark_rgb']},0.34) 0%, rgba({theme['scrim_dark_rgb']},0.0) 40%, rgba({theme['scrim_deep_rgb']},0.91) 60%, rgba({theme['scrim_deep_rgb']},0.98) 100%); }}
+        .santa-hero {{ max-width: 470px; margin-top: 12px; }}
+        .kicker {{ display:inline-block; padding:6px 14px; border-radius:8px; background:{theme['accent']}; border:1px solid {theme['gold_bright']}; color:{theme['ivory_text']}; font-size:17.5px; font-weight:800; margin-bottom:8px; box-shadow:0 6px 16px rgba(0,0,0,0.34); }}
+        .hero-eyebrow {{ font-size:34px; font-weight:900; line-height:1.12; letter-spacing:-0.04em; color:{theme['ivory_text']}; text-shadow:0 3px 0 rgba(0,0,0,0.58), 0 8px 22px rgba(0,0,0,0.85); }}
+        .hero-mega {{ display:block; font-size:{mega_px}px; font-weight:900; line-height:1.02; letter-spacing:-0.04em; margin-top:2px; white-space:nowrap; }}
+        .sub-copy {{ margin-top:9px; font-size:16.5px; font-weight:600; color:rgba(255,253,247,0.94); line-height:1.36; max-width:342px; text-shadow:0 2px 10px rgba(0,0,0,0.82); }}
+        .sk-row {{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; max-width:320px; }}
+        .sk-pill {{ background:{theme['glass']}; border:1.5px solid {theme['gold_border_strong']}; border-radius:14px; padding:8px 6px; backdrop-filter:blur(12px); text-align:center; box-shadow:0 8px 20px rgba(0,0,0,0.38); }}
+        .sk-l {{ display:block; font-size:12px; font-weight:700; letter-spacing:-0.45px; color:{theme['ivory_text']}; margin-bottom:2px; white-space:nowrap; }}
+        .sk-v {{ font-size:21.5px; font-weight:900; letter-spacing:-0.8px; white-space:nowrap; }}
+        .santa-mid {{ margin-top:auto; margin-bottom:10px; display:flex; flex-direction:column; gap:10px; }}
+        .santa-grid {{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }}
+        .santa-card {{ background:{theme['glass']}; border:1.5px solid {theme['gold_border']}; border-radius:16px; padding:13px 15px; backdrop-filter:blur(16px); color:{theme['ivory_text']}; box-shadow:0 10px 26px rgba(0,0,0,0.40); }}
+        .sc-top {{ display:flex; align-items:center; gap:7px; margin-bottom:5px; }}
+        .sc-num {{ padding:2px 8px; border-radius:7px; background:{theme['gold_bright']}; color:{theme['dark']}; font-size:14px; font-weight:900; flex-shrink:0; }}
+        .sc-ico {{ width:19px; height:19px; color:{theme['gold_bright']}; flex-shrink:0; }}
+        .sc-ico svg {{ width:18px; height:18px; }}
+        .sc-top strong {{ font-size:17.5px; font-weight:900; color:{theme['gold_bright']}; letter-spacing:-0.3px; }}
+        .santa-card p {{ font-size:16px; font-weight:500; color:rgba(255,253,247,0.96); line-height:1.34; }}
+        .santa-hl {{ background:linear-gradient(90deg, {theme['mid']}, {theme['accent']}); border:1.5px solid {theme['gold_border_strong']}; color:{theme['ivory_text']}; padding:9px 16px; border-radius:12px; text-align:center; font-size:17.5px; font-weight:800; }}
         """
         body = f"""
         <div class="poster">
           <img class="bg-photo" src="{_esc(asset_uri)}" alt="">
           <div class="scrim"></div>
+          {_winter_svg_decor(theme, "p0")}
           <div class="layer">
             <div>
               {_topbar_html(spec, justify="flex-start")}
               {notice_left}
               <div class="santa-hero">
                 <div class="kicker">{_esc(spec['kicker'])}</div>
-                <h1 class="hero-title">{_esc(spec['hero_lines'][0])}<span class="hl gold-text">{_esc(spec['hero_lines'][1])}</span></h1>
+                <h1><span class="hero-eyebrow">{_esc(spec['hero_lines'][0])}</span><span class="hero-mega gold-text-mega">{_esc(spec['hero_lines'][1])}</span></h1>
                 <p class="sub-copy">{_esc(spec['sub_line'])}</p>
                 <div class="sk-row">{kpi_html}</div>
               </div>
@@ -896,52 +1109,6 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
               <div class="edu-strip">{_esc(spec['banner_strip'])}</div>
               <div class="santa-grid">{items_html}</div>
               {f'<div class="santa-hl">{_esc(hl_box)}</div>' if hl_box else ''}
-            </div>
-            {_bottom_dock_html(spec)}
-          </div>
-        </div>"""
-
-    elif tpl == "p0_gwanghwamun":
-        cards_html = ""
-        for c in spec["cards"][:2]:
-            buls = "".join(f"<li>{_esc(b)}</li>" for b in c["bullets"])
-            cards_html += f"""
-            <div class="gw-card">
-              <div class="gw-head">{_esc(c['badge'])}</div>
-              <ul>{buls}</ul>
-            </div>"""
-        extra_css = f"""
-        .bg-photo {{ object-position: center 42%; }}
-        .scrim {{ background: linear-gradient(180deg, rgba(7,35,27,0.92) 0%, rgba(13,59,46,0.48) 26%, rgba(7,35,27,0.02) 48%, rgba(7,35,27,0.14) 66%, rgba(7,35,27,0.92) 82%, rgba(5,22,17,0.98) 100%); }}
-        .top-hero {{ padding-top: 8px; }}
-        .kicker {{ display:inline-block; padding:6px 14px; border-radius:8px; background:{BRAND['crimson']}; border:1px solid {BRAND['gold_bright']}; color:{BRAND['ivory_text']}; font-size:19.5px; font-weight:800; margin-bottom:8px; }}
-        .hero-title {{ font-size:46px; font-weight:900; line-height:1.15; letter-spacing:-1.2px; color:{BRAND['ivory_text']}; text-shadow:0 4px 20px rgba(0,0,0,0.72); }}
-        .hero-title .hl {{ display:block; margin-top:2px; }}
-        .sub-copy {{ margin-top:8px; font-size:19px; font-weight:600; color:rgba(253,251,245,0.94); text-shadow:0 2px 10px rgba(0,0,0,0.82); }}
-        .gw-mid {{ margin-top:auto; margin-bottom:12px; display:flex; flex-direction:column; gap:10px; }}
-        .gw-grid {{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }}
-        .gw-card {{ background:{BRAND['emerald_glass']}; border:1.5px solid {BRAND['gold_border']}; border-radius:18px; padding:14px 17px; backdrop-filter:blur(16px); color:{BRAND['ivory_text']}; box-shadow:0 10px 26px rgba(0,0,0,0.45); }}
-        .gw-head {{ font-size:18px; font-weight:800; color:{BRAND['gold_bright']}; border-bottom:1px solid rgba(230,194,107,0.28); padding-bottom:6px; margin-bottom:8px; }}
-        .gw-card ul {{ list-style:none; display:flex; flex-direction:column; gap:6px; }}
-        .gw-card li {{ font-size:16.5px; font-weight:500; line-height:1.35; padding-left:13px; position:relative; }}
-        .gw-card li::before {{ content:"•"; position:absolute; left:0; color:{BRAND['gold_bright']}; font-weight:900; }}
-        """
-        body = f"""
-        <div class="poster">
-          <img class="bg-photo" src="{_esc(asset_uri)}" alt="">
-          <div class="scrim"></div>
-          <div class="layer">
-            <div>
-              {_topbar_html(spec)}
-              <div class="top-hero">
-                <div class="kicker">{_esc(spec['kicker'])}</div>
-                <h1 class="hero-title">{_esc(spec['hero_lines'][0])}<span class="hl gold-text">{_esc(spec['hero_lines'][1])}</span></h1>
-                <p class="sub-copy">{_esc(spec['sub_line'])}</p>
-              </div>
-            </div>
-            <div class="gw-mid">
-              <div class="edu-strip">{_esc(spec['banner_strip'])}</div>
-              <div class="gw-grid">{cards_html}</div>
             </div>
             {_bottom_dock_html(spec)}
           </div>
@@ -957,30 +1124,29 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
                 <div class="tl-pill">{_esc(c['pill'])}</div>
                 <div class="tl-content">
                   <div class="tl-big">{_esc(c['big'])}</div>
-                  <div class="tl-txt">{_esc(c['text'])}</div>
+                  <div class="tl-txt">{_pop_numbers_html(c['text'])}</div>
                 </div>
               </div>
             </div>"""
         hl_box = spec.get("highlight_box", "")
         extra_css = f"""
-        .scrim {{ background: linear-gradient(180deg, rgba(253,251,245,0.0) 0%, rgba(253,251,245,0.0) 27%, rgba(253,251,245,0.92) 40%, rgba(250,246,236,0.98) 100%); }}
-        .layer {{ padding-top: 22px; }}
-        .p1-head {{ text-align:center; max-width: 570px; margin: 162px auto 8px; padding: 10px 18px; border-radius: 16px; background: rgba(253, 251, 245, 0.86); box-shadow: 0 4px 20px rgba(253,251,245,0.85); }}
-        .p1-kicker {{ font-size:19.5px; font-weight:800; color:{BRAND['crimson']}; margin-bottom:4px; }}
-        .p1-title {{ font-size:35px; font-weight:900; line-height:1.2; letter-spacing:-1px; color:{BRAND['emerald_dark']}; }}
-        .p1-sub {{ margin-top:5px; font-size:17.5px; font-weight:600; color:#384d45; }}
-        .tl-wrap {{ display:flex; flex-direction:column; gap:11px; flex:1; justify-content:space-evenly; margin: 8px 0; }}
-        .tl-row {{ display:flex; align-items:stretch; gap:12px; }}
-        .tl-rail {{ width:44px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; }}
-        .tl-rail::before {{ content:""; position:absolute; top:-10px; bottom:-10px; width:3px; background:linear-gradient(180deg, {BRAND['emerald_mid']}, {BRAND['gold_bright']}); opacity:0.42; }}
-        .tl-dot {{ position:relative; z-index:1; width:40px; height:40px; border-radius:50%; background:{BRAND['emerald_mid']}; color:{BRAND['gold_bright']}; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,0.22); border:2px solid {BRAND['gold_bright']}; }}
+        .scrim {{ background: linear-gradient(180deg, rgba({theme['scrim_light_top']},0.0) 0%, rgba({theme['scrim_light_top']},0.0) 25%, rgba({theme['scrim_light_top']},0.92) 38%, rgba({theme['scrim_light_bot']},0.98) 100%); }}
+        .p1-head {{ text-align:center; width:100%; margin: {theme['head_top_margin']}px auto 4px; padding: 10px 18px; border-radius: 18px; background: rgba({theme['scrim_light_top']}, 0.90); border: 1.5px solid {theme['gold_border_strong']}; box-shadow: 0 6px 20px rgba(0,0,0,0.08); }}
+        .p1-kicker {{ font-size:18px; font-weight:800; color:{theme['accent']}; margin-bottom:4px; }}
+        .p1-title {{ font-size:48px; font-weight:900; line-height:1.12; letter-spacing:-0.04em; color:{theme['dark']}; }}
+        .p1-sub {{ margin-top:4px; font-size:16.5px; font-weight:600; color:{theme['sub_text']}; }}
+        .tl-wrap {{ display:flex; flex-direction:column; gap:8px; flex:1; justify-content:space-between; margin: 6px 0; }}
+        .tl-row {{ display:flex; align-items:stretch; gap:12px; flex:1; }}
+        .tl-rail {{ width:42px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; }}
+        .tl-rail::before {{ content:""; position:absolute; top:-8px; bottom:-8px; width:3px; background:linear-gradient(180deg, {theme['mid']}, {theme['gold_bright']}); opacity:0.45; }}
+        .tl-dot {{ position:relative; z-index:1; width:40px; height:40px; border-radius:50%; background:{theme['mid']}; color:{theme['gold_bright']}; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,0.22); border:2px solid {theme['gold_bright']}; }}
         .tl-dot svg {{ width:20px; height:20px; }}
-        .tl-card {{ flex:1; background:{BRAND['ivory']}; border:1.5px solid {BRAND['gold_border_strong']}; border-radius:18px; padding:13px 18px; display:flex; align-items:center; gap:16px; box-shadow:0 6px 18px rgba(7,35,27,0.09); }}
-        .tl-pill {{ min-width:154px; padding:9px 12px; border-radius:11px; background:{BRAND['emerald_mid']}; border:1px solid {BRAND['gold_border']}; color:{BRAND['gold_bright']}; font-size:16.5px; font-weight:800; text-align:center; flex-shrink:0; }}
+        .tl-card {{ flex:1; background:{theme['card_light']}; border:1.8px solid {theme['gold_border_strong']}; border-radius:18px; padding:9px 16px; display:flex; align-items:center; gap:14px; box-shadow:0 6px 18px rgba(0,0,0,0.08); }}
+        .tl-pill {{ min-width:144px; padding:8px 10px; border-radius:11px; background:{theme['mid']}; border:1.5px solid {theme['gold_border']}; color:{theme['gold_bright']}; font-size:15.5px; font-weight:800; text-align:center; flex-shrink:0; }}
         .tl-content {{ flex:1; }}
-        .tl-big {{ font-size:24px; font-weight:900; letter-spacing:-0.6px; line-height:1.15; color:{BRAND['emerald_dark']}; }}
-        .tl-txt {{ font-size:17.5px; font-weight:600; color:#22312b; margin-top:3px; line-height:1.34; }}
-        .hl-strip {{ background:linear-gradient(90deg, {BRAND['emerald_dark']}, {BRAND['emerald_mid']}); border:1.5px solid {BRAND['gold_border_strong']}; color:{BRAND['gold_bright']}; padding:10px 18px; border-radius:12px; text-align:center; font-size:18.5px; font-weight:800; margin-bottom:10px; }}
+        .tl-big {{ font-size:38px; font-weight:900; letter-spacing:-0.04em; line-height:1.05; color:{theme['dark']}; }}
+        .tl-txt {{ font-size:16.5px; font-weight:600; color:{theme['body_text']}; margin-top:3px; line-height:1.30; }}
+        .hl-strip {{ background:linear-gradient(90deg, {theme['dark']}, {theme['mid']}); border:1.5px solid {theme['gold_border_strong']}; color:{theme['gold_bright']}; padding:10px 18px; border-radius:12px; text-align:center; font-size:18px; font-weight:800; margin-bottom:9px; }}
         """
         body = f"""
         <div class="poster">
@@ -1000,97 +1166,208 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
           </div>
         </div>"""
 
-    elif tpl == "p2_consultants":
+    elif tpl == "p2_qna_frame":
         qa_html = ""
         for idx, c in enumerate(spec["cards"][:3], 1):
             q_txt = str(c["badge"]).lstrip("Q123. ").strip()
             a_txt = str(c["text"]).lstrip("A. ").strip()
+            right_stat = str(c.get("big", "") or "").strip()
+            stat_html = f'<div class="qa-stat">{_esc(right_stat)}</div>' if right_stat else ""
             qa_html += f"""
             <div class="qa-card">
-              <div class="qa-q"><span class="qb">Q{idx}</span><strong>{_esc(q_txt)}</strong></div>
-              <div class="qa-a"><span class="ab">A</span><p>{_esc(a_txt)}</p></div>
+              <div class="qa-main">
+                <div class="qa-q"><span class="qb">Q{idx}</span><strong>{_esc(q_txt)}</strong></div>
+                <div class="qa-a"><span class="ab">A</span><p>{_pop_numbers_html(a_txt)}</p></div>
+              </div>
+              {stat_html}
             </div>"""
         hl_box = spec.get("highlight_box", "")
         extra_css = f"""
-        .poster {{ background: linear-gradient(180deg, {BRAND['ivory']} 0%, #EFE8D8 100%); }}
-        .photo-banner {{ position:relative; width:100%; height:358px; border-radius:20px; overflow:hidden; border:2px solid {BRAND['gold_bright']}; box-shadow:0 12px 28px rgba(7,35,27,0.20); flex-shrink:0; }}
-        .photo-banner img {{ width:100%; height:100%; object-fit:cover; object-position:center 22%; }}
-        .pb-grad {{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(7,35,27,0.48) 0%, rgba(7,35,27,0.0) 34%, rgba(7,35,27,0.92) 100%); }}
-        .pb-top {{ position:absolute; top:14px; left:16px; right:16px; z-index:2; }}
-        .pb-cap {{ position:absolute; left:22px; right:22px; bottom:16px; z-index:2; color:{BRAND['ivory_text']}; }}
-        .pb-cap .k {{ font-size:18px; font-weight:800; color:{BRAND['gold_bright']}; margin-bottom:2px; }}
-        .pb-cap h1 {{ font-size:32px; font-weight:900; line-height:1.15; letter-spacing:-0.9px; text-shadow:0 3px 14px rgba(0,0,0,0.68); }}
-        .pb-cap p {{ font-size:17px; font-weight:600; color:rgba(253,251,245,0.92); margin-top:4px; }}
-        .qa-wrap {{ display:flex; flex-direction:column; gap:10px; flex:1; justify-content:space-evenly; margin:8px 0 6px; }}
-        .qa-card {{ background:{BRAND['ivory']}; border:1.5px solid {BRAND['gold_border_strong']}; border-radius:18px; padding:12px 16px; box-shadow:0 6px 16px rgba(7,35,27,0.09); }}
-        .qa-q {{ display:flex; align-items:center; gap:10px; margin-bottom:5px; }}
-        .qb {{ padding:3px 10px; border-radius:8px; background:{BRAND['crimson']}; color:{BRAND['ivory_text']}; font-size:16px; font-weight:900; flex-shrink:0; }}
-        .qa-q strong {{ font-size:19px; font-weight:900; color:{BRAND['emerald_dark']}; letter-spacing:-0.4px; }}
-        .qa-a {{ display:flex; align-items:flex-start; gap:10px; padding-left:4px; }}
-        .ab {{ width:24px; height:24px; border-radius:50%; background:{BRAND['emerald_mid']}; border:1px solid {BRAND['gold_bright']}; color:{BRAND['gold_bright']}; font-size:14.5px; font-weight:900; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; }}
-        .qa-a p {{ font-size:17px; font-weight:600; color:#1f2e28; line-height:1.35; }}
-        .check-bar {{ display:flex; align-items:center; justify-content:center; gap:8px; background:{BRAND['emerald_mid']}; border:1.5px solid {BRAND['gold_border_strong']}; color:{BRAND['gold_bright']}; padding:10px 16px; border-radius:12px; font-size:17.5px; font-weight:800; }}
-        .check-bar svg {{ width:20px; height:20px; color:{BRAND['gold_bright']}; flex-shrink:0; }}
-        """
-        body = f"""
-        <div class="poster">
-          <div class="layer">
-            <div class="photo-banner">
-              <img src="{_esc(asset_uri)}" alt="">
-              <div class="pb-grad"></div>
-              <div class="pb-top">{_topbar_html(spec)}</div>
-              <div class="pb-cap">
-                <div class="k">{_esc(spec['kicker'])}</div>
-                <h1>{_esc(spec['hero_lines'][0])} · {_esc(spec['hero_lines'][1])}</h1>
-                <p>{_esc(spec['sub_line'])}</p>
-              </div>
-            </div>
-            <div class="edu-strip" style="margin-top:10px;">{_esc(spec['banner_strip'])}</div>
-            <div class="qa-wrap">{qa_html}</div>
-            {f'<div class="check-bar">{SVGS["check"]}<span>{_esc(hl_box)}</span></div>' if hl_box else ''}
-            <div style="margin-top:8px;">{_bottom_dock_html(spec)}</div>
-          </div>
-        </div>"""
-
-    elif tpl == "p3_giftbox":
-        bns = spec.get("big_numbers", [])
-        bn_html = "".join(
-            f'<div class="bn-box"><strong class="gold-text">{_esc(b["num"])}</strong><span>{_esc(b["sub"])}</span></div>'
-            for b in bns[:2]
-        )
-        bento_html = "".join(
-            f"""<div class="bento-card">
-              <div class="bc-top"><div class="bc-ico">{SVGS.get(c.get('icon','award'), SVGS['award'])}</div><span>{_esc(c['badge'])}</span></div>
-              <div class="bc-big">{_esc(c['big'])}</div>
-              <div class="bc-sub">{_esc(c['sub'])}</div>
-            </div>"""
-            for c in spec["cards"][:4]
-        )
-        extra_css = f"""
-        .scrim {{ background: linear-gradient(180deg, rgba(7,35,27,0.52) 0%, rgba(7,35,27,0.20) 22%, rgba(7,35,27,0.34) 72%, rgba(6,26,20,0.92) 86%, rgba(4,18,14,0.98) 100%); }}
-        .p3-head {{ text-align:center; margin-top: 62px; padding: 0 32px; }}
-        .p3-kicker {{ font-size:20px; font-weight:800; color:{BRAND['gold_bright']}; margin-bottom:4px; text-shadow:0 2px 10px rgba(0,0,0,0.68); }}
-        .p3-title {{ font-size:40px; font-weight:900; line-height:1.18; letter-spacing:-1px; color:{BRAND['ivory_text']}; text-shadow:0 4px 18px rgba(0,0,0,0.75); }}
-        .p3-title span {{ display:block; }}
-        .p3-sub {{ font-size:18px; font-weight:600; color:rgba(253,251,245,0.94); margin-top:6px; }}
-        .bn-row {{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; padding: 0 18px; }}
-        .bn-box {{ background:{BRAND['emerald_glass']}; border:1.5px solid {BRAND['gold_border_strong']}; border-radius:18px; padding:12px 16px; text-align:center; backdrop-filter:blur(12px); box-shadow:0 10px 26px rgba(0,0,0,0.40); }}
-        .bn-box strong {{ display:block; font-size:42px; font-weight:900; letter-spacing:-1px; line-height:1.12; }}
-        .bn-box span {{ font-size:17px; font-weight:700; color:{BRAND['ivory']}; }}
-        .ticket-strip {{ margin:12px 18px 0; padding:10px 18px; border-radius:12px; background:{BRAND['crimson_bg']}; border:1.5px dashed {BRAND['gold_bright']}; color:{BRAND['ivory_text']}; text-align:center; font-size:18px; font-weight:800; }}
-        .bento-grid {{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 18px 10px; }}
-        .bento-card {{ background:{BRAND['emerald_glass']}; border:1.5px solid {BRAND['gold_border']}; border-radius:18px; padding:15px 17px; backdrop-filter:blur(16px); color:{BRAND['ivory_text']}; box-shadow:0 10px 26px rgba(0,0,0,0.40); }}
-        .bc-top {{ display:flex; align-items:center; gap:8px; margin-bottom:4px; }}
-        .bc-ico {{ width:24px; height:24px; color:{BRAND['gold_bright']}; }}
-        .bc-ico svg {{ width:21px; height:21px; }}
-        .bc-top span {{ font-size:16.5px; font-weight:800; color:{BRAND['gold_bright']}; }}
-        .bc-big {{ font-size:28px; font-weight:900; color:#fff; letter-spacing:-0.6px; }}
-        .bc-sub {{ font-size:16px; font-weight:500; color:rgba(253,251,245,0.92); margin-top:3px; line-height:1.34; }}
+        .scrim {{ background: linear-gradient(180deg, rgba({theme['scrim_light_top']},0.0) 0%, rgba({theme['scrim_light_top']},0.0) 24%, rgba({theme['scrim_light_top']},0.92) 36%, rgba({theme['scrim_light_bot']},0.98) 100%); }}
+        .p2-theme-banner {{
+          margin-top: {theme['head_top_margin']}px;
+          width: 100%;
+          padding: 13px 20px;
+          border-radius: 20px;
+          background: linear-gradient(135deg, {theme['dark']} 0%, {theme['mid']} 58%, {theme['mid_light']} 100%);
+          border: 2px solid {theme['gold_bright']};
+          box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+          text-align: center;
+          flex-shrink: 0;
+        }}
+        .p2-kicker {{
+          display: inline-block;
+          padding: 4px 14px;
+          border-radius: 999px;
+          background: {theme['accent']};
+          border: 1px solid {theme['gold_bright']};
+          color: {theme['ivory_text']};
+          font-size: 16px;
+          font-weight: 800;
+          margin-bottom: 5px;
+        }}
+        .p2-theme-banner h1 {{
+          font-size: 48px;
+          font-weight: 900;
+          line-height: 1.12;
+          letter-spacing: -0.04em;
+          color: {theme['ivory_text']};
+        }}
+        .p2-theme-banner h1 .hl {{ display: block; color: {theme['gold_bright']}; }}
+        .p2-theme-banner p {{
+          font-size: 16px;
+          font-weight: 600;
+          color: rgba(255,253,247,0.92);
+          margin-top: 5px;
+        }}
+        .qa-wrap {{
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          flex: 1;
+          justify-content: space-between;
+          margin: 9px 0 8px;
+        }}
+        .qa-card {{
+          position: relative;
+          flex: 1;
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          gap: 14px;
+          background: {theme['card_light']};
+          border: 1.8px solid {theme['gold_border_strong']};
+          border-left: 7px solid {theme['mid']};
+          border-radius: 18px;
+          padding: 12px 18px;
+          box-shadow: 0 7px 18px rgba(0,0,0,0.09);
+        }}
+        .qa-main {{ flex: 1; }}
+        .qa-q {{ display: flex; align-items: center; gap: 9px; margin-bottom: 6px; }}
+        .qb {{ padding: 3px 11px; border-radius: 9px; background: {theme['accent']}; border: 1px solid {theme['gold_bright']}; color: {theme['ivory_text']}; font-size: 16.5px; font-weight: 900; flex-shrink: 0; }}
+        .qa-q strong {{ font-size: 19.5px; font-weight: 900; color: {theme['dark']}; letter-spacing: -0.03em; line-height: 1.22; }}
+        .qa-a {{ display: flex; align-items: flex-start; gap: 9px; padding-left: 2px; }}
+        .ab {{ width: 25px; height: 25px; border-radius: 50%; background: {theme['mid']}; border: 1.5px solid {theme['gold_bright']}; color: {theme['gold_bright']}; font-size: 14.5px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }}
+        .qa-a p {{ font-size: 16.5px; font-weight: 600; color: {theme['body_text']}; line-height: 1.35; }}
+        .qa-stat {{ font-size: 36px; font-weight: 900; letter-spacing: -0.04em; color: {theme['dark']}; white-space: nowrap; flex-shrink: 0; padding-left: 14px; border-left: 2px solid {theme['gold_border_strong']}; }}
+        .check-bar {{
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          background: {theme['mid']};
+          border: 1.5px solid {theme['gold_border_strong']};
+          color: {theme['gold_bright']};
+          padding: 9px 18px;
+          border-radius: 12px;
+          font-size: 17.5px;
+          font-weight: 800;
+          margin-bottom: 8px;
+          flex-shrink: 0;
+        }}
+        .check-bar svg {{ width: 20px; height: 20px; color: {theme['gold_bright']}; flex-shrink: 0; }}
         """
         body = f"""
         <div class="poster">
           <img class="bg-photo" src="{_esc(asset_uri)}" alt="">
           <div class="scrim"></div>
+          <div class="layer">
+            {_topbar_html(spec, justify="center")}
+            <div class="p2-theme-banner">
+              <div class="p2-kicker">{_esc(spec['kicker'])}</div>
+              <h1>{_esc(spec['hero_lines'][0])}<span class="hl">{_esc(spec['hero_lines'][1])}</span></h1>
+              <p>{_esc(spec['sub_line'])}</p>
+            </div>
+            <div class="edu-strip" style="margin-top:8px; flex-shrink:0;">{_esc(spec['banner_strip'])}</div>
+            <div class="qa-wrap">{qa_html}</div>
+            {f'<div class="check-bar">{SVGS["check"]}<span>{_esc(hl_box)}</span></div>' if hl_box else ''}
+            {_bottom_dock_html(spec)}
+          </div>
+        </div>"""
+
+    elif tpl == "p3_dark_bignum":
+        bns = spec.get("big_numbers", [])
+        bn_html = ""
+        for b in bns[:1]:
+            bn_px = int(b.get("px", 106))
+            bn_tag = str(b.get("tag", "") or "").strip()
+            bn_tag_html = f'<div class="bn-tag">{_esc(bn_tag)}</div>' if bn_tag else ""
+            bn_html += f"""
+            <div class="bn-hero-stage">
+              {bn_tag_html}
+              <strong class="bn-mega gold-text-mega" style="font-size:{bn_px}px;">{_esc(b['num'])}</strong>
+              <span class="bn-sub">{_esc(b['sub'])}</span>
+            </div>"""
+        bento_html = "".join(
+            f"""<div class="bento-card">
+              <div class="bc-top"><div class="bc-ico">{SVGS.get(c.get('icon','award'), SVGS['award'])}</div><span>{_esc(c['badge'])}</span></div>
+              <div class="bc-big gold-text">{_esc(c['big'])}</div>
+              <div class="bc-sub">{_esc(c['sub'])}</div>
+            </div>"""
+            for c in spec["cards"][:4]
+        )
+        p3_vignette = str(theme.get("p3_vignette", "") or "")
+        tint_div = f'<div class="p3-tint" style="background:{p3_vignette};"></div>' if p3_vignette else ""
+        extra_css = f"""
+        .scrim {{ z-index: 2; background: linear-gradient(180deg, rgba({theme['scrim_dark_rgb']},0.54) 0%, rgba({theme['scrim_dark_rgb']},0.20) 22%, rgba({theme['scrim_dark_rgb']},0.34) 72%, rgba({theme['scrim_deep_rgb']},0.92) 86%, rgba({theme['scrim_deep_rgb']},0.98) 100%); }}
+        .layer {{ z-index: 3; }}
+        .p3-head {{ text-align:center; margin-top: 40px; padding: 0 14px; }}
+        .p3-kicker {{ font-size:19.5px; font-weight:800; color:{theme['gold_bright']}; margin-bottom:4px; text-shadow:0 2px 10px rgba(0,0,0,0.72); }}
+        .p3-title {{ font-size:40px; font-weight:900; line-height:1.13; letter-spacing:-0.04em; color:{theme['ivory_text']}; text-shadow:0 4px 18px rgba(0,0,0,0.78); }}
+        .p3-title span {{ display:block; }}
+        .p3-sub {{ font-size:16.5px; font-weight:600; color:rgba(255,253,247,0.94); margin-top:5px; }}
+        .bn-hero-stage {{
+          margin: 12px 12px 0;
+          padding: 14px 20px 16px;
+          border-radius: 22px;
+          background: {theme['glass']};
+          border: 2px solid {theme['gold_bright']};
+          text-align: center;
+          backdrop-filter: blur(14px);
+          box-shadow: 0 14px 32px rgba(0,0,0,0.46);
+        }}
+        .bn-tag {{
+          display: inline-block;
+          padding: 4px 16px;
+          border-radius: 999px;
+          background: {theme['accent']};
+          border: 1px solid {theme['gold_bright']};
+          color: {theme['ivory_text']};
+          font-size: 16.5px;
+          font-weight: 800;
+          margin-bottom: 4px;
+        }}
+        .bn-mega {{
+          display: block;
+          font-weight: 900;
+          letter-spacing: -0.04em;
+          line-height: 1.02;
+          white-space: nowrap;
+        }}
+        .bn-sub {{
+          display: block;
+          margin-top: 6px;
+          font-size: 18px;
+          font-weight: 800;
+          color: {theme['ivory_text']};
+          letter-spacing: -0.3px;
+        }}
+        .ticket-strip {{ margin:11px 12px 0; padding:10px 16px; border-radius:12px; background:{theme['accent_bg']}; border:1.5px dashed {theme['gold_bright']}; color:{theme['ivory_text']}; text-align:center; font-size:17.5px; font-weight:800; box-shadow:0 6px 18px rgba(0,0,0,0.28); }}
+        .bento-grid {{ display:grid; grid-template-columns:1fr 1fr; gap:11px; margin:11px 12px 10px; }}
+        .bento-card {{ background:{theme['glass']}; border:1.5px solid {theme['gold_border_strong']}; border-radius:18px; padding:13px 16px; backdrop-filter:blur(16px); color:{theme['ivory_text']}; box-shadow:0 10px 26px rgba(0,0,0,0.40); }}
+        .bc-top {{ display:flex; align-items:center; gap:8px; margin-bottom:2px; }}
+        .bc-ico {{ width:22px; height:22px; color:{theme['gold_bright']}; }}
+        .bc-ico svg {{ width:20px; height:20px; }}
+        .bc-top span {{ font-size:16.5px; font-weight:800; color:{theme['gold_bright']}; }}
+        .bc-big {{ font-size:40px; font-weight:900; letter-spacing:-0.04em; line-height:1.08; margin:2px 0; white-space:nowrap; }}
+        .bc-sub {{ font-size:15.5px; font-weight:600; color:rgba(255,253,247,0.94); margin-top:2px; line-height:1.30; }}
+        """
+        body = f"""
+        <div class="poster">
+          <img class="bg-photo" src="{_esc(asset_uri)}" alt="">
+          {tint_div}
+          <div class="scrim"></div>
+          {_winter_svg_decor(theme, "p3")}
           <div class="layer">
             <div>
               {_topbar_html(spec, justify="center")}
@@ -1099,7 +1376,7 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
                 <h1 class="p3-title">{_esc(spec['hero_lines'][0])}<span class="gold-text">{_esc(spec['hero_lines'][1])}</span></h1>
                 <p class="p3-sub">{_esc(spec['sub_line'])}</p>
               </div>
-              <div class="bn-row">{bn_html}</div>
+              {bn_html}
               <div class="ticket-strip">{_esc(spec['banner_strip'])}</div>
               <div class="bento-grid">{bento_html}</div>
             </div>
@@ -1107,33 +1384,37 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
           </div>
         </div>"""
 
-    elif tpl == "p4_wreath":
-        items_html = "".join(
-            f"""<div class="num-card">
+    elif tpl == "p4_summary_frame":
+        items_html = ""
+        for c in spec["cards"][:4]:
+            right_big = str(c.get("big", "") or "").strip()
+            big_html = f'<div class="nc-big">{_esc(right_big)}</div>' if right_big else ""
+            items_html += f"""<div class="num-card">
               <div class="nc-badge">{_esc(c['pill'])}</div>
               <div class="nc-ico">{SVGS.get(c.get('icon','check'), SVGS['check'])}</div>
               <div class="nc-body">
                 <strong>{_esc(c['badge'])}</strong>
-                <p>{_esc(c['text'])}</p>
+                <p>{_pop_numbers_html(c['text'])}</p>
               </div>
+              {big_html}
             </div>"""
-            for c in spec["cards"][:4]
-        )
         hl_box = spec.get("highlight_box", "")
         extra_css = f"""
-        .scrim {{ background: linear-gradient(180deg, rgba(253,251,245,0.0) 0%, rgba(253,251,245,0.0) 25%, rgba(253,251,245,0.92) 37%, rgba(248,243,233,0.98) 100%); }}
-        .p4-head {{ text-align:center; max-width:600px; margin: 175px auto 8px; padding: 8px 16px; border-radius:14px; background: rgba(253,251,245,0.88); box-shadow:0 4px 18px rgba(253,251,245,0.85); }}
-        .p4-kicker {{ font-size:19.5px; font-weight:800; color:{BRAND['crimson']}; margin-bottom:4px; }}
-        .p4-title {{ font-size:34px; font-weight:900; line-height:1.18; letter-spacing:-1px; color:{BRAND['emerald_dark']}; }}
-        .p4-sub {{ font-size:17.5px; font-weight:600; color:#384d45; margin-top:5px; }}
-        .num-wrap {{ display:flex; flex-direction:column; gap:10px; flex:1; justify-content:space-evenly; margin:6px 0; }}
-        .num-card {{ background:{BRAND['ivory']}; border:1.5px solid {BRAND['gold_border_strong']}; border-radius:18px; padding:12px 18px; display:flex; align-items:center; gap:14px; box-shadow:0 6px 18px rgba(7,35,27,0.08); }}
-        .nc-badge {{ width:46px; height:46px; border-radius:12px; background:{BRAND['emerald_mid']}; border:1.5px solid {BRAND['gold_bright']}; color:{BRAND['gold_bright']}; font-size:21px; font-weight:900; display:flex; align-items:center; justify-content:center; flex-shrink:0; }}
-        .nc-ico {{ width:28px; height:28px; color:{BRAND['emerald_mid']}; flex-shrink:0; }}
-        .nc-ico svg {{ width:26px; height:26px; }}
-        .nc-body strong {{ display:block; font-size:19px; font-weight:900; color:{BRAND['emerald_dark']}; margin-bottom:2px; }}
-        .nc-body p {{ font-size:17px; font-weight:600; color:#22312b; line-height:1.34; }}
-        .metric-strip {{ background:{BRAND['emerald_mid']}; border:1.5px solid {BRAND['gold_border_strong']}; color:{BRAND['gold_bright']}; padding:10px 18px; border-radius:12px; text-align:center; font-size:18px; font-weight:800; letter-spacing:-0.3px; margin-bottom:8px; }}
+        .scrim {{ background: linear-gradient(180deg, rgba({theme['scrim_light_top']},0.0) 0%, rgba({theme['scrim_light_top']},0.0) 24%, rgba({theme['scrim_light_top']},0.92) 36%, rgba({theme['scrim_light_bot']},0.98) 100%); }}
+        .p4-head {{ text-align:center; width:100%; margin: {theme['head_top_margin']}px auto 4px; padding: 10px 16px; border-radius:18px; background: rgba({theme['scrim_light_top']},0.90); border:1.5px solid {theme['gold_border_strong']}; box-shadow:0 6px 20px rgba(0,0,0,0.08); }}
+        .p4-kicker {{ font-size:18px; font-weight:800; color:{theme['accent']}; margin-bottom:4px; }}
+        .p4-title {{ font-size:48px; font-weight:900; line-height:1.12; letter-spacing:-0.04em; color:{theme['dark']}; }}
+        .p4-sub {{ font-size:16.5px; font-weight:600; color:{theme['sub_text']}; margin-top:4px; }}
+        .num-wrap {{ display:flex; flex-direction:column; gap:8px; flex:1; justify-content:space-between; margin:6px 0; }}
+        .num-card {{ flex:1; background:{theme['card_light']}; border:1.8px solid {theme['gold_border_strong']}; border-radius:18px; padding:9px 16px; display:flex; align-items:center; gap:12px; box-shadow:0 6px 18px rgba(0,0,0,0.08); }}
+        .nc-badge {{ width:44px; height:44px; border-radius:12px; background:{theme['mid']}; border:1.5px solid {theme['gold_bright']}; color:{theme['gold_bright']}; font-size:20px; font-weight:900; display:flex; align-items:center; justify-content:center; flex-shrink:0; }}
+        .nc-ico {{ width:25px; height:25px; color:{theme['mid']}; flex-shrink:0; }}
+        .nc-ico svg {{ width:24px; height:24px; }}
+        .nc-body {{ flex:1; }}
+        .nc-body > strong {{ display:block; font-size:19.5px; font-weight:900; color:{theme['dark']}; margin-bottom:2px; letter-spacing:-0.03em; }}
+        .nc-body p {{ font-size:16px; font-weight:600; color:{theme['body_text']}; line-height:1.30; }}
+        .nc-big {{ font-size:38px; font-weight:900; letter-spacing:-0.04em; color:{theme['dark']}; white-space:nowrap; flex-shrink:0; padding-left:12px; border-left:2px solid {theme['gold_border_strong']}; }}
+        .metric-strip {{ background:{theme['mid']}; border:1.5px solid {theme['gold_border_strong']}; color:{theme['gold_bright']}; padding:9px 18px; border-radius:12px; text-align:center; font-size:17.5px; font-weight:800; letter-spacing:-0.3px; margin-bottom:8px; }}
         """
         body = f"""
         <div class="poster">
@@ -1153,52 +1434,131 @@ def _render_html_document(spec: Dict[str, Any]) -> str:
           </div>
         </div>"""
 
-    elif tpl == "p5_office":
+    elif tpl == "p5_infra_frame":
         cards_html = ""
         for idx, c in enumerate(spec["cards"][:3]):
-            box_bgs = [BRAND['emerald_mid'], BRAND['emerald_dark'], BRAND['crimson']]
+            box_bgs = [theme['mid'], theme['accent'], theme['dark']]
             ic = box_bgs[idx % 3]
+            stat_txt = str(c.get("big", "") or "").strip()
+            stat_html = f'<div class="ic-stat">{_esc(stat_txt)}</div>' if stat_txt else ""
             cards_html += f"""
             <div class="infra-card">
-              <div class="ic-box" style="background:{ic}; border:1.5px solid {BRAND['gold_bright']};">{SVGS.get(c.get('icon','building'), SVGS['building'])}</div>
+              <div class="ic-box" style="background:{ic}; border:1.5px solid {theme['gold_bright']};">{SVGS.get(c.get('icon','building'), SVGS['building'])}</div>
               <div class="ic-body">
                 <strong>{_esc(c['badge'])}</strong>
-                <p>{_esc(c['text'])}</p>
+                <p>{_pop_numbers_html(c['text'])}</p>
               </div>
+              {stat_html}
             </div>"""
+        loc_bar = spec.get("location_bar", "") or spec.get("sub_line", "")
         extra_css = f"""
-        .poster {{ background: linear-gradient(180deg, {BRAND['ivory']} 0%, #EFE8D8 100%); }}
-        .office-banner {{ position:relative; width:100%; height:352px; border-radius:20px; overflow:hidden; border:2px solid {BRAND['gold_bright']}; box-shadow:0 12px 28px rgba(7,35,27,0.20); flex-shrink:0; }}
-        .office-banner img {{ width:100%; height:100%; object-fit:cover; object-position:center 55%; }}
-        .ob-grad {{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(7,35,27,0.46) 0%, rgba(7,35,27,0.0) 35%, rgba(7,35,27,0.92) 100%); }}
-        .ob-top {{ position:absolute; top:14px; left:16px; right:16px; z-index:2; }}
-        .ob-loc {{ position:absolute; left:20px; right:20px; bottom:16px; z-index:2; color:{BRAND['ivory_text']}; }}
-        .loc-chip {{ display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; background:{BRAND['emerald_glass']}; border:1px solid {BRAND['gold_bright']}; color:{BRAND['gold_bright']}; font-size:15.5px; font-weight:800; backdrop-filter:blur(8px); margin-bottom:6px; }}
-        .loc-chip svg {{ width:15px; height:15px; }}
-        .ob-loc h1 {{ font-size:34px; font-weight:900; line-height:1.15; letter-spacing:-0.8px; text-shadow:0 3px 14px rgba(0,0,0,0.68); }}
-        .ob-loc p {{ font-size:16.5px; font-weight:600; color:rgba(253,251,245,0.94); margin-top:4px; }}
-        .infra-wrap {{ display:flex; flex-direction:column; gap:12px; flex:1; justify-content:space-evenly; margin:8px 0; }}
-        .infra-card {{ background:{BRAND['ivory']}; border:1.5px solid {BRAND['gold_border_strong']}; border-radius:18px; padding:15px 18px; display:flex; align-items:center; gap:16px; box-shadow:0 6px 18px rgba(7,35,27,0.09); }}
-        .ic-box {{ width:62px; height:62px; border-radius:16px; color:{BRAND['gold_bright']}; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 6px 14px rgba(7,35,27,0.20); }}
-        .ic-box svg {{ width:32px; height:32px; }}
-        .ic-body strong {{ display:block; font-size:21px; font-weight:900; color:{BRAND['emerald_dark']}; margin-bottom:4px; }}
-        .ic-body p {{ font-size:17.5px; font-weight:600; color:#22312b; line-height:1.36; }}
+        .scrim {{ background: linear-gradient(180deg, rgba({theme['scrim_light_top']},0.0) 0%, rgba({theme['scrim_light_top']},0.0) 24%, rgba({theme['scrim_light_top']},0.92) 36%, rgba({theme['scrim_light_bot']},0.98) 100%); }}
+        .p5-theme-head {{
+          margin-top: {theme['head_top_margin']}px;
+          width: 100%;
+          padding: 13px 20px;
+          border-radius: 20px;
+          background: linear-gradient(135deg, {theme['dark']} 0%, {theme['mid']} 60%, {theme['mid_light']} 100%);
+          border: 2px solid {theme['gold_bright']};
+          box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+          text-align: center;
+          flex-shrink: 0;
+        }}
+        .p5-chip {{
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 4px 14px;
+          border-radius: 999px;
+          background: {theme['accent']};
+          border: 1px solid {theme['gold_bright']};
+          color: {theme['ivory_text']};
+          font-size: 16px;
+          font-weight: 800;
+          margin-bottom: 5px;
+        }}
+        .p5-chip svg {{ width: 15px; height: 15px; }}
+        .p5-theme-head h1 {{
+          font-size: 48px;
+          font-weight: 900;
+          line-height: 1.12;
+          letter-spacing: -0.04em;
+          color: {theme['ivory_text']};
+        }}
+        .p5-theme-head h1 .hl {{ display: block; color: {theme['gold_bright']}; }}
+        .p5-theme-head p {{
+          font-size: 16px;
+          font-weight: 600;
+          color: rgba(255,253,247,0.92);
+          margin-top: 5px;
+        }}
+        .infra-wrap {{
+          display: flex;
+          flex-direction: column;
+          gap: 11px;
+          flex: 1;
+          justify-content: space-between;
+          margin: 9px 0 8px;
+        }}
+        .infra-card {{
+          flex: 1;
+          background: {theme['card_light']};
+          border: 1.8px solid {theme['gold_border_strong']};
+          border-radius: 18px;
+          padding: 13px 18px;
+          display: flex;
+          align-items: center;
+          gap: 15px;
+          box-shadow: 0 7px 18px rgba(0,0,0,0.09);
+        }}
+        .ic-box {{
+          width: 62px;
+          height: 62px;
+          border-radius: 16px;
+          color: {theme['gold_bright']};
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          box-shadow: 0 6px 14px rgba(0,0,0,0.20);
+        }}
+        .ic-box svg {{ width: 32px; height: 32px; }}
+        .ic-body {{ flex: 1; }}
+        .ic-body > strong {{ display: block; font-size: 21.5px; font-weight: 900; letter-spacing: -0.03em; color: {theme['dark']}; margin-bottom: 4px; }}
+        .ic-body p {{ font-size: 16.5px; font-weight: 600; color: {theme['body_text']}; line-height: 1.34; }}
+        .ic-stat {{ font-size: 36px; font-weight: 900; letter-spacing: -0.04em; color: {theme['dark']}; white-space: nowrap; flex-shrink: 0; padding-left: 14px; border-left: 2px solid {theme['gold_border_strong']}; }}
+        .loc-bar {{
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          background: {theme['mid']};
+          border: 1.5px solid {theme['gold_border_strong']};
+          color: {theme['gold_bright']};
+          padding: 9px 18px;
+          border-radius: 12px;
+          font-size: 17.5px;
+          font-weight: 800;
+          letter-spacing: -0.3px;
+          margin-bottom: 8px;
+          flex-shrink: 0;
+        }}
+        .loc-bar svg {{ width: 19px; height: 19px; color: {theme['gold_bright']}; flex-shrink: 0; }}
         """
         body = f"""
         <div class="poster">
+          <img class="bg-photo" src="{_esc(asset_uri)}" alt="">
+          <div class="scrim"></div>
           <div class="layer">
-            <div class="office-banner">
-              <img src="{_esc(asset_uri)}" alt="">
-              <div class="ob-grad"></div>
-              <div class="ob-top">{_topbar_html(spec)}</div>
-              <div class="ob-loc">
-                <div class="loc-chip">{SVGS['pin']}<span>{_esc(spec['kicker'])}</span></div>
-                <h1>{_esc(spec['hero_lines'][0])} · {_esc(spec['hero_lines'][1])}</h1>
-                <p>{_esc(spec['sub_line'])}</p>
-              </div>
+            {_topbar_html(spec, justify="center")}
+            <div class="p5-theme-head">
+              <div class="p5-chip">{SVGS['building']}<span>{_esc(spec['kicker'])}</span></div>
+              <h1>{_esc(spec['hero_lines'][0])}<span class="hl">{_esc(spec['hero_lines'][1])}</span></h1>
+              <p>{_esc(spec['sub_line'])}</p>
             </div>
-            <div class="edu-strip" style="margin-top:10px;">{_esc(spec['banner_strip'])}</div>
+            <div class="edu-strip" style="margin-top:8px; flex-shrink:0;">{_esc(spec['banner_strip'])}</div>
             <div class="infra-wrap">{cards_html}</div>
+            {f'<div class="loc-bar">{SVGS["pin"]}<span>{_esc(loc_bar)}</span></div>' if loc_bar else ''}
             {_bottom_dock_html(spec)}
           </div>
         </div>"""
@@ -1289,7 +1649,7 @@ def sync_manifest(manifest: Dict[str, Any], notice_no: str, sha_map: Dict[str, s
 
     clean_notice = str(notice_no or "").strip()
     updated = {
-        "manifest_version": "2027-01-v5-unified-emerald-gold",
+        "manifest_version": "2027-01-v6-3theme-christmas-promo",
         "notice_number": clean_notice,
         "announcement_no": clean_notice,
         "season_label": (
@@ -1310,14 +1670,14 @@ def sync_manifest(manifest: Dict[str, Any], notice_no: str, sha_map: Dict[str, s
             "contact_label": mk_label("위촉담당자"),
         },
         "case2_career_6000": {
-            "name": "2안 (에메랄드 · 경력 6000%)",
+            "name": "2안 (버건디 · 경력 6000%)",
             "subTitle": "경력6000%/매월50%",
             "title": "경력6000%/라이나원직영/매월50%/미체결DB",
             "keyword": "6000%지급,매월50%,경력,미체결DB,라이나원",
             "contact_label": mk_label("위촉담당자"),
         },
         "case3_worklife": {
-            "name": "3안 (에메랄드 · 주5일 영업)",
+            "name": "3안 (네이비 · 주5일 영업)",
             "subTitle": "광화문영업/주5일",
             "title": "주5일영업/라이나원직영/동의콜/최대1600만",
             "keyword": "광화문영업,주5일,동의콜,최대1600만,라이나원",
@@ -1331,14 +1691,14 @@ def sync_manifest(manifest: Dict[str, Any], notice_no: str, sha_map: Dict[str, s
             "contact_label": mk_label("위촉담당자"),
         },
         "case5_vip_career": {
-            "name": "5안 (에메랄드 · VIP 경력)",
+            "name": "5안 (버건디 · VIP 경력)",
             "subTitle": "경력3년6000%우대",
             "title": "VIP경력6000%/라이나원직영/1~3차년우대",
             "keyword": "경력우대,6000%,매월50%,라이나원,OB채널",
             "contact_label": mk_label("위촉담당자"),
         },
         "case6_peach_worklife": {
-            "name": "6안 (에메랄드 · 10시 영업시작)",
+            "name": "6안 (네이비 · 10시 영업시작)",
             "subTitle": "10시시작/17시30분",
             "title": "10시~17시30분/라이나원직영/주5일영업",
             "keyword": "10시영업시작,17시30분,자율영업,라이나원",
@@ -1352,14 +1712,14 @@ def sync_manifest(manifest: Dict[str, Any], notice_no: str, sha_map: Dict[str, s
             "contact_label": mk_label("위촉담당자"),
         },
         "case8_jan_dday": {
-            "name": "8안 (에메랄드 · 1월 마감임박)",
+            "name": "8안 (버건디 · 1월 마감임박)",
             "subTitle": "1월위촉마감임박",
             "title": "1월마감임박/라이나원직영/최대1600만·6000%",
             "keyword": "1월프로모션,최대1600만,6000%지급,라이나원",
             "contact_label": mk_label("위촉담당자"),
         },
         "case9_db_support": {
-            "name": "9안 (에메랄드 · 동의콜DB)",
+            "name": "9안 (네이비 · 동의콜DB)",
             "subTitle": "동의콜·미체결DB",
             "title": "동의콜DB100%제공/라이나원직영/경력6000%",
             "keyword": "동의콜,미체결DB,DB제공,6000%지급,라이나원",
@@ -1401,21 +1761,27 @@ def sync_manifest(manifest: Dict[str, Any], notice_no: str, sha_map: Dict[str, s
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="라이나원 단일 브랜드 매거진 포스터 24종(HTML5+CSS3) 생성기")
+    parser = argparse.ArgumentParser(description="라이나원 3색 크리스마스 홍보 포스터 24종(HTML5+CSS3) 생성기")
     parser.add_argument("--notice-no", nargs="?", const="", default="", help="우상단 단일 공고번호 (기본값 '' = 미표기)")
     parser.add_argument("--no-manifest-sync", action="store_true", help="campaigns_manifest.json 갱신 생략")
+    parser.add_argument("--out-dir", default="", help="출력 디렉터리 재정의 (테스트 프리뷰용)")
+    parser.add_argument("--only", nargs="*", default=[], help="특정 파일명 또는 접두사 필터 (예: case1_ case4_p0)")
     parser.add_argument("--workers", type=int, default=4, help="병렬 Headless 렌더 워커 수")
     args = parser.parse_args()
 
+    out_dir = args.out_dir or DESIGNS_DIR
+    os.makedirs(out_dir, exist_ok=True)
     browser_exe = find_browser_exe()
     with open(MANIFEST_PATH, "r", encoding="utf-8") as f:
         manifest = json.load(f)
 
     specs = build_poster_specs(manifest, notice_no=args.notice_no)
     sorted_keys = sorted(specs.keys())
+    if args.only:
+        sorted_keys = [k for k in sorted_keys if any(k == p or k.startswith(p) for p in args.only)]
 
     def _job(fn: str) -> Dict[str, Any]:
-        return render_poster(specs[fn], os.path.join(DESIGNS_DIR, fn), browser_exe=browser_exe)
+        return render_poster(specs[fn], os.path.join(out_dir, fn), browser_exe=browser_exe)
 
     results: List[Dict[str, Any]] = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers)) as ex:
@@ -1424,7 +1790,7 @@ def main() -> None:
 
     sha_map = {r["file"]: r["sha256"] for r in results}
 
-    if not args.no_manifest_sync:
+    if (not args.no_manifest_sync) and (out_dir == DESIGNS_DIR) and (not args.only):
         updated_manifest = sync_manifest(manifest, args.notice_no, sha_map)
         tmp = MANIFEST_PATH + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:
@@ -1433,12 +1799,13 @@ def main() -> None:
 
     summary = {
         "generated_count": len(results),
-        "renderer": "HTML5+CSS3 Unified Emerald-Gold Chrome Headless 2x HiDPI",
+        "renderer": "HTML5+CSS3 3-Theme Christmas Promo Poster (Chrome Headless 2x HiDPI)",
+        "out_dir": out_dir,
         "notice_no": args.notice_no or "(NONE)",
         "dimensions": f"{CANVAS_W}x{CANVAS_H}",
         "footer_font_px": FOOTER_FONT_PX,
         "overflow_total": sum(r["overflow_count"] for r in results),
-        "manifest_synced": not args.no_manifest_sync,
+        "manifest_synced": (not args.no_manifest_sync) and (out_dir == DESIGNS_DIR) and (not args.only),
         "files": [r["file"] for r in results],
     }
     print(json.dumps(summary, ensure_ascii=False, indent=2))

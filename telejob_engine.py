@@ -33,7 +33,7 @@ try:
 except Exception:
     filedialog = None
 
-ENGINE_VERSION = "3.6.8"
+ENGINE_VERSION = "3.6.9"
 WINDOW_TITLE = f"TELEJOB AUTO AD  v{ENGINE_VERSION}"
 MUTEX_NAME = "Global\\TelejobAutoAd_SingleInstance_Mutex_v3"
 OTA_VERSION_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/version.json"
@@ -98,7 +98,7 @@ DEFAULT_CASE1_IMAGES = [
 
 DEFAULT_PRESETS = [
     {
-        "name": "A안 (1월 프로신입·최대1600만·딥네이비)",
+        "name": "A안 (1월 프로신입·최대1600만·에메랄드)",
         "subTitle": "최대1600만/프로신입",
         "title": "라이나원/프로신입최대1600만/월1건시150만수당",
         "keyword": "라이나원,최대1600만,월1건시150만수당",
@@ -106,7 +106,7 @@ DEFAULT_PRESETS = [
         "imageFiles": ["case1_p0.jpg", "case1_p1.jpg", "case1_p2.jpg", "case1_p3.jpg", "case1_p4.jpg", "case1_p5.jpg"],
     },
     {
-        "name": "B안 (1월 경력 6000%·웜 테라코타)",
+        "name": "B안 (1월 경력 6000%·버건디)",
         "subTitle": "경력6000%/매월50%",
         "title": "경력6000%/라이나원직영/매월50%/미체결DB",
         "keyword": "6000%지급,매월50%,경력,미체결DB,라이나원",
@@ -114,7 +114,7 @@ DEFAULT_PRESETS = [
         "imageFiles": ["case2_p0.jpg", "case2_p1.jpg", "case2_p2.jpg", "case2_p3.jpg", "case2_p4.jpg", "case2_p5.jpg"],
     },
     {
-        "name": "C안 (1월 주5일 영업·에메랄드)",
+        "name": "C안 (1월 주5일 영업·로열네이비)",
         "subTitle": "광화문영업/주5일",
         "title": "주5일영업/라이나원직영/동의콜/최대1600만",
         "keyword": "광화문영업,주5일,동의콜,최대1600만,라이나원",
