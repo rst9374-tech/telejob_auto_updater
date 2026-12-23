@@ -176,7 +176,7 @@ THEMES: Dict[str, Dict[str, Any]] = {
     },
     "THEME_C_HOLIDAY": {
         "design_system": "holiday_red_cardnews",
-        "label": "홀리데이 레드×순백 · 주5일 자율",
+        "label": "홀리데이 레드×순백 · 주5일 영업",
         "name": "홀리데이 딥 레드 × 순백 카드뉴스 × 포레스트 그린 (56px 채움형 빅원형 아이콘)",
         "model_gender": "female",
         "dark": "#181B20",
@@ -388,7 +388,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
             {"pill": "03", "badge": "7차월 보너스 & 추천", "text": "연속달성 최대 200만 (조건 충족 시) · 지인추천 프로신입 90만 / 경력 40만", "icon": "gift"},
             {"pill": "04", "badge": "경력 6,000% & 직영 DB", "text": "1차년 50% + 2차년 350% + 3차년 100% · 동의콜·미체결 DB 100% 배정", "icon": "award"},
         ],
-        "highlight_box": "광화문 라이나타워 7층 · 10:00~17:30 중심 자율 영업 (유사시 재택 가능)",
+        "highlight_box": "광화문 라이나타워 7층 · 10:00~17:30 중심 영업 (유사시 재택 가능)",
         "cta": cta_staff,
     }
 
@@ -423,24 +423,24 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
         "theme": "THEME_C_HOLIDAY",
         "template": "p0_promo_model",
         "asset": _theme_asset("case3_p0.jpg", "p0"),
-        "badge_left": "라이나원(직영) IMC센터 · 주 5일 자율",
+        "badge_left": "라이나원(직영) IMC센터 · 주 5일 영업",
         "notice_no": notice_no,
         "kicker": "아침 여유 · 광화문 주 5일!",
-        "hero_lines": ["라이나원 자율 영업 타임", "10:00~17:30"],
+        "hero_lines": ["라이나원 영업 타임", "10:00~17:30"],
         "mega_px": 78,
-        "sub_line": "센터 운영시간 내 자율 활동 · 광화문 라이나타워 7층 · 직영 DB 배정",
+        "sub_line": "센터 운영시간 내 활동 · 광화문 라이나타워 7층 · 직영 DB 배정",
         "kpi_badges": [
-            {"label": "주 5일 자유 영업", "value": "10시~17시30분"},
+            {"label": "주 5일 영업", "value": "10시~17시30분"},
             {"label": "지인영업 부담 ZERO", "value": "직영DB 100%"},
         ],
         "banner_strip": "교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "cards": [
-            {"pill": "01", "badge": "주 5일 자유 영업", "text": "10:00~17:30 중심 자율 활동 · 광화문 7층 · 유사시 재택 가능", "icon": "clock"},
+            {"pill": "01", "badge": "주 5일 영업", "text": "10:00~17:30 중심 활동 · 광화문 7층 · 유사시 재택 가능", "icon": "clock"},
             {"pill": "02", "badge": "교육비 200만원 지급", "text": "교육이수·위촉 후 1차월 지급 (조건 충족 시) · 신입 정착비 200~280만", "icon": "book"},
             {"pill": "03", "badge": "프로신입 월 150만 보장", "text": "월 1건 이상·조건 충족 시 보장수당 + 전직소득 최대 1,600만원", "icon": "shield"},
             {"pill": "04", "badge": "경력 6,000% & 직영 DB", "text": "1~3차년 총 6,000%(50%+350%+100%) · 동의콜·미체결 DB 배정", "icon": "award"},
         ],
-        "highlight_box": "광화문 라이나타워 7층 · 10:00~17:30 중심 자유 영업 (유사시 재택 가능)",
+        "highlight_box": "광화문 라이나타워 7층 · 10:00~17:30 중심 영업 (유사시 재택 가능)",
         "cta": cta_staff,
     }
 
@@ -501,24 +501,24 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
         "theme": "THEME_C_HOLIDAY",
         "template": "p0_promo_model",
         "asset": _theme_asset("case6_p0.jpg", "p0"),
-        "badge_left": "라이나원(직영) 광화문 · 주 5일 자율 영업",
+        "badge_left": "라이나원(직영) 광화문 · 주 5일 영업",
         "notice_no": notice_no,
-        "kicker": "아침 여유와 저녁이 있는 자율 영업",
-        "hero_lines": ["주 5일 자율 · 유사시 재택!", "10:00~17:30"],
+        "kicker": "아침 여유와 저녁이 있는 영업",
+        "hero_lines": ["주 5일 영업 · 유사시 재택!", "10:00~17:30"],
         "mega_px": 78,
-        "sub_line": "센터 운영시간 내 자율 활동 · 광화문 라이나타워 7층 · DB 지원",
+        "sub_line": "센터 운영시간 내 활동 · 광화문 라이나타워 7층 · DB 지원",
         "kpi_badges": [
-            {"label": "센터 운영시간 내 자율", "value": "10시~17시30분"},
+            {"label": "센터 운영시간 내 활동", "value": "10시~17시30분"},
             {"label": "월 1건·조건 충족 시", "value": "월 150만"},
         ],
         "banner_strip": "신입 교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "cards": [
-            {"pill": "01", "badge": "주 5일 자유 영업", "text": "10:00~17:30 중심 자유 영업 (주 5일 · 유사시 재택영업 가능)", "icon": "clock"},
+            {"pill": "01", "badge": "주 5일 영업", "text": "10:00~17:30 중심 영업 (주 5일 · 유사시 재택영업 가능)", "icon": "clock"},
             {"pill": "02", "badge": "본사 직영 DB 배정", "text": "검증된 동의콜·미체결 DB 100% 본사 제공 (지인 영업 부담 ZERO)", "icon": "headset"},
             {"pill": "03", "badge": "프로신입 정착지원", "text": "월 150만 보장(월 1건 이상·조건 충족 시) + 최대 1,600만원 정착지원", "icon": "shield"},
             {"pill": "04", "badge": "교육비 · 경력 우대", "text": "교육비 200만(교육이수·위촉 후 1차월 지급, 조건 충족 시) · 경력 총 6,000%", "icon": "book"},
         ],
-        "highlight_box": "광화문 7층 자율 영업 · 지인 영업 부담 ZERO · 직영 DB 100% 배정",
+        "highlight_box": "광화문 7층 영업 · 지인 영업 부담 ZERO · 직영 DB 100% 배정",
         "cta": cta_staff,
     }
 
@@ -544,7 +544,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
             {"pill": "03", "badge": "1~12차월 보장수당", "text": "월 1건 이상·조건 충족 시 월 150만원 보장수당 + 7차월 최대 200만원", "icon": "shield"},
             {"pill": "04", "badge": "경력 6,000% & 추천", "text": "경력 위촉 시 1~3차년 총 6,000% · 지인추천 프로신입 90만 / 경력 40만", "icon": "gift"},
         ],
-        "highlight_box": "광화문 라이나타워 7층 · 10:00~17:30 중심 자율 영업 (유사시 재택 가능)",
+        "highlight_box": "광화문 라이나타워 7층 · 10:00~17:30 중심 영업 (유사시 재택 가능)",
         "cta": cta_staff,
     }
 
@@ -636,7 +636,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
         "cards": [
             {"badge": "Q1. 초기 교육비와 신입·프로신입 정착 지원 기준은?", "big": "최대 1,600만", "text": "A. 교육비 200만원(교육이수 및 위촉 후 1차월 지급, 일정 조건 충족 시), 신입 200~280만 / 프로신입 월 150만원 보장(월 1건·조건 충족 시)+최대 1,600만 지원."},
             {"badge": "Q2. 생·손보 경력 위촉자 및 추천 프로모션은?", "big": "총 6,000%", "text": "A. 경력 총 6,000%(1차년 50% · 2차년 350% · 3차년 100%) 장기 정착 우대와 지인추천 90만/40만이 적용됩니다."},
-            {"badge": "Q3. 영업지 위치와 활동시간 운영 방식은?", "big": "주 5일 자율", "text": "A. 광화문 라이나타워 7층(삼봉로 48, 청진동 188)에서 10:00~17:30 중심 자유 영업으로 운영됩니다(센터 운영시간 내 자율 · 유사시 재택 가능)."},
+            {"badge": "Q3. 영업지 위치와 활동시간 운영 방식은?", "big": "주 5일 영업", "text": "A. 광화문 라이나타워 7층(삼봉로 48, 청진동 188)에서 10:00~17:30 중심 영업으로 운영됩니다(센터 운영시간 내 활동 · 유사시 재택 가능)."},
         ],
         "highlight_box": "지인영업 ZERO · 검증된 동의콜·미체결 DB 100% 무상 배정",
         "cta": cta_staff,
@@ -680,7 +680,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
             {"pill": "01", "badge": "신입 교육비 & 정착", "big": "200만원", "text": "신입 교육비 200만원(교육이수·위촉 후 1차월 지급, 조건 충족 시) · 정착비 200~280만", "icon": "book"},
             {"pill": "02", "badge": "프로신입 · 경력 우대", "big": "1,600만", "text": "프로신입 월 150만원 보장(월 1건 이상·조건 충족 시) + 최대 1,600만원 / 경력 총 6,000%", "icon": "award"},
             {"pill": "03", "badge": "광화문 직영 영업지", "big": "7F 센터", "text": "서울특별시 종로구 삼봉로 48 (청진동 188, 라이나타워) 7층 라이나원 IMC센터", "icon": "building"},
-            {"pill": "04", "badge": "자율 영업 활동시간", "big": "주5일 자율", "text": "10:00~17:30 중심 자유 영업 (센터 운영시간 내 자율 · 유사시 재택영업 가능)", "icon": "clock"},
+            {"pill": "04", "badge": "영업 활동시간", "big": "주5일 영업", "text": "10:00~17:30 중심 영업 (센터 운영시간 내 활동 · 유사시 재택영업 가능)", "icon": "clock"},
         ],
         "highlight_box": "프로신입 최대 1,600만  |  경력 총 6,000%  |  월 150만 보장(조건 충족 시)",
         "cta": cta_staff,
@@ -724,7 +724,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
             {"pill": "STEP 03 · 1~12차월", "big": "월 150만원", "text": "월 1건 이상·조건 충족 시 보장수당 지급", "icon": "shield"},
             {"pill": "STEP 04 · 1~3차년", "big": "총 6,000%", "text": "1차년 50% + 2차년 350% + 3차년 100% 장기 경력 정착 우대", "icon": "spark"},
         ],
-        "highlight_box": "생·손보 경력 총 6,000% · 광화문 라이나타워 7층 중심 자율 영업",
+        "highlight_box": "생·손보 경력 총 6,000% · 광화문 라이나타워 7층 중심 영업",
         "cta": cta_staff,
     }
 
@@ -744,7 +744,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
             {"badge": "Q. 초기 정착과 교육비 지원이 있나요?", "big": "최대 1,600만", "text": "A. 교육비 200만(교육이수·위촉 후 1차월 지급, 조건 충족 시), 신입 200~280만, 프로신입 월 150만 보장(조건 충족 시)·최대 1,600만원이 지원됩니다."},
             {"badge": "Q. 지인영업 없이 직영 DB만으로도 충분한가요?", "big": "직영DB 100%", "text": "A. 지인영업 ZERO! 미체결동의·마케팅동의·기계약 등 100% 직영 DB와 말하는TM·보이는TM이 완비되어 있습니다."},
         ],
-        "highlight_box": "10:00~17:30 중심 자율 활동 · 유사시 재택영업 가능",
+        "highlight_box": "10:00~17:30 중심 활동 · 유사시 재택영업 가능",
         "cta": cta_staff,
     }
 
@@ -786,7 +786,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
             {"pill": "01", "badge": "신입 교육비 지급기준", "big": "200만원", "text": "교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)", "icon": "book"},
             {"pill": "02", "badge": "프로신입 & 경력 시책", "big": "6,000%", "text": "신입 200~280만 / 프로신입 월 150만 보장(월 1건 이상·조건 충족 시) + 최대 1,600만 / 경력 6,000%", "icon": "award"},
             {"pill": "03", "badge": "영업지 위치 안내", "big": "7F 센터", "text": "서울특별시 종로구 삼봉로 48 (청진동 188, 라이나타워) 7층 라이나원 IMC센터", "icon": "building"},
-            {"pill": "04", "badge": "자율 활동시간 운영", "big": "주5일 자율", "text": "10:00~17:30 중심 자유 영업 (센터 운영시간 내 자율 · 유사시 재택 가능)", "icon": "clock"},
+            {"pill": "04", "badge": "활동시간 운영", "big": "주5일 영업", "text": "10:00~17:30 중심 영업 (센터 운영시간 내 활동 · 유사시 재택 가능)", "icon": "clock"},
         ],
         "highlight_box": "1차년 50% · 2차년 350% · 3차년 100%  |  지인추천 90만·40만",
         "cta": cta_staff,
@@ -818,14 +818,14 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
         "theme": "THEME_C_HOLIDAY",
         "template": "p1_timeline",
         "asset": _theme_asset("case3_p1.jpg", "p1"),
-        "badge_left": "27년 1월 라이나ONE 주 5일 자율 위촉",
+        "badge_left": "27년 1월 라이나ONE 주 5일 영업 위촉",
         "notice_no": notice_no,
-        "kicker": "여유롭게 시작하는 광화문 자율 영업",
-        "hero_lines": ["10:00~17:30 자율 영업", "광화문 주 5일 운영!"],
-        "sub_line": "여유로운 자율 영업활동과 든든한 초기 정착 지원을 함께 누려보세요",
+        "kicker": "여유롭게 시작하는 광화문 영업",
+        "hero_lines": ["10:00~17:30 중심 영업", "광화문 주 5일 운영!"],
+        "sub_line": "여유로운 영업활동과 든든한 초기 정착 지원을 함께 누려보세요",
         "banner_strip": "교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "cards": [
-            {"pill": "10:00 시작", "big": "10시~17시30", "text": "10:00~17:30 중심 자유 영업 (센터 운영시간 내 자율 · 유사시 재택 가능)", "icon": "clock"},
+            {"pill": "10:00 시작", "big": "10시~17시30", "text": "10:00~17:30 중심 영업 (센터 운영시간 내 활동 · 유사시 재택 가능)", "icon": "clock"},
             {"pill": "혜택 01", "big": "월 150만원", "text": "월 1건만 계약해도 월 150만원 보장수당 (일정 조건 충족 시) + 최대 1,600만", "icon": "shield"},
             {"pill": "혜택 02", "big": "200만원", "text": "교육비 200만원은 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)", "icon": "book"},
             {"pill": "혜택 03", "big": "최대 1,600만", "text": "신입 200~280만 · 7차월 최대 200만 (조건 충족 시) · 추천 90만/40만", "icon": "award"},
@@ -839,14 +839,14 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
         "theme": "THEME_C_HOLIDAY",
         "template": "p2_qna_frame",
         "asset": _theme_asset("case3_p2.jpg", "p2"),
-        "badge_left": "라이나ONE · 여유로운 자율 영업 Q&A",
+        "badge_left": "라이나ONE · 여유로운 영업 Q&A",
         "notice_no": notice_no,
-        "kicker": "일과 삶의 균형을 지키는 주 5일 자율 영업",
-        "hero_lines": ["10:00~17:30 자율 영업", "광화문 주 5일 운영!"],
-        "sub_line": "혼잡한 시간대를 피해서 여유롭게 시작하는 자율 영업 · 광화문 라이나타워 7층",
+        "kicker": "일과 삶의 균형을 지키는 주 5일 영업",
+        "hero_lines": ["10:00~17:30 중심 영업", "광화문 주 5일 운영!"],
+        "sub_line": "혼잡한 시간대를 피해서 여유롭게 시작하는 영업 · 광화문 라이나타워 7층",
         "banner_strip": "교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)",
         "cards": [
-            {"badge": "Q. 하루 활동 시간은 어떻게 운영되나요?", "big": "10시~17시30", "text": "A. 10:00~17:30 중심 자유 영업 (1·5호선 광화문역 도보 5분 · 유사시 재택영업 가능)."},
+            {"badge": "Q. 하루 활동 시간은 어떻게 운영되나요?", "big": "10시~17시30", "text": "A. 10:00~17:30 중심 영업 (1·5호선 광화문역 도보 5분 · 유사시 재택영업 가능)."},
             {"badge": "Q. 본사 지원 DB와 영업 시스템은 어떤가요?", "big": "직영DB 100%", "text": "A. 동의콜·미체결 DB 100% 무상 배정과 법인폰 · 말하는TM · 보이는TM을 전폭 지원합니다."},
             {"badge": "Q. 신입 교육비와 프로신입 · 경력 혜택은?", "big": "총 6,000%", "text": "A. 교육비 200만(교육이수·위촉 후 1차월 지급, 조건 충족 시), 월 150만 보장(조건 충족 시)+최대 1,600만, 경력 총 6,000%가 적용됩니다."},
         ],
@@ -871,7 +871,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
         "cards": [
             {"badge": "직영 DB 제공", "big": "DB 100%", "sub": "미체결동의·마케팅동의·기계약 무료 배정", "icon": "headset"},
             {"badge": "신입 교육비", "big": "200만원", "sub": "교육이수·위촉 후 1차월 지급 (조건 충족 시)", "icon": "book"},
-            {"badge": "주 5일 자율", "big": "10시 시작", "sub": "10:00~17:30 중심 자율 · 재택 가능", "icon": "clock"},
+            {"badge": "주 5일 영업", "big": "10시 시작", "sub": "10:00~17:30 중심 영업 · 재택 가능", "icon": "clock"},
             {"badge": "프로신입 · 경력", "big": "1,600만", "sub": "월 150만 보장(월 1건·조건 충족 시) · 경력 6,000%", "icon": "gift"},
         ],
         "cta": cta_staff,
@@ -892,7 +892,7 @@ def build_poster_specs(manifest: Dict[str, Any], notice_no: str = "") -> Dict[st
             {"pill": "01", "badge": "신입 교육비 지급", "big": "200만원", "text": "교육비 200만원: 교육이수 및 위촉 후 1차월에 지급 (일정 조건 충족 시)", "icon": "book"},
             {"pill": "02", "badge": "프로신입 · 정착지원", "big": "1,600만", "text": "신입 200~280만 / 월 150만 보장(월 1건 이상·조건 충족 시) + 최대 1,600만", "icon": "shield"},
             {"pill": "03", "badge": "경력 1~3차년 우대", "big": "6,000%", "text": "1차년 50%(600%) + 2차년 350%(4,200%) + 3차년 100%(1,200%) = 총 6,000%", "icon": "award"},
-            {"pill": "04", "badge": "광화문 IMC센터", "big": "10시~17:30", "text": "삼봉로 48 라이나타워 7층 · 10:00~17:30 중심 자유 영업 (유사시 재택 가능)", "icon": "building"},
+            {"pill": "04", "badge": "광화문 IMC센터", "big": "10시~17:30", "text": "삼봉로 48 라이나타워 7층 · 10:00~17:30 중심 영업 (유사시 재택 가능)", "icon": "building"},
         ],
         "highlight_box": "교육비 200만(교육이수·1차월 지급, 조건 충족 시)  |  최대 1,600만  |  경력 총 6,000%",
         "cta": cta_staff,
@@ -979,7 +979,7 @@ html, body {{
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 18px;
+  padding: 5px 16px 5px 7px;
   border-radius: {theme['radius_pill']};
   background: {theme['badge_bg']};
   border: 1.5px solid {theme['gold_border_strong']};
@@ -1117,13 +1117,49 @@ def _winter_svg_decor(theme: Dict[str, Any], mode: str = "p0") -> str:
     </div>"""
 
 
+_LINA_LOGO_URI_CACHE: Optional[str] = None
+
+
+def _get_lina_logo_uri() -> str:
+    """Embed official 라이나원.PNG logo as base64 data URI (zero external fallback)."""
+    global _LINA_LOGO_URI_CACHE
+    if _LINA_LOGO_URI_CACHE is not None:
+        return _LINA_LOGO_URI_CACHE
+    import base64
+    logo_path = os.path.join(BASE_DIR, "라이나원.PNG")
+    if not os.path.isfile(logo_path):
+        raise FileNotFoundError(f"Missing official logo file: {logo_path}")
+    with open(logo_path, "rb") as fp:
+        encoded = base64.b64encode(fp.read()).decode("ascii")
+    _LINA_LOGO_URI_CACHE = f"data:image/png;base64,{encoded}"
+    return _LINA_LOGO_URI_CACHE
+
+
+def _lina_logo_chip_html(on_dark: bool = True) -> str:
+    """Render official LI|NA 라이나ONE brand mark inside top header badges."""
+    uri = _get_lina_logo_uri()
+    if on_dark:
+        return (
+            '<span style="display:inline-flex; align-items:center; background:#FFFFFF; '
+            'border-radius:999px; padding:3px 10px; flex-shrink:0; line-height:1;">'
+            f'<img src="{uri}" alt="라이나원" style="height:20px; width:auto; display:block;" />'
+            '</span>'
+        )
+    return (
+        '<span style="display:inline-flex; align-items:center; gap:7px; flex-shrink:0; line-height:1;">'
+        f'<img src="{uri}" alt="라이나원" style="height:19px; width:auto; display:block;" />'
+        '<span style="width:1.5px; height:14px; background:#C5D4CC; display:inline-block; flex-shrink:0;"></span>'
+        '</span>'
+    )
+
+
 def _topbar_html(spec: Dict[str, Any], justify: str = "space-between") -> str:
     notice_val = str(spec.get("notice_no", "") or "").strip()
     eff_justify = "space-between" if notice_val else justify
     notice_html = f'<div class="notice-pill">공고번호 {_esc(notice_val)}</div>' if notice_val else ""
     return f"""
     <div class="topbar" style="justify-content:{eff_justify};">
-      <div class="badge-pill">{SVGS['spark'].replace('<svg ', '<svg width="16" height="16" ')}<span>{_esc(spec['badge_left'])}</span></div>
+      <div class="badge-pill">{_lina_logo_chip_html(on_dark=True)}<span>{_esc(spec['badge_left'])}</span></div>
       {notice_html}
     </div>"""
 
@@ -1164,8 +1200,8 @@ html, body {
 .bg-photo { position: absolute; inset: 0; width: 896px; height: 1200px; object-fit: cover; object-position: center top; z-index: 0; }
 .scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(250,247,240,0.0) 0%, rgba(250,247,240,0.0) 20%, rgba(250,247,240,0.92) 33%, #FAF7F0 45%); }
 .layer { position: relative; z-index: 2; width: 100%; height: 100%; padding: 20px 28px 15px; display: flex; flex-direction: column; justify-content: space-between; }
-.mag-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 2px solid #134E3A; padding-bottom: 9px; }
-.mag-issue { display: inline-flex; align-items: center; gap: 7px; font-size: 16.5px; font-weight: 800; color: #134E3A; background: #FFFFFF; border: 1.5px solid #134E3A; border-radius: 999px; padding: 5px 15px; white-space: nowrap; flex-shrink: 0; }
+.mag-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 2px solid #134E3A; padding-bottom: 9px; }
+.mag-issue { display: inline-flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 800; color: #134E3A; background: #FFFFFF; border: 1.5px solid #134E3A; border-radius: 999px; padding: 4px 13px 4px 10px; white-space: nowrap; flex-shrink: 0; }
 .mag-issue svg { width: 16px; height: 16px; color: #134E3A; }
 .mag-notice { font-size: 14.5px; font-weight: 800; color: #FFFFFF; background: #134E3A; border: 1.5px solid #134E3A; border-radius: 999px; padding: 5px 13px; white-space: nowrap; flex-shrink: 0; }
 .mag-voucher-strip { display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 2px dashed #A82435; border-radius: 12px; padding: 8px 14px; color: #0E2D22; font-size: 17px; font-weight: 800; }
@@ -1186,14 +1222,14 @@ def _render_magazine_html(spec: Dict[str, Any], theme: Dict[str, Any]) -> str:
     asset_uri = _asset_uri(spec["asset"])
     css = _magazine_common_css(theme)
     notice_val = str(spec.get("notice_no", "") or "").strip()
-    date_chip = '<div class="mag-issue" style="border-style:dashed; background:rgba(255,255,255,0.94); font-size:14px; padding:5px 11px;">LINA ONE · 2027.01</div>'
+    date_chip = '<div class="mag-issue" style="border-style:dashed; background:rgba(255,255,255,0.94); font-size:13.5px; padding:5px 10px;">LINA ONE · 2027.01</div>'
     if notice_val:
         right_html = f'<div style="display:inline-flex; align-items:center; gap:7px; flex-shrink:0;">{date_chip}<div class="mag-notice">공고번호 {_esc(notice_val)}</div></div>'
     else:
         right_html = date_chip
     top_html = f"""
     <div class="mag-top">
-      <div class="mag-issue">{SVGS_OUTLINE['award']}<span>{_esc(spec['badge_left'])}</span></div>
+      <div class="mag-issue">{_lina_logo_chip_html(on_dark=False)}<span>{_esc(spec['badge_left'])}</span></div>
       {right_html}
     </div>"""
     dock_html = _bottom_dock_html(spec, phone_svg=SVGS_OUTLINE['phone'])
@@ -1549,7 +1585,7 @@ html, body {
 .scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(246,247,248,0.0) 0%, rgba(246,247,248,0.0) 19%, rgba(246,247,248,0.92) 32%, #F6F7F8 44%); }
 .layer { position: relative; z-index: 2; width: 100%; height: 100%; padding: 18px 26px 14px; display: flex; flex-direction: column; justify-content: space-between; }
 .hd-top { display: flex; align-items: center; justify-content: center; gap: 10px; }
-.hd-badge-green { display: inline-flex; align-items: center; gap: 7px; background: #14533C; color: #FFFFFF; border-radius: 999px; padding: 7px 18px; font-size: 16.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
+.hd-badge-green { display: inline-flex; align-items: center; gap: 8px; background: #14533C; color: #FFFFFF; border-radius: 999px; padding: 5px 16px 5px 7px; font-size: 16.5px; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
 .hd-badge-green svg { width: 16px; height: 16px; color: #FFFFFF; }
 .hd-notice { background: #FFFFFF; border: 2px solid #9B1B30; color: #9B1B30; border-radius: 999px; padding: 6px 15px; font-size: 15.5px; font-weight: 900; white-space: nowrap; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
 .hd-edu-bar { background: #14533C; color: #FFFFFF; border-radius: 14px; padding: 9px 16px; text-align: center; font-size: 17px; font-weight: 800; }
@@ -1574,7 +1610,7 @@ def _render_holiday_html(spec: Dict[str, Any], theme: Dict[str, Any]) -> str:
     eff_j = "space-between" if notice_val else "center"
     top_html = f"""
     <div class="hd-top" style="justify-content:{eff_j};">
-      <div class="hd-badge-green">{SVGS_FILLED_BIG['spark']}<span>{_esc(spec['badge_left'])}</span></div>
+      <div class="hd-badge-green">{_lina_logo_chip_html(on_dark=True)}<span>{_esc(spec['badge_left'])}</span></div>
       {notice_html}
     </div>"""
     dock_html = _bottom_dock_html(spec, phone_svg=SVGS_FILLED_BIG['phone'])
@@ -2500,7 +2536,7 @@ def sync_manifest(manifest: Dict[str, Any], notice_no: str, sha_map: Dict[str, s
             "name": "6안 (네이비 · 10시 영업시작)",
             "subTitle": "10시시작/17시30분",
             "title": "10시~17시30분/라이나원직영/주5일영업",
-            "keyword": "10시영업시작,17시30분,자율영업,라이나원",
+            "keyword": "10시영업시작,17시30분,라이나원",
             "contact_label": mk_label("위촉담당자"),
         },
         "case7_career_switch": {

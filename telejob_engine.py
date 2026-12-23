@@ -33,11 +33,12 @@ try:
 except Exception:
     filedialog = None
 
-ENGINE_VERSION = "3.6.14"
+ENGINE_VERSION = "3.6.15"
 WINDOW_TITLE = f"TELEJOB AUTO AD  v{ENGINE_VERSION}"
 MUTEX_NAME = "Global\\TelejobAutoAd_SingleInstance_Mutex_v3"
 OTA_VERSION_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/version.json"
 OTA_ENGINE_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/telejob_engine.py"
+OTA_LOGO_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/%EB%9D%BC%EC%9D%B4%EB%82%98%EC%9B%90.PNG"
 CAMPAIGN_MANIFEST_URL = "https://raw.githubusercontent.com/rst9374-tech/telejob_auto_updater/main/campaigns_manifest.json"
 TELEJOB_PUBLIC_LIST_URL = "https://www.telejob.co.kr/pages/job/list"
 TELEJOB_POST_VIEW_URL = "https://www.telejob.co.kr/pages/wa/view?wiSeq="
@@ -672,6 +673,84 @@ class TelejobClient:
         blocks.append("<p><br></p>")
         return "".join(blocks)
 
+    def upload_post_logo(self, logo_path=None):
+        """
+        텔레잡 공식 기업 로고 업로드(/corp/wanted/setLogoUpload, field=upLogoFile) 후
+        반환된 /img/... logoUrl 문자열 반환 (SHA-256 캐시 재사용)
+        """
+        target_path = logo_path or os.path.join(BASE_DIR, "라이나원.PNG")
+        if logo_path is None and not os.path.isfile(target_path):
+            req_logo = urllib.request.Request(
+                f"{OTA_LOGO_URL}?t={int(time.time())}",
+                headers={"User-Agent": f"TelejobAutoAd-OTA/{ENGINE_VERSION}", "Cache-Control": "no-cache"},
+            )
+            with urllib.request.urlopen(req_logo, timeout=10) as resp_logo:
+                logo_data = resp_logo.read()
+            if logo_data[:8] != b"\x89PNG\r\n\x1a\n":
+                raise RuntimeError("OTA 로고 PNG 시그니처 검증 실패")
+            tmp_logo = target_path + ".tmp"
+            with open(tmp_logo, "wb") as lf:
+                lf.write(logo_data)
+            os.replace(tmp_logo, target_path)
+        if not os.path.isfile(target_path):
+            raise FileNotFoundError(f"공식 로고 파일 미존재: {target_path}")
+
+        file_hash = sha256_file(target_path)
+        cache_key = f"logo:{file_hash}"
+        cache = load_design_cache()
+        if cache_key in cache and str(cache[cache_key].get("url", "")).startswith("/img/"):
+            return cache[cache_key]["url"]
+
+        csrf = self.get_csrf()
+        mime_type = mimetypes.guess_type(target_path)[0] or "image/png"
+        with open(target_path, "rb") as f:
+            file_bytes = f.read()
+
+        boundary = f"----TelejobLogoUpload{uuid.uuid4().hex}"
+        parts = []
+        for k, v in (
+            ("isajax", "Y"),
+            ("_csrf", csrf["csrfToken"]),
+            ("_csrf_header", csrf["headerName"]),
+        ):
+            parts.append(f"--{boundary}\r\n".encode("utf-8"))
+            parts.append(f'Content-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode("utf-8"))
+
+        parts.append(f"--{boundary}\r\n".encode("utf-8"))
+        parts.append(
+            f'Content-Disposition: form-data; name="upLogoFile"; filename="lina_one_logo.png"\r\n'
+            f"Content-Type: {mime_type}\r\n\r\n".encode("utf-8")
+        )
+        parts.append(file_bytes)
+        parts.append(b"\r\n")
+        parts.append(f"--{boundary}--\r\n".encode("utf-8"))
+        body = b"".join(parts)
+
+        req = urllib.request.Request(
+            f"{self.BASE_URL}/corp/wanted/setLogoUpload",
+            data=body,
+            headers={
+                "Content-Type": f"multipart/form-data; boundary={boundary}",
+                "X-Requested-With": "XMLHttpRequest",
+                "X-CSRF-TOKEN": csrf["csrfToken"],
+                "Referer": f"{self.BASE_URL}/corp/wanted/modifyFrom",
+            },
+        )
+        with self.opener.open(req, timeout=self.timeout) as resp:
+            res = json.loads(resp.read().decode("utf-8"))
+        logo_url = str(res.get("logoUrl", "") or "").strip()
+        if res.get("result") != "SUCC" or not logo_url:
+            raise RuntimeError(f"로고 업로드 실패: {res}")
+
+        cache[cache_key] = {
+            "url": logo_url,
+            "name": "lina_one_logo.png",
+            "localFile": os.path.basename(target_path),
+            "uploadedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        }
+        save_design_cache(cache)
+        return logo_url
+
     def update_post_preset_and_design(self, wi_seq, preset=None, image_paths=None, extra_fields=None):
         html = self.get_html(f"/corp/wanted/modifyFrom?wiSeq={wi_seq}&pgType=04")
         form_m = re.search(r'<form[^>]*id="wantedInfoVO"[\s\S]*?</form>', html)
@@ -695,6 +774,12 @@ class TelejobClient:
             "wiMsName": "위촉담당자",
             "wiLecture": "경력직 전직소득 지원, 신입교육비(교육이수·위촉 후 1차월 지급, 조건 충족 시)",
         }
+        if "wiLogoPic" not in (extra_fields or {}):
+            official_logo = os.path.join(BASE_DIR, "라이나원.PNG")
+            if os.path.isfile(official_logo):
+                default_extra["wiLogoPic"] = self.upload_post_logo(official_logo)
+            else:
+                default_extra["wiLogoPic"] = self.upload_post_logo()
         merged_extra = dict(default_extra)
         if extra_fields:
             merged_extra.update(extra_fields)
@@ -930,7 +1015,7 @@ class BohumjobClient:
             notice_no = ""
         notice_suffix = f" (공고번호: {notice_no})" if notice_no else ""
 
-        default_subject = "[라이나원 직영] 27년 1월 OB채널 보험설계사(TM) 위촉 · 프로신입 최대 1,600만 · 경력 6,000% · 자율 영업"
+        default_subject = "[라이나원 직영] 27년 1월 OB채널 보험설계사(TM) 위촉 · 프로신입 최대 1,600만 · 경력 6,000% · 주 5일 영업"
         default_content = (
             "<p>◇ 모집분야 :</p>"
             f"<p>라이나생명 OB채널 · 라이나원(직영) IMC센터 보험설계사(TM 아웃바운드) 위촉 모집{notice_suffix}</p>"
@@ -951,7 +1036,7 @@ class BohumjobClient:
             "<p>- 신입·프로신입 공통 : 1~6차월 연속 달성 시 7차월 최대 200만 원 추가 지원 (일정 조건 충족 시)</p>"
             "<p>- 경력 우대 : 1차년 신계약 매월 50%(연 600%) + 2차년 350% + 3차년 100% (총 6,000% 장기 정착 우대)</p>"
             "<p>- 지인 추천 프로모션 : 프로신입 90만 원 / 경력 40만 원 (4차월 지급)</p>"
-            "<p>- 영업지 : 서울 종로구 삼봉로 48 (청진동 188, 라이나타워) 7층 라이나원 IMC센터 (10:00~17:30 중심 자율 영업 · 유사시 재택영업 가능)</p>"
+            "<p>- 영업지 : 서울 종로구 삼봉로 48 (청진동 188, 라이나타워) 7층 라이나원 IMC센터 (10:00~17:30 중심 영업 · 유사시 재택영업 가능)</p>"
             "<p>- 지원 및 문의 : 010-5208-9363 (위촉담당자 / 전화·문자 간편 문의)</p>"
             "<p><br /></p>"
             "<p>※ 보험설계사 위촉 모집(근로자 채용 공고 아님 · 개인사업자 위촉계약)</p>"

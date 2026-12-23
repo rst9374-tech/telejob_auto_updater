@@ -359,9 +359,14 @@ def main() -> int:
         with open(CACHE_PATH, "r", encoding="utf-8") as cf:
             cache_data = json.load(cf)
         active_hashes = {sha256_file(os.path.join(DESIGNS_DIR, fn)) for fn in specs.keys()}
+        logo_path = os.path.join(BASE_DIR, "라이나원.PNG")
+        logo_hash = sha256_file(logo_path) if os.path.isfile(logo_path) else ""
         stale_cache = [
             h for h in cache_data.keys()
-            if (h[8:] if h.startswith("telemon:") else h) not in active_hashes
+            if not (
+                (h[5:] == logo_hash and bool(logo_hash)) if h.startswith("logo:")
+                else ((h[8:] if h.startswith("telemon:") else h) in active_hashes)
+            )
         ]
         if stale_cache:
             errors.append(f"[design_url_cache.json 구 해시 잔존] {len(stale_cache)}건")
